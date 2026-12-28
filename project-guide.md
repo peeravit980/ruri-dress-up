@@ -1,6 +1,6 @@
 # Project-Guide (เอกสารนำทางโปรเจกต์เกม)
 
-- **เวอร์ชันเอกสาร:** `build# ver 1.07`
+- **เวอร์ชันเอกสาร:** `build# ver 1.08`
 - **อัปเดตล่าสุด:** `2026-12-28`
 
 ---
@@ -145,7 +145,7 @@ game-project/
 - **ลิขสิทธิ์:** ใช้ภาพอ้างอิงของผู้ใช้เป็นแรงบันดาลใจด้านสัดส่วนและน้ำหนักเส้นเท่านั้น วาดโครงสร้างใหม่ทั้งหมดเป็นงาน **Original Art 100%** เพื่อนำไปทำเงินเชิงพาณิชย์ได้อย่างปลอดภัย
 - **4 รอบการดำเนินงาน (คงเมนู/UI/ตัวแปร/ID เดิม 100%):**
   1. **รอบ A — โครงตัวละครฐาน + เส้นหมึกดำ + Export HD + Preset 3 ระดับ:** *(เสร็จแล้วใน `build# ver 1.07`)* รีวาด `core/chibi-rig.js` (`1.01`) เป็นหน้าแก้มป่องนุ่ม (Mochi Cheek), เส้นหนา-บางแบบ G-Pen, เงาใต้คาง/หน้าผาก 2 ชั้น, ขีดแก้ม `///`, หูเส้นหยัก, แขนมือไร้รอยต่อ, ขาปลายเรียว + อัปเกรด `core/export-png.js` (`1.01`) เป็น `1600×2000` + ปรับ Preset 3 ระดับใน `modules/body-skin/index.js` (`1.01`: จิ๋ว `1:1.6`, กลาง `1:2.0`, โปร่ง `1:2.5`)
-  2. **รอบ B — รีวาดดวงตา 36 แบบ + ทรงผม 50 ทรง:** (`modules/eyes/`, `modules/hair/`) ขอบตาบนหนาเรียวปลาย, แววตา 3 ชั้น, ช่อผมปลายแหลม + เส้นซอยผมด้านใน + ไฮไลต์แฉกอนิเมะ
+  2. **รอบ B — รีวาดดวงตา 36 แบบ + ทรงผม 50 ทรง:** *(เสร็จแล้วใน `build# ver 1.08`)* รีวาด `modules/eyes/index.js` (`1.02`) เป็นตาขาวเปิดข้าง + เงาเปลือกตาบน `#DDE0F0` + ขอบตาล่างเรียว (`1.7px`) + ขนตาบนแบบพู่กันปลายเรียว (`fill="{outline}"`) พร้อมเส้นชั้นตาและแววตา 3 ชั้น และรีวาด `modules/hair/index.js` (`1.02`) เพิ่มไฮไลต์แฉกอนิเมะ `CROWN_SHINE` + เส้นซอยผมด้านในละเอียด (`1.45–1.7px`) ครบ 18 ทรงหลัง + 10 ทรงหน้า + 17 เครื่องประดับผม (คง ID/ชื่อ TH-EN/เพศเดิมครบ 100%)
   3. **รอบ C — รีวาดเสื้อผ้า 95 ชิ้น + เครื่องประดับ 65 ชิ้น:** (`tops` 50, `bottoms` 45, `socks` 20, `shoes` 25, `bags` 20) เพิ่มเส้นหนา-บาง รอยพับผ้า ตะเข็บ เงาใต้คอ/เอว และขอบลูกไม้มือวาด
   4. **รอบ D — ยกระดับความคมชัดพื้นหลัง 20 ฉาก + ปิดเฟส 4:** (`modules/backgrounds/`) เส้นตัดขอบมือวาดเข้าชุดกับตัวละคร + ทดสอบทุกหน้าจอ/PWA One-Step Install และปิดงาน
 
@@ -155,22 +155,22 @@ game-project/
 
 | ไฟล์ / โมดูล | หน้าที่ | เวอร์ชันปัจจุบัน | หมายเหตุ |
 | :--- | :--- | :--- | :--- |
-| `project-guide.md` | เอกสารนำทางโปรเจกต์ กฎเหล็ก และ Blueprint เกม RuRi Dress Up | `build# ver 1.07` | บันทึกแผนยกเครื่องลายเส้นมือวาด 4 รอบ + ผลรอบ A (หมึกดำ `#1B1720` + HD) |
-| `index.html` | เปลือก Web App / PWA + `#rewardModal` + ลิงก์ `?v=1.03` | `build# ver 1.03` | เพิ่ม `shape-rendering="geometricPrecision"`, อัปเดต `#buildBadge` & `core/app.js?v=1.03` |
-| `styles/main.css` | สไตล์ Crisp Pastel Anime/Gacha UI (Responsive) | `build# ver 1.01` | ไม่ได้แก้ไขในรอบ A |
-| `assets/icon.svg` | ไอคอนแอป RuRi Dress Up (SVG) | `build# ver 1.00` | ไม่ได้แก้ไขในรอบ A |
-| `manifest.webmanifest` | ตั้งค่าติดตั้ง One-Step PWA (Win 11 / Android / iOS) | `build# ver 1.00` | ไม่ได้แก้ไขในรอบ A |
-| `sw.js` | Service Worker แคชตามเวอร์ชัน `ruri-dress-up-v1.03` | `build# ver 1.03` | อัปเดต `CACHE_NAME` และ URL ของไฟล์ที่แก้ |
-| `core/version-manifest.js` | ทะเบียนเลขเวอร์ชันกลางสำหรับ `?v=x.xx` | `build# ver 1.03` | ปรับ `APP_VERSION = '1.03'` และเวอร์ชันเฉพาะไฟล์ที่แก้ |
-| `core/module-loader.js` | ตัวโหลดโมดูล Lazy Loading + Cache Busting | `build# ver 1.03` | อัปเดต import `./version-manifest.js?v=1.03` |
-| `core/app-state.js` | จัดการ State, Undo Stack, `localStorage` | `build# ver 1.00` | ไม่ได้แก้ไขในรอบ A |
-| `core/chibi-rig.js` | 2-Layer Bone Rig SVG + ลายเส้นมือวาดหมึกดำ `#1B1720` + 60fps FX | `build# ver 1.01` | รีวาดหน้าแก้มป่อง, เส้นหนา-บาง, เงา 2 ชั้น, แขนมือไร้รอยต่อ, ขาเรียว |
-| `core/export-png.js` | ส่งออก PNG **Ultra-HD 1600×2000** พร้อมลายน้ำหมึกดำ `#1B1720` | `build# ver 1.01` | อัปเกรดความละเอียด 2×, `geometricPrecision`, high-quality smoothing |
-| `core/app.js` | ตัวควบคุมแอปหลัก, UI, Filter, Randomize, i18n, Save Slots, VIP | `build# ver 1.03` | อัปเดต import `?v=` เท่านั้น (คง UI/เมนู/ตัวแปรเดิม) |
-| `modules/i18n/index.js` | คำแปลภาษา ไทย / English | `build# ver 1.01` | ไม่ได้แก้ไขในรอบ A |
-| `modules/body-skin/index.js` | 3 เพศ, **16 สีผิว (ขาว→ดำ)**, Preset 3 ระดับ (1:1.6 / 1:2.0 / 1:2.5) | `build# ver 1.01` | ปรับชื่อและค่าสัดส่วน `BODY_PRESETS` (คง ID เดิม) |
-| `modules/eyes/index.js` | ดวงตาครบสเปก (**36 แบบไม่ซ้ำ**) | `build# ver 1.01` | ไม่ได้แก้ไขในเฟส 3 |
-| `modules/hair/index.js` | ทรงผมครบสเปก (**50 ทรงไม่ซ้ำ**, front+back) | `build# ver 1.01` | ไม่ได้แก้ไขในเฟส 3 |
+| `project-guide.md` | เอกสารนำทางโปรเจกต์ กฎเหล็ก และ Blueprint เกม RuRi Dress Up | `build# ver 1.08` | สรุปผลยกเครื่องลายเส้นมือวาด **รอบ B** (ดวงตา 36 แบบ + ทรงผม 50 ทรง) |
+| `index.html` | เปลือก Web App / PWA + `#rewardModal` + ลิงก์ `?v=1.04` | `build# ver 1.04` | อัปเดต `#buildBadge` และ `core/app.js?v=1.04` |
+| `styles/main.css` | สไตล์ Crisp Pastel Anime/Gacha UI (Responsive) | `build# ver 1.01` | ไม่ได้แก้ไขในรอบ B |
+| `assets/icon.svg` | ไอคอนแอป RuRi Dress Up (SVG) | `build# ver 1.00` | ไม่ได้แก้ไขในรอบ B |
+| `manifest.webmanifest` | ตั้งค่าติดตั้ง One-Step PWA (Win 11 / Android / iOS) | `build# ver 1.00` | ไม่ได้แก้ไขในรอบ B |
+| `sw.js` | Service Worker แคชตามเวอร์ชัน `ruri-dress-up-v1.04` | `build# ver 1.04` | อัปเดต `CACHE_NAME` และ URL ของไฟล์ที่แก้ในรอบ B |
+| `core/version-manifest.js` | ทะเบียนเลขเวอร์ชันกลางสำหรับ `?v=x.xx` | `build# ver 1.04` | ปรับ `APP_VERSION = '1.04'`, `eyes: '1.02'`, `hair: '1.02'` |
+| `core/module-loader.js` | ตัวโหลดโมดูล Lazy Loading + Cache Busting | `build# ver 1.04` | อัปเดต import `./version-manifest.js?v=1.04` |
+| `core/app-state.js` | จัดการ State, Undo Stack, `localStorage` | `build# ver 1.00` | ไม่ได้แก้ไขในรอบ B |
+| `core/chibi-rig.js` | 2-Layer Bone Rig SVG + ลายเส้นมือวาดหมึกดำ `#1B1720` + 60fps FX | `build# ver 1.01` | ไม่ได้แก้ไขในรอบ B (ยกเครื่องแล้วในรอบ A) |
+| `core/export-png.js` | ส่งออก PNG **Ultra-HD 1600×2000** พร้อมลายน้ำหมึกดำ `#1B1720` | `build# ver 1.01` | ไม่ได้แก้ไขในรอบ B (ยกเครื่องแล้วในรอบ A) |
+| `core/app.js` | ตัวควบคุมแอปหลัก, UI, Filter, Randomize, i18n, Save Slots, VIP | `build# ver 1.04` | อัปเดต import `?v=1.04` เท่านั้น (คง UI/เมนู/ตัวแปรเดิม) |
+| `modules/i18n/index.js` | คำแปลภาษา ไทย / English | `build# ver 1.01` | ไม่ได้แก้ไขในรอบ B |
+| `modules/body-skin/index.js` | 3 เพศ, **16 สีผิว (ขาว→ดำ)**, Preset 3 ระดับ (1:1.6 / 1:2.0 / 1:2.5) | `build# ver 1.01` | ไม่ได้แก้ไขในรอบ B (ยกเครื่องแล้วในรอบ A) |
+| `modules/eyes/index.js` | ดวงตามือวาดหมึกดำครบสเปก (**36 แบบไม่ซ้ำ**) | `build# ver 1.02` | **รอบ B:** ขนตาพู่กันปลายเรียว, เงาเปลือกตาบน, ขอบตาล่างเรียว, แววตา 3 ชั้น |
+| `modules/hair/index.js` | ทรงผมมือวาดหมึกดำครบสเปก (**50 ทรงไม่ซ้ำ**, front+back) | `build# ver 1.02` | **รอบ B:** ไฮไลต์แฉกอนิเมะ `CROWN_SHINE` + เส้นซอยผมละเอียด 18 หลัง/10 หน้า/17 ประดับ |
 | `modules/tops/index.js` | เสื้อครบสเปก (**50 แบบไม่ซ้ำ**) | `build# ver 1.01` | ไม่ได้แก้ไขในเฟส 3 |
 | `modules/bottoms/index.js` | กางเกง/กระโปรงครบสเปก (**45 แบบไม่ซ้ำ**) | `build# ver 1.01` | ไม่ได้แก้ไขในเฟส 3 (**50×45 = 2,250 คู่แมตช์**) |
 | `modules/socks/index.js` | ถุงเท้าครบสเปก (**20 แบบไม่ซ้ำ**) | `build# ver 1.01` | ไม่ได้แก้ไขในเฟส 3 |
@@ -215,6 +215,10 @@ game-project/
   - รีวาดโครงตัวละครฐานแบบมือวาดต้นฉบับใน `core/chibi-rig.js` (`1.01`): หน้าแก้มป่องนุ่ม, เส้นหนา-บางแบบ G-Pen, ขีดแก้ม `///`, หูเส้นหยัก, เงาใต้คาง/หน้าผาก 2 ชั้น, แขนและมือไร้รอยต่อ, ขาปลายเรียว (คง Anchor/Pivot 2-Layer Bone Rig และ API เดิม 100%)
   - อัปเกรด `core/export-png.js` (`1.01`) เป็น **Ultra-HD `1600×2000`** พร้อมลายน้ำหมึกดำ `#1B1720`
   - ปรับ `BODY_PRESETS` ใน `modules/body-skin/index.js` (`1.01`) เป็นสัดส่วนชิบิ 3 ระดับ (จิ๋ว `1:1.6`, กลาง `1:2.0`, โปร่ง `1:2.5` + อวบน่ารัก) โดยคง ID เดิมทั้งหมด
+- **ยกเครื่องลายเส้นมือวาดหมึกดำคมชัด — รอบ B (`build# ver 1.08`):**
+  - รีวาดดวงตาครบทั้ง **36 แบบ** (`modules/eyes/index.js` `1.02`): ตาขาวเปิดข้างสไตล์มือวาด + เงาเปลือกตาบน `#DDE0F0` + ขอบตาล่างเส้นบาง `1.7px` + ขนตาบนแบบพู่กันหนา-เรียวปลาย (`fill="{outline}"`) พร้อมเส้นชั้นตาคู่ และม่านตาเงา 3 ชั้น (คง ID, ชื่อ TH/EN, เพศ และลูกเล่นดวงตาเดิมครบ 36 แบบ ปลอด gradient)
+  - รีวาดทรงผมครบทั้ง **50 ทรง** (`modules/hair/index.js` `1.02`): เพิ่มไฮไลต์มงกุฎผมแฉกอนิเมะ (`CROWN_SHINE`) + เส้นซอยช่อผมด้านในละเอียด (`1.45–1.7px`) บนโครงผมหลัง 18 แบบ, ผมหน้า 10 แบบ, เครื่องประดับผม 17 แบบ และทรง inline `hair_01`–`hair_05` (คง ID, ชื่อ TH/EN, เพศ และโครงสร้างไม่ซ้ำกัน 100% ปลอด gradient)
+  - อัปเดต Cache Busting เป็น `?v=1.04` (`sw.js`, `index.html`, `version-manifest.js`, `module-loader.js`, `app.js`) และตรวจผ่านทั้ง `tools/validate-project.ps1` + XML/Token/Key Reference QA (**0 errors, 0 duplicates, 0 XML errors, 0 missing refs**)
 
 ---
 
@@ -246,15 +250,19 @@ game-project/
   - `modules/body-skin/index.js` (`1.00` → `1.01`): ปรับชื่อและสัดส่วน `BODY_PRESETS` (1:1.6 / 1:2.0 / 1:2.5)
   - `core/version-manifest.js` (`1.02` → `1.03`), `core/module-loader.js` (`1.02` → `1.03`), `core/app.js` (`1.02` → `1.03`), `index.html` (`1.02` → `1.03`), `sw.js` (`1.02` → `1.03`) อัปเดต Cache Busting `?v=1.03`
   - `project-guide.md` (`1.06` → `1.07`): บันทึกแผน 4 รอบ (หัวข้อ 3.8) และสรุปผลรอบ A
+- **รอบ B — ลายเส้นมือวาดดวงตา 36 แบบ & ทรงผม 50 ทรง (`+0.01` เฉพาะไฟล์ที่แก้ไขจริงตามกฎข้อ 5):**
+  - `modules/eyes/index.js` (`1.01` → `1.02`): รีวาดดวงตา 36 แบบเป็นขนตาพู่กันปลายเรียว, ตาขาวเปิดข้างพร้อมเงาเปลือกตาบน, ขอบตาล่างเรียว และแววตา 3 ชั้น
+  - `modules/hair/index.js` (`1.01` → `1.02`): รีวาดทรงผม 50 ทรง เพิ่มไฮไลต์แฉกอนิเมะ `CROWN_SHINE`, เส้นซอยช่อผมละเอียดด้านใน และอัปเกรดเครื่องประดับผม 17 แบบ
+  - `core/version-manifest.js` (`1.03` → `1.04`), `core/module-loader.js` (`1.03` → `1.04`), `core/app.js` (`1.03` → `1.04`), `index.html` (`1.03` → `1.04`), `sw.js` (`1.03` → `1.04`) อัปเดต Cache Busting `?v=1.04` (คงไฟล์ที่ไม่เกี่ยวข้องทั้งหมดไว้ที่เวอร์ชันเดิม)
+  - `project-guide.md` (`1.07` → `1.08`): อัปเดตทะเบียนเวอร์ชัน, สรุปผลรอบ B และสถานะงานค้างอยู่
 
 ---
 
 ## 7. สิ่งที่ค้างอยู่ (Pending / Next Steps)
 
-- รอผู้ใช้ทดลองตรวจลายเส้นมือวาดหมึกดำ **รอบ A** (โครงฐานแก้มป่อง, เส้นหนา-บาง `#1B1720`, Preset 3 ระดับ, Export Ultra-HD `1600×2000`) บนเว็บออนไลน์ https://peeravit980.github.io/ruri-dress-up/ ก่อนเริ่มรอบ B
+- รอผู้ใช้ทดลองตรวจลายเส้นมือวาดหมึกดำ **รอบ B** (ดวงตา 36 แบบ + ทรงผม 50 ทรง) บนเว็บออนไลน์ https://peeravit980.github.io/ruri-dress-up/ (`ver 1.04`) ก่อนเริ่มรอบ C
 - **แผนยกเครื่องลายเส้นมือวาดส่วนที่เหลือ (หัวข้อ 3.8):**
-  - **รอบ B:** รีวาดดวงตา 36 แบบ + ทรงผม 50 ทรง (`modules/eyes/`, `modules/hair/`) ให้มีเส้นหนา-บางเรียวปลาย แววตา 3 ชั้น และเส้นซอยผมมือวาด
-  - **รอบ C:** รีวาดเสื้อผ้า 95 ชิ้น + เครื่องประดับ 65 ชิ้น (`tops`, `bottoms`, `socks`, `shoes`, `bags`) เพิ่มรอยพับผ้า ตะเข็บ เงา 2 ชั้น และลูกไม้มือวาด
+  - **รอบ C:** รีวาดเสื้อผ้า 95 ชิ้น + เครื่องประดับ 65 ชิ้น (`tops` 50, `bottoms` 45, `socks` 20, `shoes` 25, `bags` 20) เพิ่มรอยพับผ้า ตะเข็บ เงา 2 ชั้น และลูกไม้มือวาด
   - **รอบ D:** ยกระดับความคมชัดพื้นหลัง 20 ฉาก (`modules/backgrounds/`) + **ปิดเฟส 4** (ทดสอบทุกหน้าจอ 60fps บน Android/iOS/Windows 11, One-Step Install PWA, Cache Busting, และต่อ Ad Network จริงเมื่อพร้อม)
   - *(หมายเหตุ: เครื่องยังไม่มี `node` จึงทดสอบอัตโนมัติด้วย `tools/validate-project.ps1` แทน)*
 
@@ -272,3 +280,4 @@ game-project/
 | `2026-12-28` | `project-guide.md` + 7 โมดูล + core/sw/index/tools | `build# ver 1.05` / `1.01` | เฟส 2 ครบสเปก: ตา 36, ผม 50, เสื้อ 50 × ล่าง 45 (2,250 คู่แมตช์), ถุงเท้า 20, รองเท้า 25, กระเป๋า 20 (รวม 246 ชิ้นไม่ซ้ำ), อัปเดต `?v=1.01` เฉพาะไฟล์ที่แก้ และตรวจผ่าน 0 errors/0 duplicates |
 | `2026-12-28` | `project-guide.md` + 5 โมดูล + core/styles/index/sw/tools | `build# ver 1.06` / `1.02` | เฟส 3 ครบสเปก: พื้นหลัง 20+1 (21), ท่าทางพื้นฐาน 20, ท่าเต้น 30 (รวม 50 ท่า), สร้าง `save-slots` & `monetization` (VIP 56 ชิ้น ≈17.7%), แก้ regex `\bth:`/`\ben:` ใน validator และตรวจผ่าน 0 errors/0 duplicates |
 | `2026-12-28` | `project-guide.md` + `chibi-rig`/`export-png`/`body-skin`/manifest/loader/app/index/sw | `build# ver 1.07` / `1.03` | บันทึกแผนยกเครื่องลายเส้นมือวาด 4 รอบ (หัวข้อ 3.8) และดำเนิน **รอบ A**: เส้นหมึกดำ `#1B1720`, `geometricPrecision`, รีวาดโครงฐานแก้มป่องมือวาด + เงา 2 ชั้น, Export Ultra-HD `1600×2000`, Preset 3 ระดับ (1:1.6/1:2.0/1:2.5), ตรวจผ่าน 0 errors/0 duplicates |
+| `2026-12-28` | `project-guide.md` + `eyes`/`hair`/manifest/loader/app/index/sw | `build# ver 1.08` / `1.04` | **รอบ B:** รีวาดดวงตา 36 แบบ (`eyes` `1.02` ขนตาพู่กันปลายเรียว/เงาเปลือกตา/แววตา 3 ชั้น) และทรงผม 50 ทรง (`hair` `1.02` ไฮไลต์แฉกอนิเมะ `CROWN_SHINE`/เส้นซอยผมละเอียด), อัปเดต `?v=1.04` เฉพาะไฟล์ที่แก้, ตรวจผ่าน 0 errors/0 duplicates/0 XML errors |
