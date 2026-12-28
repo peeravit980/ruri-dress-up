@@ -1,5 +1,5 @@
-/* RuRi Dress Up — 2-Layer Bone Rig SVG Renderer & 60fps Animation Engine (Hand-Drawn Ink) (build# ver 1.01) */
-export const MODULE_VERSION = '1.01';
+/* RuRi Dress Up — 2-Layer Bone Rig SVG Renderer & 60fps Animation Engine (Hand-Drawn Ink) (build# ver 1.02) */
+export const MODULE_VERSION = '1.02';
 
 const OUTLINE = '#1B1720';
 
@@ -129,6 +129,9 @@ export class ChibiRig {
     this.currentGender = 'nonbinary';
     this.currentMouthExpr = 'smile';
     this.lastBlinkFactor = 1;
+    this.currentFx = null;
+    this.currentFxId = null;
+    this.fxBackGroup = null;
 
     this.mountSkeleton();
     this.buildFxNodes();
@@ -253,6 +256,43 @@ export class ChibiRig {
     }
   }
 
+  setFxPreset(fxItem) {
+    if (!fxItem || fxItem.id === this.currentFxId) return;
+    this.currentFx = fxItem;
+    this.currentFxId = fxItem.id;
+
+    // Back FX layer (e.g., rotating magic circle)
+    this.layerFxBack.innerHTML = '';
+    this.fxBackGroup = null;
+    if (fxItem.backSvg) {
+      const gBack = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      gBack.setAttribute('id', 'rig-fx-back-inner');
+      gBack.innerHTML = fxItem.backSvg.replaceAll('{outline}', OUTLINE);
+      this.layerFxBack.appendChild(gBack);
+      this.fxBackGroup = gBack;
+    }
+
+    // Front FX particles
+    this.layerFxFront.innerHTML = '';
+    this.fxParticles = (fxItem.particles || []).map((p) => {
+      let el;
+      if (p.markup) {
+        el = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        el.innerHTML = p.markup.replaceAll('{outline}', OUTLINE);
+      } else {
+        el = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        el.setAttribute('d', p.d || '');
+        el.setAttribute('fill', p.color || '#FFE37A');
+        el.setAttribute('stroke', OUTLINE);
+        el.setAttribute('stroke-width', '1.6');
+        el.setAttribute('stroke-linejoin', 'round');
+      }
+      this.layerFxFront.appendChild(el);
+      return { ...p, el };
+    });
+    this.applyPose(this.elapsed);
+  }
+
   renderCharacter(state, assets) {
     const palette = buildPalette(state.colors);
     this.currentBody = { ...state.body };
@@ -262,8 +302,11 @@ export class ChibiRig {
     this.speed = Number(state.animation.speed) || 1;
     this.currentAnim = assets.animation || this.currentAnim;
 
-    // 1. Background
+    // 1. Background & FX Preset
     this.layerBg.innerHTML = assets.background ? assets.background.svg : '';
+    if (assets.fx) {
+      this.setFxPreset(assets.fx);
+    }
 
     // 2. Base Body Skin (Hand-Drawn Mochi Chibi Proportions + Tapered Black Ink Linework)
     const shoulderAdj = state.gender === 'male' ? 4 : state.gender === 'female' ? -2 : 1;
@@ -476,17 +519,30 @@ export class ChibiRig {
       );
     }
 
-    // FX particles
-    this.layerFxFront.style.display = this.fxEnabled ? '' : 'none';
+    // FX particles (back + front layers)
+    const fxDisplay = this.fxEnabled ? '' : 'none';
+    this.layerFxBack.style.display = fxDisplay;
+    this.layerFxFront.style.display = fxDisplay;
     if (this.fxEnabled) {
-      this.fxParticles.forEach((p, idx) => {
-        const y = p.baseY + Math.sin(t * p.speed + p.phase) * 14;
-        const rot = Math.sin(t * 0.9 + p.phase) * 18;
-        const pulse = p.scale * (0.8 + 0.25 * Math.sin(t * 2.2 + p.phase));
-        const alpha = 0.45 + 0.45 * Math.abs(Math.sin(t * 1.4 + idx));
-        p.el.setAttribute('transform', `translate(${p.baseX}, ${y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${pulse.toFixed(2)})`);
-        p.el.setAttribute('opacity', alpha.toFixed(2));
-      });
+      if (this.fxBackGroup && this.currentFx && typeof this.currentFx.backAnimate === 'function') {
+        this.fxBackGroup.setAttribute('transform', this.currentFx.backAnimate(t));
+      }
+      if (this.currentFx && typeof this.currentFx.animate === 'function') {
+        this.fxParticles.forEach((p, idx) => {
+          const st = this.currentFx.animate(p, t, idx);
+          p.el.setAttribute('transform', `translate(${st.x.toFixed(1)}, ${st.y.toFixed(1)}) rotate(${(st.rot || 0).toFixed(1)}) scale(${(st.scale ?? 1).toFixed(2)})`);
+          p.el.setAttribute('opacity', (st.opacity ?? 1).toFixed(2));
+        });
+      } else {
+        this.fxParticles.forEach((p, idx) => {
+          const y = p.baseY + Math.sin(t * p.speed + p.phase) * 14;
+          const rot = Math.sin(t * 0.9 + p.phase) * 18;
+          const pulse = p.scale * (0.8 + 0.25 * Math.sin(t * 2.2 + p.phase));
+          const alpha = 0.45 + 0.45 * Math.abs(Math.sin(t * 1.4 + idx));
+          p.el.setAttribute('transform', `translate(${p.baseX}, ${y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${pulse.toFixed(2)})`);
+          p.el.setAttribute('opacity', alpha.toFixed(2));
+        });
+      }
     }
   }
 

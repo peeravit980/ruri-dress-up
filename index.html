@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg?v=1.00" />
   <link rel="apple-touch-icon" href="assets/icon.svg?v=1.00" />
   <link rel="manifest" href="manifest.webmanifest?v=1.00" />
-  <link rel="stylesheet" href="styles/main.css?v=1.01" />
+  <link rel="stylesheet" href="styles/main.css?v=1.02" />
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -21,7 +21,7 @@
         <img src="assets/icon.svg?v=1.00" alt="RuRi" class="brand-icon" />
         <div class="brand-text">
           <h1>RuRi Dress Up</h1>
-          <span class="build-badge" id="buildBadge">ver 1.04</span>
+          <span class="build-badge" id="buildBadge">ver 1.05</span>
         </div>
       </div>
 
@@ -94,10 +94,13 @@
             <button type="button" class="speed-btn" data-speed="1.5">1.5x</button>
           </div>
 
-          <button id="btnFxToggle" class="anim-btn active" type="button">
-            <span aria-hidden="true">✨</span>
-            <span data-i18n="fx">เอฟเฟกต์</span>
-          </button>
+          <div class="fx-group">
+            <button id="btnFxToggle" class="anim-btn active" type="button">
+              <span aria-hidden="true">✨</span>
+              <span data-i18n="fx">เอฟเฟกต์</span>
+            </button>
+            <select id="fxStyleSelect" class="fx-select" aria-label="FX Style"></select>
+          </div>
         </div>
       </section>
 
@@ -162,6 +165,6 @@
     <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
   </div>
 
-  <script type="module" src="core/app.js?v=1.04"></script>
+  <script type="module" src="core/app.js?v=1.05"></script>
 </body>
 </html>

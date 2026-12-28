@@ -1,32 +1,32 @@
-/* RuRi Dress Up — Tops Module (Phase 2: 50 Unique Styles) (build# ver 1.01) */
-export const MODULE_VERSION = '1.01';
+/* RuRi Dress Up — Tops Module (Round C: 50 Hand-Drawn Black Ink Styles) (build# ver 1.02) */
+export const MODULE_VERSION = '1.02';
 
 const SLV = {
   long: (col, trim = '') => ({
-    sleeveL: `<path d="M170 245 Q148 272 142 308 Q154 316 168 308 Q174 282 180 258 Z" fill="${col}" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/>${trim ? `<path d="M143 302 Q155 310 168 301" fill="none" stroke="${trim}" stroke-width="4.5"/>` : ''}`,
-    sleeveR: `<path d="M230 245 Q252 272 258 308 Q246 316 232 308 Q226 282 220 258 Z" fill="${col}" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/>${trim ? `<path d="M257 302 Q245 310 232 301" fill="none" stroke="${trim}" stroke-width="4.5"/>` : ''}`
+    sleeveL: `<path d="M170 245 Q148 272 142 308 Q154 316 168 308 Q174 282 180 258 Z" fill="${col}" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/><path d="M168 258 Q164 284 167 308 L159 310 Q157 284 164 256 Z" fill="rgba(27,23,32,0.10)"/><path d="M150 282 Q158 285 166 280 M147 297 Q156 300 164 296" fill="none" stroke="{outline}" stroke-width="1.45" stroke-linecap="round" opacity="0.48"/>${trim ? `<path d="M143 302 Q155 310 168 301" fill="none" stroke="${trim}" stroke-width="4.5" stroke-linecap="round"/><path d="M144 299 Q155 307 167 298" fill="none" stroke="{outline}" stroke-width="1.35" stroke-linecap="round" opacity="0.45"/>` : ''}`,
+    sleeveR: `<path d="M230 245 Q252 272 258 308 Q246 316 232 308 Q226 282 220 258 Z" fill="${col}" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/><path d="M232 258 Q236 284 233 308 L241 310 Q243 284 236 256 Z" fill="rgba(27,23,32,0.10)"/><path d="M250 282 Q242 285 234 280 M253 297 Q244 300 236 296" fill="none" stroke="{outline}" stroke-width="1.45" stroke-linecap="round" opacity="0.48"/>${trim ? `<path d="M257 302 Q245 310 232 301" fill="none" stroke="${trim}" stroke-width="4.5" stroke-linecap="round"/><path d="M256 299 Q245 307 233 298" fill="none" stroke="{outline}" stroke-width="1.35" stroke-linecap="round" opacity="0.45"/>` : ''}`
   }),
   short: (col, trim = '') => ({
-    sleeveL: `<path d="M170 244 Q152 256 148 276 Q160 283 172 275 Q176 264 179 254 Z" fill="${col}" stroke="{outline}" stroke-width="3.1" stroke-linejoin="round"/>${trim ? `<path d="M149 272 Q160 278 172 271" fill="none" stroke="${trim}" stroke-width="3.8"/>` : ''}`,
-    sleeveR: `<path d="M230 244 Q248 256 252 276 Q240 283 228 275 Q224 264 221 254 Z" fill="${col}" stroke="{outline}" stroke-width="3.1" stroke-linejoin="round"/>${trim ? `<path d="M251 272 Q240 278 228 271" fill="none" stroke="${trim}" stroke-width="3.8"/>` : ''}`
+    sleeveL: `<path d="M170 244 Q152 256 148 276 Q160 283 172 275 Q176 264 179 254 Z" fill="${col}" stroke="{outline}" stroke-width="3.1" stroke-linejoin="round"/><path d="M167 254 Q165 267 171 275 L163 278 Q160 266 164 252 Z" fill="rgba(27,23,32,0.10)"/><path d="M153 266 Q161 270 169 266" fill="none" stroke="{outline}" stroke-width="1.4" stroke-linecap="round" opacity="0.46"/>${trim ? `<path d="M149 272 Q160 278 172 271" fill="none" stroke="${trim}" stroke-width="3.8" stroke-linecap="round"/>` : ''}`,
+    sleeveR: `<path d="M230 244 Q248 256 252 276 Q240 283 228 275 Q224 264 221 254 Z" fill="${col}" stroke="{outline}" stroke-width="3.1" stroke-linejoin="round"/><path d="M233 254 Q235 267 229 275 L237 278 Q240 266 236 252 Z" fill="rgba(27,23,32,0.10)"/><path d="M247 266 Q239 270 231 266" fill="none" stroke="{outline}" stroke-width="1.4" stroke-linecap="round" opacity="0.46"/>${trim ? `<path d="M251 272 Q240 278 228 271" fill="none" stroke="${trim}" stroke-width="3.8" stroke-linecap="round"/>` : ''}`
   }),
   puff: (col, trim = '') => ({
-    sleeveL: `<ellipse cx="160" cy="260" rx="16" ry="18" fill="${col}" stroke="{outline}" stroke-width="3.1" transform="rotate(14 160 260)"/>${trim ? `<circle cx="152" cy="272" r="3" fill="${trim}"/>` : ''}`,
-    sleeveR: `<ellipse cx="240" cy="260" rx="16" ry="18" fill="${col}" stroke="{outline}" stroke-width="3.1" transform="rotate(-14 240 260)"/>${trim ? `<circle cx="248" cy="272" r="3" fill="${trim}"/>` : ''}`
+    sleeveL: `<ellipse cx="160" cy="260" rx="16" ry="18" fill="${col}" stroke="{outline}" stroke-width="3.1" transform="rotate(14 160 260)"/><path d="M148 265 Q158 278 172 269 Q164 275 151 272 Z" fill="rgba(27,23,32,0.10)"/><path d="M156 252 Q153 261 155 269 M163 252 Q162 262 164 270" fill="none" stroke="{outline}" stroke-width="1.4" stroke-linecap="round" opacity="0.46"/>${trim ? `<circle cx="152" cy="272" r="3" fill="${trim}" stroke="{outline}" stroke-width="1.3"/>` : ''}`,
+    sleeveR: `<ellipse cx="240" cy="260" rx="16" ry="18" fill="${col}" stroke="{outline}" stroke-width="3.1" transform="rotate(-14 240 260)"/><path d="M252 265 Q242 278 228 269 Q236 275 249 272 Z" fill="rgba(27,23,32,0.10)"/><path d="M244 252 Q247 261 245 269 M237 252 Q238 262 236 270" fill="none" stroke="{outline}" stroke-width="1.4" stroke-linecap="round" opacity="0.46"/>${trim ? `<circle cx="248" cy="272" r="3" fill="${trim}" stroke="{outline}" stroke-width="1.3"/>` : ''}`
   }),
   wide: (col, trim = '') => ({
-    sleeveL: `<path d="M170 245 Q138 266 130 308 L166 312 Q174 282 180 256 Z" fill="${col}" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/>${trim ? `<path d="M132 300 L165 304" stroke="${trim}" stroke-width="5"/>` : ''}`,
-    sleeveR: `<path d="M230 245 Q262 266 270 308 L234 312 Q226 282 220 256 Z" fill="${col}" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/>${trim ? `<path d="M268 300 L235 304" stroke="${trim}" stroke-width="5"/>` : ''}`
+    sleeveL: `<path d="M170 245 Q138 266 130 308 L166 312 Q174 282 180 256 Z" fill="${col}" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/><path d="M160 258 L150 309 L166 311 Q174 282 179 257 Z" fill="rgba(27,23,32,0.10)"/><path d="M151 274 L141 304 M162 278 L156 306" fill="none" stroke="{outline}" stroke-width="1.45" stroke-linecap="round" opacity="0.48"/>${trim ? `<path d="M132 300 L165 304" stroke="${trim}" stroke-width="5"/>` : ''}`,
+    sleeveR: `<path d="M230 245 Q262 266 270 308 L234 312 Q226 282 220 256 Z" fill="${col}" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/><path d="M240 258 L250 309 L234 311 Q226 282 221 257 Z" fill="rgba(27,23,32,0.10)"/><path d="M249 274 L259 304 M238 278 L244 306" fill="none" stroke="{outline}" stroke-width="1.45" stroke-linecap="round" opacity="0.48"/>${trim ? `<path d="M268 300 L235 304" stroke="${trim}" stroke-width="5"/>` : ''}`
   }),
   none: () => ({ sleeveL: '', sleeveR: '' })
 };
 
 const BODY = {
-  std: (col) => `<path d="M168 242 Q200 233 232 242 L236 318 Q200 326 164 318 Z" fill="${col}" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/>`,
-  crop: (col) => `<path d="M169 242 Q200 234 231 242 L232 292 Q200 298 168 292 Z" fill="${col}" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/>`,
-  tank: (col) => `<path d="M176 242 L185 242 Q200 254 215 242 L224 242 L230 314 Q200 322 170 314 Z" fill="${col}" stroke="{outline}" stroke-width="3.1" stroke-linejoin="round"/>`,
-  dressTop: (col) => `<path d="M168 242 Q200 234 232 242 L238 320 Q200 328 162 320 Z" fill="${col}" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/>`,
-  hoodie: (col) => `<path d="M166 242 Q200 230 234 242 L240 320 Q200 330 160 320 Z" fill="${col}" stroke="{outline}" stroke-width="3.3" stroke-linejoin="round"/>`
+  std: (col) => `<path d="M168 242 Q200 233 232 242 L236 318 Q200 326 164 318 Z" fill="${col}" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/><path d="M174 242 Q200 254 226 242 Q200 246 174 242 Z M165 310 Q200 318 235 310 L236 318 Q200 326 164 318 Z" fill="rgba(27,23,32,0.10)"/><path d="M172 292 Q178 296 184 294 M228 292 Q222 296 216 294" fill="none" stroke="{outline}" stroke-width="1.45" stroke-linecap="round" opacity="0.48"/>`,
+  crop: (col) => `<path d="M169 242 Q200 234 231 242 L232 292 Q200 298 168 292 Z" fill="${col}" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/><path d="M174 242 Q200 253 226 242 Q200 245 174 242 Z M169 285 Q200 291 231 285 L232 292 Q200 298 168 292 Z" fill="rgba(27,23,32,0.10)"/><path d="M174 276 Q180 280 185 278 M226 276 Q220 280 215 278" fill="none" stroke="{outline}" stroke-width="1.45" stroke-linecap="round" opacity="0.48"/>`,
+  tank: (col) => `<path d="M176 242 L185 242 Q200 254 215 242 L224 242 L230 314 Q200 322 170 314 Z" fill="${col}" stroke="{outline}" stroke-width="3.1" stroke-linejoin="round"/><path d="M171 306 Q200 314 229 306 L230 314 Q200 322 170 314 Z" fill="rgba(27,23,32,0.10)"/><path d="M176 286 Q182 290 187 288 M224 286 Q218 290 213 288" fill="none" stroke="{outline}" stroke-width="1.45" stroke-linecap="round" opacity="0.48"/>`,
+  dressTop: (col) => `<path d="M168 242 Q200 234 232 242 L238 320 Q200 328 162 320 Z" fill="${col}" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/><path d="M174 242 Q200 254 226 242 Q200 246 174 242 Z M163 312 Q200 320 237 312 L238 320 Q200 328 162 320 Z" fill="rgba(27,23,32,0.10)"/><path d="M171 296 Q178 300 184 298 M229 296 Q222 300 216 298" fill="none" stroke="{outline}" stroke-width="1.45" stroke-linecap="round" opacity="0.48"/>`,
+  hoodie: (col) => `<path d="M166 242 Q200 230 234 242 L240 320 Q200 330 160 320 Z" fill="${col}" stroke="{outline}" stroke-width="3.3" stroke-linejoin="round"/><path d="M172 242 Q200 258 228 242 Q200 248 172 242 Z M161 311 Q200 321 239 311 L240 320 Q200 330 160 320 Z" fill="rgba(27,23,32,0.10)"/><path d="M169 278 Q176 283 182 280 M231 278 Q224 283 218 280 M170 302 Q178 306 184 303 M230 302 Q222 306 216 303" fill="none" stroke="{outline}" stroke-width="1.45" stroke-linecap="round" opacity="0.48"/>`
 };
 
 function makeTop(id, gender, th, en, bodyType, col, slvType, slvCol, detail = '', slvTrim = '') {
@@ -40,7 +40,7 @@ function makeTop(id, gender, th, en, bodyType, col, slvType, slvCol, detail = ''
 }
 
 export const ITEMS = [
-  /* Phase 1 Preserved IDs (top_01 - top_05) */
+  /* Phase 1 Preserved IDs (top_01 - top_05) — Round C Hand-Drawn Black Ink */
   {
     id: 'top_01',
     gender: 'nonbinary',
@@ -48,14 +48,17 @@ export const ITEMS = [
     torso: `
       <path d="M168 242 Q200 232 232 242 L238 320 Q200 330 162 320 Z"
             fill="#FFB7D5" stroke="{outline}" stroke-width="3.3" stroke-linejoin="round"/>
+      <path d="M172 242 Q200 258 228 242 Q200 248 172 242 Z M163 311 Q200 321 237 311 L238 320 Q200 330 162 320 Z" fill="rgba(27,23,32,0.10)"/>
       <path d="M180 282 L220 282 L224 306 Q200 314 176 306 Z"
             fill="#FFD6E8" stroke="{outline}" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M182 285 L218 285" fill="none" stroke="{outline}" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.45"/>
       <path d="M186 244 Q200 264 214 244" fill="none" stroke="{outline}" stroke-width="2.6" stroke-linecap="round"/>
       <path d="M193 252 L193 272 M207 252 L207 272" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
       <circle cx="200" cy="296" r="5" fill="#FFFFFF" stroke="{outline}" stroke-width="1.8"/>
+      <path d="M170 278 Q176 283 182 280 M230 278 Q224 283 218 280" fill="none" stroke="{outline}" stroke-width="1.45" stroke-linecap="round" opacity="0.48"/>
     `,
-    sleeveL: `<path d="M170 245 Q148 272 142 308 Q154 316 168 308 Q174 282 180 258 Z" fill="#FFB7D5" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/>`,
-    sleeveR: `<path d="M230 245 Q252 272 258 308 Q246 316 232 308 Q226 282 220 258 Z" fill="#FFB7D5" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/>`
+    sleeveL: `<path d="M170 245 Q148 272 142 308 Q154 316 168 308 Q174 282 180 258 Z" fill="#FFB7D5" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/><path d="M168 258 Q164 284 167 308 L159 310 Q157 284 164 256 Z" fill="rgba(27,23,32,0.10)"/><path d="M149 286 Q157 290 165 285" fill="none" stroke="{outline}" stroke-width="1.45" stroke-linecap="round" opacity="0.48"/>`,
+    sleeveR: `<path d="M230 245 Q252 272 258 308 Q246 316 232 308 Q226 282 220 258 Z" fill="#FFB7D5" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/><path d="M232 258 Q236 284 233 308 L241 310 Q243 284 236 256 Z" fill="rgba(27,23,32,0.10)"/><path d="M251 286 Q243 290 235 285" fill="none" stroke="{outline}" stroke-width="1.45" stroke-linecap="round" opacity="0.48"/>`
   },
   {
     id: 'top_02',
@@ -63,12 +66,15 @@ export const ITEMS = [
     name: { th: 'เสื้อกะลาสีโบว์แดง', en: 'Sailor Ribbon Top' },
     torso: `
       <path d="M170 242 Q200 235 230 242 L233 314 Q200 322 167 314 Z" fill="#FFFFFF" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M168 306 Q200 314 232 306 L233 314 Q200 322 167 314 Z" fill="rgba(27,23,32,0.09)"/>
       <path d="M170 242 L200 278 L230 242 L222 238 L200 262 L178 238 Z" fill="#7CC7FF" stroke="{outline}" stroke-width="2.8" stroke-linejoin="round"/>
+      <path d="M174 242 L200 271 L226 242" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.9"/>
       <path d="M192 264 L208 264 L205 280 L200 274 L195 280 Z" fill="#FF6B9E" stroke="{outline}" stroke-width="2.2" stroke-linejoin="round"/>
       <circle cx="200" cy="264" r="5" fill="#FF6B9E" stroke="{outline}" stroke-width="2.2"/>
+      <path d="M173 292 Q180 296 186 293 M227 292 Q220 296 214 293" fill="none" stroke="{outline}" stroke-width="1.4" stroke-linecap="round" opacity="0.46"/>
     `,
-    sleeveL: `<path d="M171 244 Q152 258 148 282 Q160 288 172 280 Q176 266 180 254 Z" fill="#FFFFFF" stroke="{outline}" stroke-width="3.1" stroke-linejoin="round"/><path d="M149 276 Q160 282 172 275" fill="none" stroke="#7CC7FF" stroke-width="4"/>`,
-    sleeveR: `<path d="M229 244 Q248 258 252 282 Q240 288 228 280 Q224 266 220 254 Z" fill="#FFFFFF" stroke="{outline}" stroke-width="3.1" stroke-linejoin="round"/><path d="M251 276 Q240 282 228 275" fill="none" stroke="#7CC7FF" stroke-width="4"/>`
+    sleeveL: `<path d="M171 244 Q152 258 148 282 Q160 288 172 280 Q176 266 180 254 Z" fill="#FFFFFF" stroke="{outline}" stroke-width="3.1" stroke-linejoin="round"/><path d="M167 255 Q165 269 171 279 L163 282 Q160 269 164 254 Z" fill="rgba(27,23,32,0.09)"/><path d="M149 276 Q160 282 172 275" fill="none" stroke="#7CC7FF" stroke-width="4" stroke-linecap="round"/>`,
+    sleeveR: `<path d="M229 244 Q248 258 252 282 Q240 288 228 280 Q224 266 220 254 Z" fill="#FFFFFF" stroke="{outline}" stroke-width="3.1" stroke-linejoin="round"/><path d="M233 255 Q235 269 229 279 L237 282 Q240 269 236 254 Z" fill="rgba(27,23,32,0.09)"/><path d="M251 276 Q240 282 228 275" fill="none" stroke="#7CC7FF" stroke-width="4" stroke-linecap="round"/>`
   },
   {
     id: 'top_03',
@@ -76,11 +82,14 @@ export const ITEMS = [
     name: { th: 'แจ็กเก็ตสตรีทมิ้นต์', en: 'Mint Street Jacket' },
     torso: `
       <path d="M168 242 Q200 234 232 242 L236 318 Q200 326 164 318 Z" fill="#7CE0C3" stroke="{outline}" stroke-width="3.3" stroke-linejoin="round"/>
+      <path d="M165 310 Q200 318 235 310 L236 318 Q200 326 164 318 Z" fill="rgba(27,23,32,0.11)"/>
       <path d="M190 242 L210 242 L210 318 L190 318 Z" fill="#FFFFFF" stroke="{outline}" stroke-width="2.5"/>
-      <path d="M195 270 L205 270 M195 282 L205 282" stroke="#4A3759" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M195 270 L205 270 M195 282 L205 282" stroke="{outline}" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M186 246 L186 314 M214 246 L214 314" fill="none" stroke="{outline}" stroke-width="1.3" stroke-dasharray="3 3" opacity="0.4"/>
+      <path d="M170 286 Q177 290 183 288 M230 286 Q223 290 217 288" fill="none" stroke="{outline}" stroke-width="1.45" stroke-linecap="round" opacity="0.48"/>
     `,
-    sleeveL: `<path d="M170 244 Q146 274 142 310 Q154 318 168 309 Q175 284 180 256 Z" fill="#7CE0C3" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/><path d="M143 302 Q155 310 168 301" fill="none" stroke="#FFFFFF" stroke-width="5"/>`,
-    sleeveR: `<path d="M230 244 Q254 274 258 310 Q246 318 232 309 Q225 284 220 256 Z" fill="#7CE0C3" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/><path d="M257 302 Q245 310 232 301" fill="none" stroke="#FFFFFF" stroke-width="5"/>`
+    sleeveL: `<path d="M170 244 Q146 274 142 310 Q154 318 168 309 Q175 284 180 256 Z" fill="#7CE0C3" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/><path d="M168 258 Q164 285 167 308 L159 311 Q157 284 164 256 Z" fill="rgba(27,23,32,0.10)"/><path d="M149 286 Q157 290 165 285" fill="none" stroke="{outline}" stroke-width="1.45" stroke-linecap="round" opacity="0.48"/><path d="M143 302 Q155 310 168 301" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>`,
+    sleeveR: `<path d="M230 244 Q254 274 258 310 Q246 318 232 309 Q225 284 220 256 Z" fill="#7CE0C3" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/><path d="M232 258 Q236 285 233 308 L241 311 Q243 284 236 256 Z" fill="rgba(27,23,32,0.10)"/><path d="M251 286 Q243 290 235 285" fill="none" stroke="{outline}" stroke-width="1.45" stroke-linecap="round" opacity="0.48"/><path d="M257 302 Q245 310 232 301" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>`
   },
   {
     id: 'top_04',
@@ -88,10 +97,12 @@ export const ITEMS = [
     name: { th: 'เสื้อยืดดาวเหลือง', en: 'Star Graphic Tee' },
     torso: `
       <path d="M169 242 Q200 235 231 242 L233 316 Q200 324 167 316 Z" fill="#FFF3B0" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M175 242 Q200 253 225 242 Q200 245 175 242 Z M168 308 Q200 316 232 308 L233 316 Q200 324 167 316 Z" fill="rgba(27,23,32,0.10)"/>
       <path d="M200 258 L205 270 L218 271 L208 279 L211 292 L200 285 L189 292 L192 279 L182 271 L195 270 Z" fill="#FF9E64" stroke="{outline}" stroke-width="2.3" stroke-linejoin="round"/>
+      <path d="M172 296 Q178 300 184 297 M228 296 Q222 300 216 297" fill="none" stroke="{outline}" stroke-width="1.4" stroke-linecap="round" opacity="0.48"/>
     `,
-    sleeveL: `<path d="M170 244 Q152 256 148 276 Q160 283 172 275 Q176 264 179 254 Z" fill="#FFF3B0" stroke="{outline}" stroke-width="3.1" stroke-linejoin="round"/>`,
-    sleeveR: `<path d="M230 244 Q248 256 252 276 Q240 283 228 275 Q224 264 221 254 Z" fill="#FFF3B0" stroke="{outline}" stroke-width="3.1" stroke-linejoin="round"/>`
+    sleeveL: `<path d="M170 244 Q152 256 148 276 Q160 283 172 275 Q176 264 179 254 Z" fill="#FFF3B0" stroke="{outline}" stroke-width="3.1" stroke-linejoin="round"/><path d="M167 254 Q165 267 171 275 L163 278 Q160 266 164 252 Z" fill="rgba(27,23,32,0.10)"/>`,
+    sleeveR: `<path d="M230 244 Q248 256 252 276 Q240 283 228 275 Q224 264 221 254 Z" fill="#FFF3B0" stroke="{outline}" stroke-width="3.1" stroke-linejoin="round"/><path d="M233 254 Q235 267 229 275 L237 278 Q240 266 236 252 Z" fill="rgba(27,23,32,0.10)"/>`
   },
   {
     id: 'top_05',
@@ -99,11 +110,14 @@ export const ITEMS = [
     name: { th: 'สเวตเตอร์ลาเวนเดอร์', en: 'Lavender Cozy Knit' },
     torso: `
       <path d="M168 244 Q200 232 232 244 L236 314 Q200 323 164 314 Z" fill="#C7B2FF" stroke="{outline}" stroke-width="3.3" stroke-linejoin="round"/>
+      <path d="M165 307 Q200 316 235 307 L236 314 Q200 323 164 314 Z" fill="rgba(27,23,32,0.10)"/>
       <path d="M176 244 Q200 258 224 244" fill="none" stroke="#E5DCFF" stroke-width="6" stroke-linecap="round"/>
       <path d="M166 306 Q200 315 234 306" fill="none" stroke="#E5DCFF" stroke-width="6"/>
+      <path d="M180 262 L180 302 M200 266 L200 306 M220 262 L220 302" fill="none" stroke="{outline}" stroke-width="1.35" stroke-dasharray="4 5" opacity="0.28"/>
+      <path d="M171 284 Q178 288 184 285 M229 284 Q222 288 216 285" fill="none" stroke="{outline}" stroke-width="1.4" stroke-linecap="round" opacity="0.46"/>
     `,
-    sleeveL: `<path d="M170 245 Q148 274 144 308 Q156 316 168 308 Q174 282 180 256 Z" fill="#C7B2FF" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/>`,
-    sleeveR: `<path d="M230 245 Q252 274 256 308 Q244 316 232 308 Q226 282 220 256 Z" fill="#C7B2FF" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/>`
+    sleeveL: `<path d="M170 245 Q148 274 144 308 Q156 316 168 308 Q174 282 180 256 Z" fill="#C7B2FF" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/><path d="M168 258 Q164 284 167 308 L159 310 Q157 284 164 256 Z" fill="rgba(27,23,32,0.10)"/><path d="M149 286 Q157 290 165 285" fill="none" stroke="{outline}" stroke-width="1.4" stroke-linecap="round" opacity="0.46"/>`,
+    sleeveR: `<path d="M230 245 Q252 274 256 308 Q244 316 232 308 Q226 282 220 256 Z" fill="#C7B2FF" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/><path d="M232 258 Q236 284 233 308 L241 310 Q243 284 236 256 Z" fill="rgba(27,23,32,0.10)"/><path d="M251 286 Q243 290 235 285" fill="none" stroke="{outline}" stroke-width="1.4" stroke-linecap="round" opacity="0.46"/>`
   },
 
   /* Phase 2 Additions (top_06 - top_50) */
@@ -111,11 +125,11 @@ export const ITEMS = [
   makeTop('top_07', 'male', 'เสื้อยืดลายทางกะลาสี', 'Navy Stripe Tee', 'std', '#FFFFFF', 'short', '#4E6299', `<path d="M168 260 L232 260 M167 274 L233 274 M166 288 L234 288 M165 302 L235 302" stroke="#4E6299" stroke-width="6"/>`),
   makeTop('top_08', 'female', 'เสื้อครอปชมพูโบว์หน้า', 'Pink Ribbon Crop', 'crop', '#FFC2DE', 'puff', '#FFC2DE', `<circle cx="200" cy="258" r="5" fill="#FF6B9E" stroke="{outline}" stroke-width="2"/><polygon points="200,258 186,250 186,266" fill="#FF6B9E" stroke="{outline}" stroke-width="1.8"/><polygon points="200,258 214,250 214,266" fill="#FF6B9E" stroke="{outline}" stroke-width="1.8"/>`),
   makeTop('top_09', 'male', 'เบลเซอร์โรงเรียนกรมท่า', 'School Blazer Navy', 'std', '#4A5D94', 'long', '#4A5D94', `<polygon points="188,242 212,242 200,280" fill="#FFFFFF" stroke="{outline}" stroke-width="2"/><polygon points="197,246 203,246 205,274 200,282 195,274" fill="#FF6B8A" stroke="{outline}" stroke-width="1.6"/>`, '#FFE38A'),
-  makeTop('top_10', 'female', 'เบลเซอร์ครีมเนกไทโบว์', 'Cream Academy Jacket', 'std', '#FFF3DF', 'long', '#FFF3DF', `<polygon points="188,242 212,242 200,276" fill="#FFFFFF" stroke="{outline}" stroke-width="2"/><path d="M192 252 L208 252 L200 268 Z" fill="#C7B2FF" stroke="{outline}" stroke-width="1.6"/><circle cx="200" cy="292" r="3" fill="#4A3759"/><circle cx="200" cy="306" r="3" fill="#4A3759"/>`, '#D9A875'),
+  makeTop('top_10', 'female', 'เบลเซอร์ครีมเนกไทโบว์', 'Cream Academy Jacket', 'std', '#FFF3DF', 'long', '#FFF3DF', `<polygon points="188,242 212,242 200,276" fill="#FFFFFF" stroke="{outline}" stroke-width="2"/><path d="M192 252 L208 252 L200 268 Z" fill="#C7B2FF" stroke="{outline}" stroke-width="1.6"/><circle cx="200" cy="292" r="3" fill="{outline}"/><circle cx="200" cy="306" r="3" fill="{outline}"/>`, '#D9A875'),
   makeTop('top_11', 'nonbinary', 'ฮู้ดดี้กบเขียวน่ารัก', 'Froggy Green Hoodie', 'hoodie', '#98E3A6', 'long', '#98E3A6', `<rect x="178" y="282" width="44" height="24" rx="10" fill="#C7F5CE" stroke="{outline}" stroke-width="2.2"/><circle cx="192" cy="260" r="3.2" fill="{outline}"/><circle cx="208" cy="260" r="3.2" fill="{outline}"/>`, '#6CC97E'),
   makeTop('top_12', 'male', 'ฮู้ดดี้ดำสายสตรีท', 'Midnight Street Hoodie', 'hoodie', '#453B59', 'long', '#453B59', `<path d="M188 262 L212 262 L206 286 L194 286 Z" fill="#7CE0C3" stroke="{outline}" stroke-width="2"/><path d="M192 246 L192 268 M208 246 L208 268" stroke="#FFE38A" stroke-width="2.6"/>`, '#7CE0C3'),
   makeTop('top_13', 'female', 'เสื้อเปิดไหล่ฟ้าพาสเทล', 'Sky Off-Shoulder', 'crop', '#A8E0FF', 'puff', '#FFFFFF', `<path d="M168 250 Q200 262 232 250" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>`),
-  makeTop('top_14', 'nonbinary', 'เสื้อเชิ้ตขาวผูกเนกไท', 'Crisp White Shirt', 'std', '#FFFFFF', 'long', '#FFFFFF', `<path d="M184 242 L200 258 L216 242" fill="none" stroke="{outline}" stroke-width="2.6"/><circle cx="200" cy="272" r="2.6" fill="#4A3759"/><circle cx="200" cy="288" r="2.6" fill="#4A3759"/><circle cx="200" cy="304" r="2.6" fill="#4A3759"/>`, '#E2E0F0'),
+  makeTop('top_14', 'nonbinary', 'เสื้อเชิ้ตขาวผูกเนกไท', 'Crisp White Shirt', 'std', '#FFFFFF', 'long', '#FFFFFF', `<path d="M184 242 L200 258 L216 242" fill="none" stroke="{outline}" stroke-width="2.6"/><circle cx="200" cy="272" r="2.6" fill="{outline}"/><circle cx="200" cy="288" r="2.6" fill="{outline}"/><circle cx="200" cy="304" r="2.6" fill="{outline}"/>`, '#E2E0F0'),
   makeTop('top_15', 'male', 'แจ็กเก็ตยีนส์เท่', 'Classic Denim Jacket', 'std', '#6DA4E8', 'long', '#6DA4E8', `<rect x="190" y="242" width="20" height="76" fill="#FFFFFF" stroke="{outline}" stroke-width="2.2"/><rect x="172" y="266" width="14" height="12" rx="2" fill="#5184C7" stroke="{outline}" stroke-width="1.8"/><rect x="214" y="266" width="14" height="12" rx="2" fill="#5184C7" stroke="{outline}" stroke-width="1.8"/>`, '#5184C7'),
   makeTop('top_16', 'female', 'คาร์ดิแกนไหมพรมพีช', 'Peach Knit Cardigan', 'std', '#FFC9B5', 'long', '#FFC9B5', `<path d="M192 242 L208 242 L208 318 L192 318 Z" fill="#FFFFFF" stroke="{outline}" stroke-width="2"/><circle cx="186" cy="274" r="3" fill="#FFFFFF" stroke="{outline}" stroke-width="1.5"/><circle cx="186" cy="292" r="3" fill="#FFFFFF" stroke="{outline}" stroke-width="1.5"/>`, '#FFE5DB'),
   makeTop('top_17', 'nonbinary', 'เสื้อกั๊กนักเรียนมิ้นต์', 'Mint Sweater Vest', 'std', '#7CE0C3', 'long', '#FFFFFF', `<path d="M184 242 L200 270 L216 242 Z" fill="#FFFFFF" stroke="{outline}" stroke-width="2.2"/><path d="M167 306 L233 306" stroke="#FFFFFF" stroke-width="4"/>`),
@@ -136,7 +150,7 @@ export const ITEMS = [
   makeTop('top_32', 'nonbinary', 'เสื้อยืดหน้าแมวยิ้ม', 'Smile Kitty Tee', 'std', '#E5DCFF', 'short', '#FFFFFF', `<polygon points="184,264 190,252 196,264" fill="#FFFFFF" stroke="{outline}" stroke-width="2"/><polygon points="204,264 210,252 216,264" fill="#FFFFFF" stroke="{outline}" stroke-width="2"/><circle cx="200" cy="278" r="17" fill="#FFFFFF" stroke="{outline}" stroke-width="2.2"/><circle cx="194" cy="276" r="2.2" fill="{outline}"/><circle cx="206" cy="276" r="2.2" fill="{outline}"/>`),
   makeTop('top_33', 'female', 'เสื้อไหมพรมคอเต่าขาว', 'White Turtleneck', 'std', '#FFFFFF', 'long', '#FFFFFF', `<rect x="184" y="228" width="32" height="18" rx="6" fill="#FFFFFF" stroke="{outline}" stroke-width="2.8"/><path d="M188 246 L188 314 M200 246 L200 314 M212 246 L212 314" stroke="#E8E0F0" stroke-width="2"/>`),
   makeTop('top_34', 'male', 'เสื้อโปโลสปอร์ตฟ้า', 'Sky Polo Shirt', 'std', '#8FD3FF', 'short', '#8FD3FF', `<path d="M184 242 L200 258 L216 242" fill="#FFFFFF" stroke="{outline}" stroke-width="2.2"/><path d="M200 258 L200 278" stroke="{outline}" stroke-width="2.4"/>`, '#FFFFFF'),
-  makeTop('top_35', 'nonbinary', 'แจ็กเก็ตกันลมเหลือง', 'Yellow Windbreaker', 'std', '#FFE38A', 'long', '#FFE38A', `<path d="M167 272 L233 272" stroke="#FFFFFF" stroke-width="10"/><path d="M200 242 L200 318" stroke="{outline}" stroke-width="2.2"/>`, '#4A3759'),
+  makeTop('top_35', 'nonbinary', 'แจ็กเก็ตกันลมเหลือง', 'Yellow Windbreaker', 'std', '#FFE38A', 'long', '#FFE38A', `<path d="M167 272 L233 272" stroke="#FFFFFF" stroke-width="10"/><path d="M200 242 L200 318" stroke="{outline}" stroke-width="2.2"/>`, '{outline}'),
   makeTop('top_36', 'female', 'เสื้อแขนตุ๊กตาสตรอว์ฯ', 'Berry Puff Top', 'crop', '#FFFFFF', 'puff', '#FF8CA8', `<circle cx="194" cy="268" r="5" fill="#FF6B8A"/><circle cx="206" cy="268" r="5" fill="#FF6B8A"/><path d="M194 263 L200 254 L206 263" fill="none" stroke="#6CC97E" stroke-width="2.5"/>`),
   makeTop('top_37', 'male', 'เสื้อเกราะแฟนตาซีเงิน', 'Silver Knight Tunic', 'std', '#CFD8E8', 'short', '#9AA8C2', `<path d="M168 242 L232 242 L226 286 L200 302 L174 286 Z" fill="#E8EEF7" stroke="{outline}" stroke-width="2.5"/><path d="M200 254 L200 288 M184 268 L216 268" stroke="#FFE38A" stroke-width="4.5"/>`),
   makeTop('top_38', 'female', 'เสื้อแม่มดม่วงเข้ม', 'Starry Witch Top', 'dressTop', '#6E50A6', 'wide', '#6E50A6', `<path d="M174 242 L200 268 L226 242" fill="#FFE38A" stroke="{outline}" stroke-width="2"/><circle cx="200" cy="288" r="6" fill="#FFE38A"/>`, '#FFE38A'),

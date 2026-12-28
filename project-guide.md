@@ -1,6 +1,6 @@
 # Project-Guide (เอกสารนำทางโปรเจกต์เกม)
 
-- **เวอร์ชันเอกสาร:** `build# ver 1.08`
+- **เวอร์ชันเอกสาร:** `build# ver 1.09`
 - **อัปเดตล่าสุด:** `2026-12-28`
 
 ---
@@ -146,7 +146,7 @@ game-project/
 - **4 รอบการดำเนินงาน (คงเมนู/UI/ตัวแปร/ID เดิม 100%):**
   1. **รอบ A — โครงตัวละครฐาน + เส้นหมึกดำ + Export HD + Preset 3 ระดับ:** *(เสร็จแล้วใน `build# ver 1.07`)* รีวาด `core/chibi-rig.js` (`1.01`) เป็นหน้าแก้มป่องนุ่ม (Mochi Cheek), เส้นหนา-บางแบบ G-Pen, เงาใต้คาง/หน้าผาก 2 ชั้น, ขีดแก้ม `///`, หูเส้นหยัก, แขนมือไร้รอยต่อ, ขาปลายเรียว + อัปเกรด `core/export-png.js` (`1.01`) เป็น `1600×2000` + ปรับ Preset 3 ระดับใน `modules/body-skin/index.js` (`1.01`: จิ๋ว `1:1.6`, กลาง `1:2.0`, โปร่ง `1:2.5`)
   2. **รอบ B — รีวาดดวงตา 36 แบบ + ทรงผม 50 ทรง:** *(เสร็จแล้วใน `build# ver 1.08`)* รีวาด `modules/eyes/index.js` (`1.02`) เป็นตาขาวเปิดข้าง + เงาเปลือกตาบน `#DDE0F0` + ขอบตาล่างเรียว (`1.7px`) + ขนตาบนแบบพู่กันปลายเรียว (`fill="{outline}"`) พร้อมเส้นชั้นตาและแววตา 3 ชั้น และรีวาด `modules/hair/index.js` (`1.02`) เพิ่มไฮไลต์แฉกอนิเมะ `CROWN_SHINE` + เส้นซอยผมด้านในละเอียด (`1.45–1.7px`) ครบ 18 ทรงหลัง + 10 ทรงหน้า + 17 เครื่องประดับผม (คง ID/ชื่อ TH-EN/เพศเดิมครบ 100%)
-  3. **รอบ C — รีวาดเสื้อผ้า 95 ชิ้น + เครื่องประดับ 65 ชิ้น:** (`tops` 50, `bottoms` 45, `socks` 20, `shoes` 25, `bags` 20) เพิ่มเส้นหนา-บาง รอยพับผ้า ตะเข็บ เงาใต้คอ/เอว และขอบลูกไม้มือวาด
+  3. **รอบ C — รีวาดเสื้อผ้า 95 ชิ้น + เครื่องประดับ 65 ชิ้น + เพิ่มเอฟเฟกต์ 5 แบบ:** *(เสร็จแล้วใน `build# ver 1.09`)* รีวาด `tops` (`1.02`, 50 ชิ้น), `bottoms` (`1.02`, 45 ชิ้น), `socks` (`1.02`, 20 ชิ้น), `shoes` (`1.02`, 25 ชิ้น), `bags` (`1.02`, 20 ชิ้น) เพิ่มเงา Cel 2 ชั้น, เส้นรอยพับผ้า/ตะเข็บ/ขอบลูกไม้, ไฮไลต์เงาวาวรองเท้าและกระเป๋า (แทนที่เส้น `#4A3759` เดิมทั้งหมดเป็น `#1B1720`) พร้อมสร้างโมดูลเอฟเฟกต์แยกอิสระ `modules/fx/index.js` (`1.00`) เพิ่มเอฟเฟกต์ใหม่ **5 แบบ** (รวม **6 แบบ**: คลาสสิก, ซากุระปลิว, ฟองสบู่พาสเทล, คอนเฟตตีปาร์ตี้, หิมะคริสตัล, วงเวทออร่าดาว) เลือกเปลี่ยนได้ทันทีจากแถบควบคุมแอนิเมชันและรองรับสลับภาษา TH/EN
   4. **รอบ D — ยกระดับความคมชัดพื้นหลัง 20 ฉาก + ปิดเฟส 4:** (`modules/backgrounds/`) เส้นตัดขอบมือวาดเข้าชุดกับตัวละคร + ทดสอบทุกหน้าจอ/PWA One-Step Install และปิดงาน
 
 ---
@@ -155,27 +155,28 @@ game-project/
 
 | ไฟล์ / โมดูล | หน้าที่ | เวอร์ชันปัจจุบัน | หมายเหตุ |
 | :--- | :--- | :--- | :--- |
-| `project-guide.md` | เอกสารนำทางโปรเจกต์ กฎเหล็ก และ Blueprint เกม RuRi Dress Up | `build# ver 1.08` | สรุปผลยกเครื่องลายเส้นมือวาด **รอบ B** (ดวงตา 36 แบบ + ทรงผม 50 ทรง) |
-| `index.html` | เปลือก Web App / PWA + `#rewardModal` + ลิงก์ `?v=1.04` | `build# ver 1.04` | อัปเดต `#buildBadge` และ `core/app.js?v=1.04` |
-| `styles/main.css` | สไตล์ Crisp Pastel Anime/Gacha UI (Responsive) | `build# ver 1.01` | ไม่ได้แก้ไขในรอบ B |
-| `assets/icon.svg` | ไอคอนแอป RuRi Dress Up (SVG) | `build# ver 1.00` | ไม่ได้แก้ไขในรอบ B |
-| `manifest.webmanifest` | ตั้งค่าติดตั้ง One-Step PWA (Win 11 / Android / iOS) | `build# ver 1.00` | ไม่ได้แก้ไขในรอบ B |
-| `sw.js` | Service Worker แคชตามเวอร์ชัน `ruri-dress-up-v1.04` | `build# ver 1.04` | อัปเดต `CACHE_NAME` และ URL ของไฟล์ที่แก้ในรอบ B |
-| `core/version-manifest.js` | ทะเบียนเลขเวอร์ชันกลางสำหรับ `?v=x.xx` | `build# ver 1.04` | ปรับ `APP_VERSION = '1.04'`, `eyes: '1.02'`, `hair: '1.02'` |
-| `core/module-loader.js` | ตัวโหลดโมดูล Lazy Loading + Cache Busting | `build# ver 1.04` | อัปเดต import `./version-manifest.js?v=1.04` |
-| `core/app-state.js` | จัดการ State, Undo Stack, `localStorage` | `build# ver 1.00` | ไม่ได้แก้ไขในรอบ B |
-| `core/chibi-rig.js` | 2-Layer Bone Rig SVG + ลายเส้นมือวาดหมึกดำ `#1B1720` + 60fps FX | `build# ver 1.01` | ไม่ได้แก้ไขในรอบ B (ยกเครื่องแล้วในรอบ A) |
-| `core/export-png.js` | ส่งออก PNG **Ultra-HD 1600×2000** พร้อมลายน้ำหมึกดำ `#1B1720` | `build# ver 1.01` | ไม่ได้แก้ไขในรอบ B (ยกเครื่องแล้วในรอบ A) |
-| `core/app.js` | ตัวควบคุมแอปหลัก, UI, Filter, Randomize, i18n, Save Slots, VIP | `build# ver 1.04` | อัปเดต import `?v=1.04` เท่านั้น (คง UI/เมนู/ตัวแปรเดิม) |
-| `modules/i18n/index.js` | คำแปลภาษา ไทย / English | `build# ver 1.01` | ไม่ได้แก้ไขในรอบ B |
-| `modules/body-skin/index.js` | 3 เพศ, **16 สีผิว (ขาว→ดำ)**, Preset 3 ระดับ (1:1.6 / 1:2.0 / 1:2.5) | `build# ver 1.01` | ไม่ได้แก้ไขในรอบ B (ยกเครื่องแล้วในรอบ A) |
-| `modules/eyes/index.js` | ดวงตามือวาดหมึกดำครบสเปก (**36 แบบไม่ซ้ำ**) | `build# ver 1.02` | **รอบ B:** ขนตาพู่กันปลายเรียว, เงาเปลือกตาบน, ขอบตาล่างเรียว, แววตา 3 ชั้น |
-| `modules/hair/index.js` | ทรงผมมือวาดหมึกดำครบสเปก (**50 ทรงไม่ซ้ำ**, front+back) | `build# ver 1.02` | **รอบ B:** ไฮไลต์แฉกอนิเมะ `CROWN_SHINE` + เส้นซอยผมละเอียด 18 หลัง/10 หน้า/17 ประดับ |
-| `modules/tops/index.js` | เสื้อครบสเปก (**50 แบบไม่ซ้ำ**) | `build# ver 1.01` | ไม่ได้แก้ไขในเฟส 3 |
-| `modules/bottoms/index.js` | กางเกง/กระโปรงครบสเปก (**45 แบบไม่ซ้ำ**) | `build# ver 1.01` | ไม่ได้แก้ไขในเฟส 3 (**50×45 = 2,250 คู่แมตช์**) |
-| `modules/socks/index.js` | ถุงเท้าครบสเปก (**20 แบบไม่ซ้ำ**) | `build# ver 1.01` | ไม่ได้แก้ไขในเฟส 3 |
-| `modules/shoes/index.js` | รองเท้าครบสเปก (**25 แบบไม่ซ้ำ**) | `build# ver 1.01` | ไม่ได้แก้ไขในเฟส 3 |
-| `modules/bags/index.js` | กระเป๋าครบสเปก (**20 แบบไม่ซ้ำ**) | `build# ver 1.01` | ไม่ได้แก้ไขในเฟส 3 |
+| `project-guide.md` | เอกสารนำทางโปรเจกต์ กฎเหล็ก และ Blueprint เกม RuRi Dress Up | `build# ver 1.09` | สรุปผลยกเครื่องลายเส้นมือวาด **รอบ C** (160 ชิ้น) + เพิ่มเอฟเฟกต์ใหม่ **5 แบบ** |
+| `index.html` | เปลือก Web App / PWA + `#fxStyleSelect` + ลิงก์ `?v=1.05` | `build# ver 1.05` | เพิ่ม dropdown `#fxStyleSelect` ข้างปุ่ม FX, อัปเดต `#buildBadge` & `?v=1.05` |
+| `styles/main.css` | สไตล์ Crisp Pastel Anime/Gacha UI (Responsive) | `build# ver 1.02` | เพิ่มสไตล์ `.fx-group`/`.fx-select` และ `flex-wrap` ใน `.anim-bar` |
+| `assets/icon.svg` | ไอคอนแอป RuRi Dress Up (SVG) | `build# ver 1.00` | ไม่ได้แก้ไขในรอบ C |
+| `manifest.webmanifest` | ตั้งค่าติดตั้ง One-Step PWA (Win 11 / Android / iOS) | `build# ver 1.00` | ไม่ได้แก้ไขในรอบ C |
+| `sw.js` | Service Worker แคชตามเวอร์ชัน `ruri-dress-up-v1.05` | `build# ver 1.05` | อัปเดต `CACHE_NAME` และ URL ของไฟล์ที่แก้ในรอบ C |
+| `core/version-manifest.js` | ทะเบียนเลขเวอร์ชันกลางสำหรับ `?v=x.xx` | `build# ver 1.05` | ปรับ `APP_VERSION = '1.05'`, `tops`–`bags` `'1.02'`, เพิ่ม `fx: '1.00'` |
+| `core/module-loader.js` | ตัวโหลดโมดูล Lazy Loading + Cache Busting | `build# ver 1.05` | อัปเดต import `./version-manifest.js?v=1.05` |
+| `core/app-state.js` | จัดการ State, Undo Stack, `localStorage` | `build# ver 1.01` | เพิ่ม `animation.fxId: 'fx_classic'` ในค่าเริ่มต้น |
+| `core/chibi-rig.js` | 2-Layer Bone Rig SVG + ลายเส้นมือวาดหมึกดำ `#1B1720` + FX 6 แบบ | `build# ver 1.02` | เพิ่ม `setFxPreset()` รองรับทั้งชั้น `layerFxBack` และ `layerFxFront` |
+| `core/export-png.js` | ส่งออก PNG **Ultra-HD 1600×2000** พร้อมลายน้ำหมึกดำ `#1B1720` | `build# ver 1.01` | ไม่ได้แก้ไขในรอบ C (ยกเครื่องแล้วในรอบ A) |
+| `core/app.js` | ตัวควบคุมแอปหลัก, UI, Filter, Randomize, i18n, Save Slots, VIP, FX | `build# ver 1.05` | โหลด `modules/fx`, เชื่อม `#fxStyleSelect` TH/EN และอัปเดต import `?v=` |
+| `modules/i18n/index.js` | คำแปลภาษา ไทย / English | `build# ver 1.01` | ไม่ได้แก้ไขในรอบ C |
+| `modules/body-skin/index.js` | 3 เพศ, **16 สีผิว (ขาว→ดำ)**, Preset 3 ระดับ (1:1.6 / 1:2.0 / 1:2.5) | `build# ver 1.01` | ไม่ได้แก้ไขในรอบ C (ยกเครื่องแล้วในรอบ A) |
+| `modules/eyes/index.js` | ดวงตามือวาดหมึกดำครบสเปก (**36 แบบไม่ซ้ำ**) | `build# ver 1.02` | ไม่ได้แก้ไขในรอบ C (ยกเครื่องแล้วในรอบ B) |
+| `modules/hair/index.js` | ทรงผมมือวาดหมึกดำครบสเปก (**50 ทรงไม่ซ้ำ**, front+back) | `build# ver 1.02` | ไม่ได้แก้ไขในรอบ C (ยกเครื่องแล้วในรอบ B) |
+| `modules/tops/index.js` | เสื้อมือวาดหมึกดำครบสเปก (**50 แบบไม่ซ้ำ**) | `build# ver 1.02` | **รอบ C:** เงา Cel 2 ชั้น, รอยพับแขน/ตัว, ตะเข็บ, ลบเส้น `#4A3759` เดิม |
+| `modules/bottoms/index.js` | กางเกง/กระโปรงมือวาดหมึกดำ (**45 แบบไม่ซ้ำ**) | `build# ver 1.02` | **รอบ C:** เงาขอบเอว Cel 2 ชั้น, รอยพับเข่า/จีบ, ตะเข็บเดินเส้น (**2,250 คู่แมตช์**) |
+| `modules/socks/index.js` | ถุงเท้ามือวาดหมึกดำ (**20 แบบไม่ซ้ำ**) | `build# ver 1.02` | **รอบ C:** ขอบจั๊ม, เงาข้อเท้า Cel 2 ชั้น, รอยย่นผ้ามือวาด |
+| `modules/shoes/index.js` | รองเท้ามือวาดหมึกดำ (**25 แบบไม่ซ้ำ**) | `build# ver 1.02` | **รอบ C:** ไฮไลต์เงาวาวหัวรองเท้า, เงาพื้น Cel 2 ชั้น, เส้นเย็บขอบพื้น |
+| `modules/bags/index.js` | กระเป๋ามือวาดหมึกดำ (**20 แบบไม่ซ้ำ**) | `build# ver 1.02` | **รอบ C:** เงาก้นกระเป๋า/ฝากระเป๋า, ไฮไลต์เงาวาว, เส้นเย็บตะเข็บ |
+| `modules/fx/index.js` | เอฟเฟกต์ประกอบฉากมือวาด (**6 แบบไม่ซ้ำ**) | `build# ver 1.00` | **สร้างใหม่:** คลาสสิก + ซากุระ, ฟองสบู่, คอนเฟตตี, หิมะคริสตัล, วงเวทออร่าดาว |
 | `modules/backgrounds/index.js` | พื้นหลังครบสเปก (**20 ฉาก + 1 โปร่งใส = 21 รายการ**) | `build# ver 1.01` | คง `bg_01`–`bg_04_transparent`, Zero gradient ID collisions |
 | `modules/animations-basic/index.js` | ท่าทางพื้นฐานครบสเปก (**20 ท่าไม่ซ้ำ**) | `build# ver 1.01` | คง `basic_idle`–`basic_peace`, สูตร `sample(t)` ต่างกัน 100% |
 | `modules/animations-dance/index.js` | ท่าเต้นครบสเปก (**30 ท่าไม่ซ้ำ**) | `build# ver 1.01` | คง `dance_kpop`–`dance_disco`, รวมแอนิเมชัน 50 ท่า |
@@ -219,6 +220,11 @@ game-project/
   - รีวาดดวงตาครบทั้ง **36 แบบ** (`modules/eyes/index.js` `1.02`): ตาขาวเปิดข้างสไตล์มือวาด + เงาเปลือกตาบน `#DDE0F0` + ขอบตาล่างเส้นบาง `1.7px` + ขนตาบนแบบพู่กันหนา-เรียวปลาย (`fill="{outline}"`) พร้อมเส้นชั้นตาคู่ และม่านตาเงา 3 ชั้น (คง ID, ชื่อ TH/EN, เพศ และลูกเล่นดวงตาเดิมครบ 36 แบบ ปลอด gradient)
   - รีวาดทรงผมครบทั้ง **50 ทรง** (`modules/hair/index.js` `1.02`): เพิ่มไฮไลต์มงกุฎผมแฉกอนิเมะ (`CROWN_SHINE`) + เส้นซอยช่อผมด้านในละเอียด (`1.45–1.7px`) บนโครงผมหลัง 18 แบบ, ผมหน้า 10 แบบ, เครื่องประดับผม 17 แบบ และทรง inline `hair_01`–`hair_05` (คง ID, ชื่อ TH/EN, เพศ และโครงสร้างไม่ซ้ำกัน 100% ปลอด gradient)
   - อัปเดต Cache Busting เป็น `?v=1.04` (`sw.js`, `index.html`, `version-manifest.js`, `module-loader.js`, `app.js`) และตรวจผ่านทั้ง `tools/validate-project.ps1` + XML/Token/Key Reference QA (**0 errors, 0 duplicates, 0 XML errors, 0 missing refs**)
+- **ยกเครื่องลายเส้นมือวาดหมึกดำคมชัด — รอบ C + เอฟเฟกต์ใหม่ 5 แบบ (`build# ver 1.09`):**
+  - รีวาดเสื้อผ้าและเครื่องประดับครบทั้ง **160 ชิ้น** (`tops` 50, `bottoms` 45, `socks` 20, `shoes` 25, `bags` 20 → ทุกไฟล์ `v1.02`): เพิ่มเงา Cel 2 ชั้น (`rgba(27,23,32,...)`), รอยพับผ้า/ข้อเท้า/เข่า, ตะเข็บเดินเส้น, ไฮไลต์เงาวาวรองเท้าและกระเป๋า พร้อมเปลี่ยนเส้นขอบ `#4A3759` ที่เหลือทั้งหมดเป็น `{outline}` (`#1B1720`) คง ID/ชื่อ TH-EN/เพศเดิมครบ 100% ปลอด gradient
+  - สร้างโมดูลแยกอิสระ `modules/fx/index.js` (`1.00`) เพิ่มเอฟเฟกต์ใหม่ **5 แบบ** (รวม **6 แบบ**): ✨ ประกายคลาสสิก (`fx_classic`), 🌸 กลีบซากุระปลิว (`fx_sakura`), 🫧 ฟองสบู่พาสเทล (`fx_bubbles`), 🎉 คอนเฟตตีปาร์ตี้ (`fx_confetti`), ❄️ หิมะคริสตัล (`fx_snow`), 🌙 วงเวทออร่าดาว (`fx_magic` — มีวงเวทหมุนด้านหลังตัวละครใน `layerFxBack`)
+  - เชื่อม `setFxPreset()` ใน `core/chibi-rig.js` (`1.02`), `animation.fxId` ใน `core/app-state.js` (`1.01`), และตัวเลือก `#fxStyleSelect` ข้างปุ่ม FX (รองรับเปลี่ยนภาษา TH/EN ทันที และเปิด FX อัตโนมัติเมื่อเลือกสไตล์)
+  - อัปเดต Cache Busting เป็น `?v=1.05` และตรวจผ่านทั้ง `tools/validate-project.ps1` + Deep XML/FX QA (**0 errors, 0 duplicates, 0 XML errors, 0 gradients**)
 
 ---
 
@@ -255,14 +261,20 @@ game-project/
   - `modules/hair/index.js` (`1.01` → `1.02`): รีวาดทรงผม 50 ทรง เพิ่มไฮไลต์แฉกอนิเมะ `CROWN_SHINE`, เส้นซอยช่อผมละเอียดด้านใน และอัปเกรดเครื่องประดับผม 17 แบบ
   - `core/version-manifest.js` (`1.03` → `1.04`), `core/module-loader.js` (`1.03` → `1.04`), `core/app.js` (`1.03` → `1.04`), `index.html` (`1.03` → `1.04`), `sw.js` (`1.03` → `1.04`) อัปเดต Cache Busting `?v=1.04` (คงไฟล์ที่ไม่เกี่ยวข้องทั้งหมดไว้ที่เวอร์ชันเดิม)
   - `project-guide.md` (`1.07` → `1.08`): อัปเดตทะเบียนเวอร์ชัน, สรุปผลรอบ B และสถานะงานค้างอยู่
+- **รอบ C — ลายเส้นมือวาดเสื้อผ้า & เครื่องประดับ 160 ชิ้น + เพิ่มเอฟเฟกต์ 5 แบบ (`+0.01` เฉพาะไฟล์ที่แก้ไขจริงตามกฎข้อ 5):**
+  - `modules/tops/index.js` (`1.01` → `1.02`), `modules/bottoms/index.js` (`1.01` → `1.02`), `modules/socks/index.js` (`1.01` → `1.02`), `modules/shoes/index.js` (`1.01` → `1.02`), `modules/bags/index.js` (`1.01` → `1.02`): เติมเงา Cel 2 ชั้น, รอยพับผ้า, ตะเข็บ และไฮไลต์เงาวาว; แทนที่ `stroke="#4A3759"` เป็น `{outline}` (`0` รายการตกค้าง)
+  - สร้างใหม่ `modules/fx/index.js` (`1.00`): เอฟเฟกต์ 6 แบบ (`fx_classic` + 5 แบบใหม่: `fx_sakura`, `fx_bubbles`, `fx_confetti`, `fx_snow`, `fx_magic`)
+  - `core/app-state.js` (`1.00` → `1.01`): เพิ่ม `animation.fxId: 'fx_classic'`
+  - `core/chibi-rig.js` (`1.01` → `1.02`): เพิ่ม `setFxPreset()` และรองรับแอนิเมชัน `layerFxBack` + `layerFxFront`
+  - `index.html` (`1.04` → `1.05`), `styles/main.css` (`1.01` → `1.02`), `core/app.js` (`1.04` → `1.05`), `core/version-manifest.js` (`1.04` → `1.05`), `core/module-loader.js` (`1.04` → `1.05`), `sw.js` (`1.04` → `1.05`): เพิ่ม `#fxStyleSelect`, เชื่อม Lazy Load `modules/fx` และอัปเดต Cache Busting `?v=1.05`
+  - `project-guide.md` (`1.08` → `1.09`): อัปเดตทะเบียนเวอร์ชัน, สรุปผลรอบ C + FX 6 แบบ และสถานะงานค้างอยู่
 
 ---
 
 ## 7. สิ่งที่ค้างอยู่ (Pending / Next Steps)
 
-- รอผู้ใช้ทดลองตรวจลายเส้นมือวาดหมึกดำ **รอบ B** (ดวงตา 36 แบบ + ทรงผม 50 ทรง) บนเว็บออนไลน์ https://peeravit980.github.io/ruri-dress-up/ (`ver 1.04`) ก่อนเริ่มรอบ C
+- รอผู้ใช้ทดลองตรวจลายเส้นมือวาดหมึกดำ **รอบ C** (เสื้อ 50, ล่าง 45, ถุงเท้า 20, รองเท้า 25, กระเป๋า 20) และ **เอฟเฟกต์ใหม่ 5 แบบ** (รวม 6 แบบ) บนเว็บออนไลน์ https://peeravit980.github.io/ruri-dress-up/ (`ver 1.05`) ก่อนเริ่มรอบ D
 - **แผนยกเครื่องลายเส้นมือวาดส่วนที่เหลือ (หัวข้อ 3.8):**
-  - **รอบ C:** รีวาดเสื้อผ้า 95 ชิ้น + เครื่องประดับ 65 ชิ้น (`tops` 50, `bottoms` 45, `socks` 20, `shoes` 25, `bags` 20) เพิ่มรอยพับผ้า ตะเข็บ เงา 2 ชั้น และลูกไม้มือวาด
   - **รอบ D:** ยกระดับความคมชัดพื้นหลัง 20 ฉาก (`modules/backgrounds/`) + **ปิดเฟส 4** (ทดสอบทุกหน้าจอ 60fps บน Android/iOS/Windows 11, One-Step Install PWA, Cache Busting, และต่อ Ad Network จริงเมื่อพร้อม)
   - *(หมายเหตุ: เครื่องยังไม่มี `node` จึงทดสอบอัตโนมัติด้วย `tools/validate-project.ps1` แทน)*
 
@@ -281,3 +293,4 @@ game-project/
 | `2026-12-28` | `project-guide.md` + 5 โมดูล + core/styles/index/sw/tools | `build# ver 1.06` / `1.02` | เฟส 3 ครบสเปก: พื้นหลัง 20+1 (21), ท่าทางพื้นฐาน 20, ท่าเต้น 30 (รวม 50 ท่า), สร้าง `save-slots` & `monetization` (VIP 56 ชิ้น ≈17.7%), แก้ regex `\bth:`/`\ben:` ใน validator และตรวจผ่าน 0 errors/0 duplicates |
 | `2026-12-28` | `project-guide.md` + `chibi-rig`/`export-png`/`body-skin`/manifest/loader/app/index/sw | `build# ver 1.07` / `1.03` | บันทึกแผนยกเครื่องลายเส้นมือวาด 4 รอบ (หัวข้อ 3.8) และดำเนิน **รอบ A**: เส้นหมึกดำ `#1B1720`, `geometricPrecision`, รีวาดโครงฐานแก้มป่องมือวาด + เงา 2 ชั้น, Export Ultra-HD `1600×2000`, Preset 3 ระดับ (1:1.6/1:2.0/1:2.5), ตรวจผ่าน 0 errors/0 duplicates |
 | `2026-12-28` | `project-guide.md` + `eyes`/`hair`/manifest/loader/app/index/sw | `build# ver 1.08` / `1.04` | **รอบ B:** รีวาดดวงตา 36 แบบ (`eyes` `1.02` ขนตาพู่กันปลายเรียว/เงาเปลือกตา/แววตา 3 ชั้น) และทรงผม 50 ทรง (`hair` `1.02` ไฮไลต์แฉกอนิเมะ `CROWN_SHINE`/เส้นซอยผมละเอียด), อัปเดต `?v=1.04` เฉพาะไฟล์ที่แก้, ตรวจผ่าน 0 errors/0 duplicates/0 XML errors |
+| `2026-12-28` | `project-guide.md` + `tops`/`bottoms`/`socks`/`shoes`/`bags` + `fx` (new) + core/styles/index/sw | `build# ver 1.09` / `1.05` | **รอบ C + เอฟเฟกต์ 5 แบบ:** รีวาดเสื้อผ้า/เครื่องประดับ 160 ชิ้น (`v1.02`, เงา Cel 2 ชั้น/รอยพับ/ตะเข็บ/ไฮไลต์เงาวาว, ลบเส้น `#4A3759`), เพิ่ม `modules/fx/index.js` (`1.00`, รวม 6 แบบ: คลาสสิก/ซากุระ/ฟองสบู่/คอนเฟตตี/หิมะ/วงเวทออร่าดาว), เชื่อม `#fxStyleSelect` TH/EN, อัปเดต `?v=1.05`, ตรวจผ่าน 0 errors/0 duplicates/0 XML errors |

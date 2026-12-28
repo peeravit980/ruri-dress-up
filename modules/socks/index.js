@@ -1,12 +1,15 @@
-/* RuRi Dress Up — Socks Module (Phase 2: 20 Unique Styles) (build# ver 1.01) */
-export const MODULE_VERSION = '1.01';
+/* RuRi Dress Up — Socks Module (Round C: 20 Hand-Drawn Black Ink Styles) (build# ver 1.02) */
+export const MODULE_VERSION = '1.02';
 
 function buildSock(topY, color, trim = null, detailL = '', detailR = '', asymColor = null) {
   const rCol = asymColor || color;
   const makeLeg = (x1, x2, col, detail) => {
     const mid = (x1 + x2) / 2;
     const body = `<path d="M${x1} ${topY} L${x2} ${topY} L${x2 - 1} 418 Q${mid} 422 ${x1 + 1} 418 Z" fill="${col}" stroke="{outline}" stroke-width="2.6" stroke-linejoin="round"/>`;
-    return `${body}${detail}`;
+    const shade = `<path d="M${x2 - 5} ${topY + 2} L${x2 - 1} 418 L${x2 - 6} 418 L${x2 - 8} ${topY + 2} Z" fill="rgba(27,23,32,0.10)"/>`;
+    const cuff = `<path d="M${x1 + 4} ${topY + 1} L${x1 + 4} ${topY + 7} M${mid} ${topY + 1} L${mid} ${topY + 7} M${x2 - 4} ${topY + 1} L${x2 - 4} ${topY + 7}" fill="none" stroke="{outline}" stroke-width="1.2" opacity="0.32"/>`;
+    const ankle = `<path d="M${x1 + 4} 404 Q${mid} 407 ${x2 - 4} 404" fill="none" stroke="{outline}" stroke-width="1.35" stroke-linecap="round" opacity="0.48"/>`;
+    return `${body}${shade}${cuff}${ankle}${detail}`;
   };
   return {
     left: makeLeg(171, 194, color, `${trim ? trim(171, 194, topY) : ''}${detailL}`),
@@ -15,18 +18,22 @@ function buildSock(topY, color, trim = null, detailL = '', detailR = '', asymCol
 }
 
 export const ITEMS = [
-  /* Phase 1 Preserved IDs (sock_01 - sock_04) */
+  /* Phase 1 Preserved IDs (sock_01 - sock_04) — Round C Hand-Drawn Black Ink */
   {
     id: 'sock_01',
     gender: 'nonbinary',
     name: { th: 'ข้อสั้นขาวแถบชมพู', en: 'White Ankle Pink Stripe' },
     left: `
-      <path d="M172 390 L193 390 L192 418 L172 418 Z" fill="#FFFFFF" stroke="{outline}" stroke-width="2.6"/>
+      <path d="M172 390 L193 390 L192 418 L172 418 Z" fill="#FFFFFF" stroke="{outline}" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M188 391 L192 418 L186 418 L185 391 Z" fill="rgba(27,23,32,0.09)"/>
       <path d="M172 396 L193 396" stroke="#FF8FC4" stroke-width="3.2"/>
+      <path d="M176 406 Q182 409 189 406" fill="none" stroke="{outline}" stroke-width="1.35" stroke-linecap="round" opacity="0.45"/>
     `,
     right: `
-      <path d="M207 390 L228 390 L228 418 L208 418 Z" fill="#FFFFFF" stroke="{outline}" stroke-width="2.6"/>
+      <path d="M207 390 L228 390 L228 418 L208 418 Z" fill="#FFFFFF" stroke="{outline}" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M223 391 L228 418 L222 418 L220 391 Z" fill="rgba(27,23,32,0.09)"/>
       <path d="M207 396 L228 396" stroke="#FF8FC4" stroke-width="3.2"/>
+      <path d="M211 406 Q218 409 224 406" fill="none" stroke="{outline}" stroke-width="1.35" stroke-linecap="round" opacity="0.45"/>
     `
   },
   {
@@ -34,12 +41,16 @@ export const ITEMS = [
     gender: 'female',
     name: { th: 'ถุงเท้าเหนือเข่าลายทาง', en: 'Over-Knee Striped' },
     left: `
-      <path d="M171 348 L194 348 L192 418 L172 418 Z" fill="#FFFFFF" stroke="{outline}" stroke-width="2.7"/>
+      <path d="M171 348 L194 348 L192 418 L172 418 Z" fill="#FFFFFF" stroke="{outline}" stroke-width="2.7" stroke-linejoin="round"/>
+      <path d="M188 349 L192 418 L186 418 L185 349 Z" fill="rgba(27,23,32,0.09)"/>
       <path d="M171 356 L194 356 M171 368 L194 368 M172 380 L193 380" stroke="#B79CFF" stroke-width="4.2"/>
+      <path d="M176 404 Q182 407 188 404" fill="none" stroke="{outline}" stroke-width="1.35" stroke-linecap="round" opacity="0.48"/>
     `,
     right: `
-      <path d="M206 348 L229 348 L228 418 L208 418 Z" fill="#FFFFFF" stroke="{outline}" stroke-width="2.7"/>
+      <path d="M206 348 L229 348 L228 418 L208 418 Z" fill="#FFFFFF" stroke="{outline}" stroke-width="2.7" stroke-linejoin="round"/>
+      <path d="M223 349 L228 418 L222 418 L220 349 Z" fill="rgba(27,23,32,0.09)"/>
       <path d="M206 356 L229 356 M206 368 L229 368 M207 380 L228 380" stroke="#B79CFF" stroke-width="4.2"/>
+      <path d="M212 404 Q218 407 224 404" fill="none" stroke="{outline}" stroke-width="1.35" stroke-linecap="round" opacity="0.48"/>
     `
   },
   {
@@ -47,12 +58,16 @@ export const ITEMS = [
     gender: 'male',
     name: { th: 'ข้อยาวสปอร์ตมิ้นต์', en: 'Mint Crew Sport' },
     left: `
-      <path d="M171 372 L194 372 L192 418 L172 418 Z" fill="#D4F7EC" stroke="{outline}" stroke-width="2.6"/>
+      <path d="M171 372 L194 372 L192 418 L172 418 Z" fill="#D4F7EC" stroke="{outline}" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M188 373 L192 418 L186 418 L185 373 Z" fill="rgba(27,23,32,0.10)"/>
       <path d="M171 378 L194 378 M171 384 L194 384" stroke="#3FB896" stroke-width="2.8"/>
+      <path d="M176 405 Q182 408 189 405" fill="none" stroke="{outline}" stroke-width="1.35" stroke-linecap="round" opacity="0.48"/>
     `,
     right: `
-      <path d="M206 372 L229 372 L228 418 L208 418 Z" fill="#D4F7EC" stroke="{outline}" stroke-width="2.6"/>
+      <path d="M206 372 L229 372 L228 418 L208 418 Z" fill="#D4F7EC" stroke="{outline}" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M223 373 L228 418 L222 418 L220 373 Z" fill="rgba(27,23,32,0.10)"/>
       <path d="M206 378 L229 378 M206 384 L229 384" stroke="#3FB896" stroke-width="2.8"/>
+      <path d="M211 405 Q218 408 224 405" fill="none" stroke="{outline}" stroke-width="1.35" stroke-linecap="round" opacity="0.48"/>
     `
   },
   {
@@ -62,10 +77,12 @@ export const ITEMS = [
     left: `
       <path d="M170 374 Q182 368 195 374 L197 416 Q182 422 167 416 Z" fill="#FFE6F2" stroke="{outline}" stroke-width="2.8" stroke-linejoin="round"/>
       <path d="M170 388 Q182 392 195 388 M169 402 Q182 406 196 402" fill="none" stroke="#FFC4DF" stroke-width="3"/>
+      <path d="M172 391 Q182 395 193 391 M171 405 Q182 409 194 405" fill="none" stroke="{outline}" stroke-width="1.35" stroke-linecap="round" opacity="0.48"/>
     `,
     right: `
       <path d="M205 374 Q218 368 230 374 L233 416 Q218 422 203 416 Z" fill="#FFE6F2" stroke="{outline}" stroke-width="2.8" stroke-linejoin="round"/>
       <path d="M205 388 Q218 392 230 388 M204 402 Q218 406 231 402" fill="none" stroke="#FFC4DF" stroke-width="3"/>
+      <path d="M207 391 Q218 395 228 391 M206 405 Q218 409 229 405" fill="none" stroke="{outline}" stroke-width="1.35" stroke-linecap="round" opacity="0.48"/>
     `
   },
 

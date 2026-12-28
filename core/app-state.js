@@ -1,5 +1,5 @@
-/* RuRi Dress Up — App State, Undo Stack & LocalStorage (build# ver 1.00) */
-export const MODULE_VERSION = '1.00';
+/* RuRi Dress Up — App State, Undo Stack & LocalStorage (build# ver 1.01) */
+export const MODULE_VERSION = '1.01';
 
 const STORAGE_KEY = 'ruri_dress_up_state_v1';
 const MAX_UNDO = 25;
@@ -44,7 +44,8 @@ export function createDefaultState() {
       id: 'basic_idle',
       playing: true,
       speed: 1,
-      fxEnabled: true
+      fxEnabled: true,
+      fxId: 'fx_classic'
     }
   };
 }

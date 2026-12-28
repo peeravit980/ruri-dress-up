@@ -1,11 +1,11 @@
-/* RuRi Dress Up — Main App Controller (build# ver 1.04) */
-import { APP_VERSION } from './version-manifest.js?v=1.04';
-import { loadModule, getLoadedModule } from './module-loader.js?v=1.04';
-import { getState, updateState, subscribe, undo, resetBody, DEFAULT_BODY } from './app-state.js?v=1.00';
-import { ChibiRig, applyTokens, shadeColor } from './chibi-rig.js?v=1.01';
+/* RuRi Dress Up — Main App Controller (build# ver 1.05) */
+import { APP_VERSION } from './version-manifest.js?v=1.05';
+import { loadModule, getLoadedModule } from './module-loader.js?v=1.05';
+import { getState, updateState, subscribe, undo, resetBody, DEFAULT_BODY } from './app-state.js?v=1.01';
+import { ChibiRig, applyTokens, shadeColor } from './chibi-rig.js?v=1.02';
 import { exportStagePng } from './export-png.js?v=1.01';
 
-export const MODULE_VERSION = '1.04';
+export const MODULE_VERSION = '1.05';
 
 const HAIR_SWATCHES = [
   '#FF8FC4', '#FF6B9E', '#FFAE7A', '#FFE074',
@@ -49,6 +49,7 @@ const FILTERABLE_TABS = new Set(['eyes', 'hair', 'tops', 'bottoms', 'socks', 'sh
 
 let i18nDict = null;
 let monetizationMod = null;
+let fxMod = null;
 let rig = null;
 let toastTimer = null;
 
@@ -84,6 +85,14 @@ function applyI18nLabels() {
   const playIcon = document.getElementById('playPauseIcon');
   playLabel.textContent = state.animation.playing ? t('pause') : t('play');
   playIcon.textContent = state.animation.playing ? '⏸' : '▶';
+
+  const fxSelect = document.getElementById('fxStyleSelect');
+  if (fxSelect && fxMod && Array.isArray(fxMod.ITEMS)) {
+    fxSelect.innerHTML = fxMod.ITEMS
+      .map((item) => `<option value="${item.id}">${item.icon} ${item.name[state.lang]}</option>`)
+      .join('');
+    fxSelect.value = state.animation.fxId || 'fx_classic';
+  }
 }
 
 function renderTabs() {
@@ -447,7 +456,7 @@ async function renderPanelBody() {
 }
 
 async function resolveEquippedAssets(state) {
-  const [eyesM, hairM, topsM, bottomsM, socksM, shoesM, bagsM, bgM, animM] = await Promise.all([
+  const [eyesM, hairM, topsM, bottomsM, socksM, shoesM, bagsM, bgM, animM, fxM] = await Promise.all([
     loadModule('eyes'),
     loadModule('hair'),
     loadModule('tops'),
@@ -456,7 +465,8 @@ async function resolveEquippedAssets(state) {
     loadModule('shoes'),
     loadModule('bags'),
     loadModule('backgrounds'),
-    loadModule(state.animation.category || 'animations-basic')
+    loadModule(state.animation.category || 'animations-basic'),
+    loadModule('fx').catch(() => null)
   ]);
 
   const pick = (mod, id) => mod.ITEMS.find((it) => it.id === id) || mod.ITEMS[0];
@@ -469,7 +479,8 @@ async function resolveEquippedAssets(state) {
     shoe: pick(shoesM, state.equipped.shoe),
     bag: pick(bagsM, state.equipped.bag),
     background: pick(bgM, state.equipped.background),
-    animation: pick(animM, state.animation.id)
+    animation: pick(animM, state.animation.id),
+    fx: fxM ? pick(fxM, state.animation.fxId || 'fx_classic') : null
   };
 }
 
@@ -562,6 +573,19 @@ function bindGlobalControls() {
     }, { recordUndo: false, reason: 'anim-ctl' });
   });
 
+  const fxSelectEl = document.getElementById('fxStyleSelect');
+  if (fxSelectEl) {
+    fxSelectEl.addEventListener('change', (e) => {
+      const nextId = e.target.value;
+      updateState((s) => {
+        s.animation.fxId = nextId;
+        s.animation.fxEnabled = true;
+      }, { recordUndo: false, reason: 'anim-ctl' });
+      const fxBtn = document.getElementById('btnFxToggle');
+      if (fxBtn) fxBtn.classList.add('active');
+    });
+  }
+
   document.querySelectorAll('.filter-pill').forEach((btn) => {
     btn.addEventListener('click', () => {
       updateState((s) => {
@@ -584,12 +608,14 @@ function bindGlobalControls() {
 
 async function init() {
   registerServiceWorker();
-  const [i18nMod, monet] = await Promise.all([
+  const [i18nMod, monet, loadedFx] = await Promise.all([
     loadModule('i18n'),
-    loadModule('monetization').catch(() => null)
+    loadModule('monetization').catch(() => null),
+    loadModule('fx').catch(() => null)
   ]);
   i18nDict = i18nMod.DICT;
   monetizationMod = monet;
+  fxMod = loadedFx;
 
   rig = new ChibiRig(document.getElementById('chibiStage'));
   bindGlobalControls();
@@ -610,6 +636,10 @@ async function init() {
     if (reason === 'anim-ctl') {
       rig.setPlaying(state.animation.playing);
       rig.setSpeed(state.animation.speed);
+      if (fxMod && Array.isArray(fxMod.ITEMS)) {
+        const fxItem = fxMod.ITEMS.find((it) => it.id === state.animation.fxId) || fxMod.ITEMS[0];
+        if (fxItem) rig.setFxPreset(fxItem);
+      }
       rig.setFxEnabled(state.animation.fxEnabled);
       return;
     }

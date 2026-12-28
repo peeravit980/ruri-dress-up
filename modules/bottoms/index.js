@@ -1,9 +1,9 @@
-/* RuRi Dress Up — Bottoms Module (Phase 2: 45 Unique Styles -> 50 x 45 = 2,250 Combos!) (build# ver 1.01) */
-export const MODULE_VERSION = '1.01';
+/* RuRi Dress Up — Bottoms Module (Round C: 45 Hand-Drawn Black Ink Styles -> 50 x 45 = 2,250 Combos!) (build# ver 1.02) */
+export const MODULE_VERSION = '1.02';
 
 function skirt(col, hemY = 364, detail = '', belt = '') {
   return {
-    hip: `<path d="M166 310 L234 310 L250 ${hemY} Q200 ${hemY + 12} 150 ${hemY} Z" fill="${col}" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/>${detail}${belt}`,
+    hip: `<path d="M166 310 L234 310 L250 ${hemY} Q200 ${hemY + 12} 150 ${hemY} Z" fill="${col}" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/><path d="M166 310 L234 310 L237 324 Q200 330 163 324 Z" fill="rgba(27,23,32,0.11)"/><path d="M153 ${hemY - 7} Q200 ${hemY + 4} 247 ${hemY - 7}" fill="none" stroke="{outline}" stroke-width="1.35" stroke-dasharray="4 3" opacity="0.45"/><path d="M174 334 L168 ${hemY - 8} M226 334 L232 ${hemY - 8}" fill="none" stroke="{outline}" stroke-width="1.45" stroke-linecap="round" opacity="0.48"/>${detail}${belt}`,
     legL: '',
     legR: ''
   };
@@ -11,32 +11,34 @@ function skirt(col, hemY = 364, detail = '', belt = '') {
 
 function shorts(col, hemY = 360, detailHip = '', detailL = '', detailR = '') {
   return {
-    hip: `<path d="M166 309 L234 309 L236 332 Q200 338 164 332 Z" fill="${col}" stroke="{outline}" stroke-width="3.2"/>${detailHip}`,
-    legL: `<path d="M168 316 L197 316 L196 ${hemY} L166 ${hemY} Z" fill="${col}" stroke="{outline}" stroke-width="3.1" stroke-linejoin="round"/>${detailL}`,
-    legR: `<path d="M203 316 L232 316 L234 ${hemY} L204 ${hemY} Z" fill="${col}" stroke="{outline}" stroke-width="3.1" stroke-linejoin="round"/>${detailR}`
+    hip: `<path d="M166 309 L234 309 L236 332 Q200 338 164 332 Z" fill="${col}" stroke="{outline}" stroke-width="3.2"/><path d="M166 309 L234 309 L235 320 Q200 325 165 320 Z" fill="rgba(27,23,32,0.11)"/>${detailHip}`,
+    legL: `<path d="M168 316 L197 316 L196 ${hemY} L166 ${hemY} Z" fill="${col}" stroke="{outline}" stroke-width="3.1" stroke-linejoin="round"/><path d="M167 ${hemY - 6} L196 ${hemY - 6}" fill="none" stroke="{outline}" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.45"/><path d="M174 334 Q180 338 186 336" fill="none" stroke="{outline}" stroke-width="1.45" stroke-linecap="round" opacity="0.5"/>${detailL}`,
+    legR: `<path d="M203 316 L232 316 L234 ${hemY} L204 ${hemY} Z" fill="${col}" stroke="{outline}" stroke-width="3.1" stroke-linejoin="round"/><path d="M204 ${hemY - 6} L233 ${hemY - 6}" fill="none" stroke="{outline}" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.45"/><path d="M226 334 Q220 338 214 336" fill="none" stroke="{outline}" stroke-width="1.45" stroke-linecap="round" opacity="0.5"/>${detailR}`
   };
 }
 
 function pants(col, detailHip = '', detailL = '', detailR = '', flare = 0) {
   return {
-    hip: `<path d="M166 309 L234 309 L234 334 Q200 342 166 334 Z" fill="${col}" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/>${detailHip}`,
-    legL: `<path d="M170 314 L196 314 L${194 + flare} 404 Q182 408 ${170 - flare} 404 Z" fill="${col}" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/>${detailL}`,
-    legR: `<path d="M204 314 L230 314 L${230 + flare} 404 Q218 408 ${206 - flare} 404 Z" fill="${col}" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/>${detailR}`
+    hip: `<path d="M166 309 L234 309 L234 334 Q200 342 166 334 Z" fill="${col}" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/><path d="M166 309 L234 309 L234 321 Q200 327 166 321 Z" fill="rgba(27,23,32,0.11)"/><path d="M200 318 L200 334" fill="none" stroke="{outline}" stroke-width="1.45" stroke-linecap="round" opacity="0.5"/>${detailHip}`,
+    legL: `<path d="M170 314 L196 314 L${194 + flare} 404 Q182 408 ${170 - flare} 404 Z" fill="${col}" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/><path d="M175 358 Q182 362 189 358 M174 394 Q182 397 190 394" fill="none" stroke="{outline}" stroke-width="1.45" stroke-linecap="round" opacity="0.5"/>${detailL}`,
+    legR: `<path d="M204 314 L230 314 L${230 + flare} 404 Q218 408 ${206 - flare} 404 Z" fill="${col}" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/><path d="M211 358 Q218 362 225 358 M210 394 Q218 397 226 394" fill="none" stroke="{outline}" stroke-width="1.45" stroke-linecap="round" opacity="0.5"/>${detailR}`
   };
 }
 
-const beltBand = (col) => `<rect x="165" y="308" width="70" height="9" rx="4" fill="${col}" stroke="{outline}" stroke-width="2.4"/>`;
-const pleats = `<path d="M180 312 L172 365 M194 312 L190 368 M206 312 L210 368 M220 312 L228 365" stroke="{outline}" stroke-width="2.1" opacity="0.6"/>`;
+const beltBand = (col) => `<rect x="165" y="308" width="70" height="9" rx="4" fill="${col}" stroke="{outline}" stroke-width="2.4"/><path d="M172 312.5 L228 312.5" fill="none" stroke="{outline}" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.4"/>`;
+const pleats = `<path d="M180 312 L172 365 M194 312 L190 368 M206 312 L210 368 M220 312 L228 365" stroke="{outline}" stroke-width="2.1" stroke-linecap="round" opacity="0.65"/><path d="M183 318 L178 360 M217 318 L222 360" stroke="{outline}" stroke-width="1.2" opacity="0.32"/>`;
 
 export const ITEMS = [
-  /* Phase 1 Preserved IDs (bot_01 - bot_05) */
+  /* Phase 1 Preserved IDs (bot_01 - bot_05) — Round C Hand-Drawn Black Ink */
   {
     id: 'bot_01',
     gender: 'female',
     name: { th: 'กระโปรงจีบพาสเทล', en: 'Pleated Pastel Skirt' },
     hip: `
       <path d="M166 310 L234 310 L250 364 Q200 374 150 364 Z" fill="#A6D8FF" stroke="{outline}" stroke-width="3.3" stroke-linejoin="round"/>
-      <path d="M180 312 L172 365 M194 312 L190 368 M206 312 L210 368 M220 312 L228 365" stroke="{outline}" stroke-width="2.1" opacity="0.65"/>
+      <path d="M166 310 L234 310 L237 325 Q200 331 163 325 Z" fill="rgba(27,23,32,0.11)"/>
+      <path d="M180 312 L172 365 M194 312 L190 368 M206 312 L210 368 M220 312 L228 365" stroke="{outline}" stroke-width="2.1" stroke-linecap="round" opacity="0.65"/>
+      <path d="M153 358 Q200 368 247 358" fill="none" stroke="{outline}" stroke-width="1.35" stroke-dasharray="4 3" opacity="0.45"/>
       <rect x="165" y="308" width="70" height="10" rx="5" fill="#FFFFFF" stroke="{outline}" stroke-width="2.4"/>
     `,
     legL: '',
@@ -48,18 +50,20 @@ export const ITEMS = [
     name: { th: 'กางเกงยีนส์ขายาว', en: 'Classic Denim Jeans' },
     hip: `
       <path d="M166 309 L234 309 L234 334 Q200 342 166 334 Z" fill="#6DA4E8" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M166 309 L234 309 L234 321 Q200 327 166 321 Z" fill="rgba(27,23,32,0.11)"/>
+      <path d="M200 317 L200 335" fill="none" stroke="{outline}" stroke-width="1.45" opacity="0.5"/>
       <rect x="165" y="308" width="70" height="9" rx="4" fill="#5184C7" stroke="{outline}" stroke-width="2.4"/>
     `,
-    legL: `<path d="M170 314 L196 314 L194 402 Q182 406 170 402 Z" fill="#6DA4E8" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/>`,
-    legR: `<path d="M204 314 L230 314 L230 402 Q218 406 206 402 Z" fill="#6DA4E8" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/>`
+    legL: `<path d="M170 314 L196 314 L194 402 Q182 406 170 402 Z" fill="#6DA4E8" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/><path d="M175 358 Q182 362 189 358 M172 396 L192 396" fill="none" stroke="{outline}" stroke-width="1.4" opacity="0.5"/>`,
+    legR: `<path d="M204 314 L230 314 L230 402 Q218 406 206 402 Z" fill="#6DA4E8" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/><path d="M211 358 Q218 362 225 358 M208 396 L228 396" fill="none" stroke="{outline}" stroke-width="1.4" opacity="0.5"/>`
   },
   {
     id: 'bot_03',
     gender: 'nonbinary',
     name: { th: 'กางเกงขาสั้นคาร์โก้', en: 'Cargo Shorts' },
-    hip: `<path d="M166 309 L234 309 L236 332 Q200 338 164 332 Z" fill="#9BD4B6" stroke="{outline}" stroke-width="3.2"/>`,
-    legL: `<path d="M168 316 L197 316 L196 362 L166 362 Z" fill="#9BD4B6" stroke="{outline}" stroke-width="3.1" stroke-linejoin="round"/>`,
-    legR: `<path d="M203 316 L232 316 L234 362 L204 362 Z" fill="#9BD4B6" stroke="{outline}" stroke-width="3.1" stroke-linejoin="round"/>`
+    hip: `<path d="M166 309 L234 309 L236 332 Q200 338 164 332 Z" fill="#9BD4B6" stroke="{outline}" stroke-width="3.2"/><path d="M166 309 L234 309 L235 320 Q200 325 165 320 Z" fill="rgba(27,23,32,0.11)"/>`,
+    legL: `<path d="M168 316 L197 316 L196 362 L166 362 Z" fill="#9BD4B6" stroke="{outline}" stroke-width="3.1" stroke-linejoin="round"/><path d="M170 336 L181 336 L181 349 L170 349 Z" fill="rgba(27,23,32,0.08)" stroke="{outline}" stroke-width="1.4"/><path d="M168 356 L195 356" fill="none" stroke="{outline}" stroke-width="1.35" stroke-dasharray="3 3" opacity="0.45"/>`,
+    legR: `<path d="M203 316 L232 316 L234 362 L204 362 Z" fill="#9BD4B6" stroke="{outline}" stroke-width="3.1" stroke-linejoin="round"/><path d="M219 336 L230 336 L230 349 L219 349 Z" fill="rgba(27,23,32,0.08)" stroke="{outline}" stroke-width="1.4"/><path d="M205 356 L232 356" fill="none" stroke="{outline}" stroke-width="1.35" stroke-dasharray="3 3" opacity="0.45"/>`
   },
   {
     id: 'bot_04',
@@ -68,6 +72,8 @@ export const ITEMS = [
     hip: `
       <path d="M166 310 L234 310 Q258 340 248 368 Q232 378 220 368 Q208 380 200 368 Q192 380 180 368 Q168 378 152 368 Q142 340 166 310 Z"
             fill="#FFD4E9" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M166 310 L234 310 L238 326 Q200 332 162 326 Z" fill="rgba(27,23,32,0.11)"/>
+      <path d="M174 330 Q168 352 166 364 M200 326 L200 364 M226 330 Q232 352 234 364" fill="none" stroke="{outline}" stroke-width="1.45" stroke-linecap="round" opacity="0.45"/>
       <path d="M158 358 Q200 370 242 358" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-dasharray="6 4"/>
     `,
     legL: '',
@@ -77,9 +83,9 @@ export const ITEMS = [
     id: 'bot_05',
     gender: 'nonbinary',
     name: { th: 'กางเกงวอร์มแถบข้าง', en: 'Sport Track Pants' },
-    hip: `<path d="M166 309 L234 309 L234 334 Q200 340 166 334 Z" fill="#4F4568" stroke="{outline}" stroke-width="3.2"/>`,
-    legL: `<path d="M170 314 L196 314 L194 404 Q182 408 170 404 Z" fill="#4F4568" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/><path d="M175 318 L175 398" stroke="#FFE38A" stroke-width="3.5"/>`,
-    legR: `<path d="M204 314 L230 314 L230 404 Q218 408 206 404 Z" fill="#4F4568" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/><path d="M225 318 L225 398" stroke="#FFE38A" stroke-width="3.5"/>`
+    hip: `<path d="M166 309 L234 309 L234 334 Q200 340 166 334 Z" fill="#4F4568" stroke="{outline}" stroke-width="3.2"/><path d="M166 309 L234 309 L234 320 Q200 325 166 320 Z" fill="rgba(27,23,32,0.14)"/>`,
+    legL: `<path d="M170 314 L196 314 L194 404 Q182 408 170 404 Z" fill="#4F4568" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/><path d="M175 318 L175 398" stroke="#FFE38A" stroke-width="3.5"/><path d="M179 358 Q185 362 191 358" fill="none" stroke="{outline}" stroke-width="1.4" opacity="0.5"/>`,
+    legR: `<path d="M204 314 L230 314 L230 404 Q218 408 206 404 Z" fill="#4F4568" stroke="{outline}" stroke-width="3.2" stroke-linejoin="round"/><path d="M225 318 L225 398" stroke="#FFE38A" stroke-width="3.5"/><path d="M209 358 Q215 362 221 358" fill="none" stroke="{outline}" stroke-width="1.4" opacity="0.5"/>`
   },
 
   /* Group A: Skirts (bot_06 - bot_20) */
