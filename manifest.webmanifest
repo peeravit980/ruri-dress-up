@@ -1,0 +1,20 @@
+{
+  "name": "RuRi Dress Up",
+  "short_name": "RuRi Dress Up",
+  "description": "RuRi Dress Up — Crisp Pastel Chibi Dress-Up Web App with Freeform Body Rig & Dance Animations",
+  "start_url": "./index.html?v=1.00",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffe9f4",
+  "theme_color": "#ff9ecb",
+  "categories": ["games", "kids", "entertainment"],
+  "icons": [
+    {
+      "src": "assets/icon.svg?v=1.00",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
