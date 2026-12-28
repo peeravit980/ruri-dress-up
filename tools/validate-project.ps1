@@ -1,4 +1,4 @@
-﻿# RuRi Dress Up — Automated Version & Zero-Duplicate Validator (PowerShell) (build# ver 1.00)
+﻿# RuRi Dress Up — Automated Version, Cache-Busting & Zero-Duplicate Validator (PowerShell) (build# ver 1.01)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $errors = 0
@@ -15,30 +15,96 @@ if (-not (Test-Path $manifestPath)) {
     exit 1
 }
 $manifestText = Get-Content -Raw -Encoding UTF8 $manifestPath
-$modBlockMatch = [regex]::Match($manifestText, 'MODULE_VERSIONS\s*=\s*Object\.freeze\(\{([\s\S]*?)\}\)')
-if (-not $modBlockMatch.Success) {
-    Fail "Could not parse MODULE_VERSIONS in version-manifest.js"
-    exit 1
-}
 
+$modBlockMatch = [regex]::Match($manifestText, 'MODULE_VERSIONS\s*=\s*Object\.freeze\(\{([\s\S]*?)\}\)')
+if (-not $modBlockMatch.Success) { Fail "Could not parse MODULE_VERSIONS in version-manifest.js"; exit 1 }
 $manifestModules = @{}
 foreach ($m in [regex]::Matches($modBlockMatch.Groups[1].Value, "'([^']+)'\s*:\s*'([^']+)'")) {
     $manifestModules[$m.Groups[1].Value] = $m.Groups[2].Value
 }
 
-Write-Host "=== RuRi Dress Up Validation ===" -ForegroundColor Cyan
+$coreBlockMatch = [regex]::Match($manifestText, 'CORE_VERSIONS\s*=\s*Object\.freeze\(\{([\s\S]*?)\}\)')
+if (-not $coreBlockMatch.Success) { Fail "Could not parse CORE_VERSIONS in version-manifest.js"; exit 1 }
+$manifestCore = @{}
+foreach ($m in [regex]::Matches($coreBlockMatch.Groups[1].Value, "'([^']+)'\s*:\s*'([^']+)'")) {
+    $manifestCore[$m.Groups[1].Value] = $m.Groups[2].Value
+}
 
-# 2. Check index.html references carry ?v=
+Write-Host "=== RuRi Dress Up Phase 2 Validation ===" -ForegroundColor Cyan
+
+# 2. Check index.html references carry ?v= matching CORE_VERSIONS
 $indexText = Get-Content -Raw -Encoding UTF8 (Join-Path $root 'index.html')
 foreach ($ref in [regex]::Matches($indexText, '(?:src|href)="([^"]+)"')) {
     $url = $ref.Groups[1].Value
-    if ($url -notmatch '\?v=\d+\.\d{2}$') {
+    if ($url -notmatch '^([^?]+)\?v=(\d+\.\d{2})$') {
         Fail "index.html asset missing ?v=x.xx cache buster: $url"
+        continue
+    }
+    $assetPath = $Matches[1]
+    $ver = $Matches[2]
+    $coreKey = if ($assetPath -match '^core/(.+)\.js$') { $Matches[1] } else { $assetPath }
+    if ($manifestCore.ContainsKey($coreKey) -and $manifestCore[$coreKey] -ne $ver) {
+        Fail "index.html version mismatch for ${assetPath}: html=$ver, manifest=$($manifestCore[$coreKey])"
     }
 }
-Write-Host "OK: index.html cache-busting query strings checked."
+Write-Host "OK: index.html cache-busting query strings match manifest."
 
-# 3. Validate each module file, version, and unique ids/names/shapes
+# 3. Check core/app.js & core/module-loader.js import ?v= against CORE_VERSIONS
+foreach ($relFile in @('core\app.js', 'core\module-loader.js')) {
+    $txt = Get-Content -Raw -Encoding UTF8 (Join-Path $root $relFile)
+    foreach ($imp in [regex]::Matches($txt, "from\s+'(\./([^'?]+)\.js)\?v=(\d+\.\d{2})'")) {
+        $key = $imp.Groups[2].Value
+        $ver = $imp.Groups[3].Value
+        if ($manifestCore.ContainsKey($key) -and $manifestCore[$key] -ne $ver) {
+            Fail "$relFile import version mismatch for ${key}: import=$ver, manifest=$($manifestCore[$key])"
+        }
+    }
+}
+Write-Host "OK: core/ ES module import query strings match manifest."
+
+# 4. Check sw.js cache name & CORE_ASSETS versions
+$swText = Get-Content -Raw -Encoding UTF8 (Join-Path $root 'sw.js')
+$appVerMatch = [regex]::Match($manifestText, "APP_VERSION\s*=\s*'([^']+)'")
+$appVer = $appVerMatch.Groups[1].Value
+if ($swText -notmatch "CACHE_NAME\s*=\s*'ruri-dress-up-v$([regex]::Escape($appVer))'") {
+    Fail "sw.js CACHE_NAME does not match APP_VERSION ($appVer)"
+}
+foreach ($swAsset in [regex]::Matches($swText, "'(\./([^'?]+))\?v=(\d+\.\d{2})'")) {
+    $p = $swAsset.Groups[2].Value
+    $ver = $swAsset.Groups[3].Value
+    $coreKey = if ($p -match '^core/(.+)\.js$') { $Matches[1] } else { $p }
+    if ($manifestCore.ContainsKey($coreKey) -and $manifestCore[$coreKey] -ne $ver) {
+        Fail "sw.js version mismatch for ${p}: sw=$ver, manifest=$($manifestCore[$coreKey])"
+    }
+}
+Write-Host "OK: sw.js CACHE_NAME & CORE_ASSETS match manifest."
+
+# 5. Phase 2 target minimums & gradient ban
+$minCounts = @{
+    'eyes'    = 36
+    'hair'    = 50
+    'tops'    = 50
+    'bottoms' = 45
+    'socks'   = 20
+    'shoes'   = 25
+    'bags'    = 20
+}
+$dressUpModules = @('eyes', 'hair', 'tops', 'bottoms', 'socks', 'shoes', 'bags')
+$actualCounts = @{}
+$totalDressUp = 0
+
+function Check-Balance([string]$text, [string]$label) {
+    $ob = ([regex]::Matches($text, '\{')).Count
+    $cb = ([regex]::Matches($text, '\}')).Count
+    if ($ob -ne $cb) { Fail "Unbalanced braces {} in $label ($ob vs $cb)" }
+    $op = ([regex]::Matches($text, '\(')).Count
+    $cp = ([regex]::Matches($text, '\)')).Count
+    if ($op -ne $cp) { Fail "Unbalanced parens () in $label ($op vs $cp)" }
+    $oq = ([regex]::Matches($text, '\[')).Count
+    $cq = ([regex]::Matches($text, '\]')).Count
+    if ($oq -ne $cq) { Fail "Unbalanced brackets [] in $label ($oq vs $cq)" }
+}
+
 foreach ($name in ($manifestModules.Keys | Sort-Object)) {
     $expectedVer = $manifestModules[$name]
     $file = Join-Path $root "modules\$name\index.js"
@@ -54,48 +120,89 @@ foreach ($name in ($manifestModules.Keys | Sort-Object)) {
         Fail "Version mismatch in ${name}: manifest=$expectedVer, module=$($verMatch.Groups[1].Value)"
     }
 
-    # Check IDs uniqueness
-    $ids = [regex]::Matches($content, "id:\s*'([^']+)'") | ForEach-Object { $_.Groups[1].Value }
+    # Check IDs (support both object literals `id: '...'` and helper calls `makeHair('hair_06', ...)` / `makeTop('top_06', ...)`)
+    $ids = New-Object System.Collections.Generic.List[string]
+    foreach ($m in [regex]::Matches($content, "id:\s*'([^']+)'")) { $ids.Add($m.Groups[1].Value) }
+    foreach ($m in [regex]::Matches($content, "make(?:Hair|Top)\(\s*'([^']+)'")) { $ids.Add($m.Groups[1].Value) }
     $dupIds = $ids | Group-Object | Where-Object { $_.Count -gt 1 }
     foreach ($d in $dupIds) { Fail "Duplicate id '$($d.Name)' in $name" }
 
-    # Check TH names uniqueness
-    $thNames = [regex]::Matches($content, "th:\s*'([^']+)'") | ForEach-Object { $_.Groups[1].Value }
+    # Check TH / EN names (object literals + makeHair/makeTop args)
+    $thNames = New-Object System.Collections.Generic.List[string]
+    $enNames = New-Object System.Collections.Generic.List[string]
+    foreach ($m in [regex]::Matches($content, "th:\s*'([^']+)'")) { $thNames.Add($m.Groups[1].Value) }
+    foreach ($m in [regex]::Matches($content, "en:\s*'([^']+)'")) { $enNames.Add($m.Groups[1].Value) }
+    foreach ($m in [regex]::Matches($content, "make(?:Hair|Top)\(\s*'[^']+',\s*'[^']+',\s*'([^']+)',\s*'([^']+)'")) {
+        $thNames.Add($m.Groups[1].Value)
+        $enNames.Add($m.Groups[2].Value)
+    }
     $dupTh = $thNames | Group-Object | Where-Object { $_.Count -gt 1 }
     foreach ($d in $dupTh) { Fail "Duplicate TH name '$($d.Name)' in $name" }
-
-    # Check EN names uniqueness
-    $enNames = [regex]::Matches($content, "en:\s*'([^']+)'") | ForEach-Object { $_.Groups[1].Value }
     $dupEn = $enNames | Group-Object | Where-Object { $_.Count -gt 1 }
     foreach ($d in $dupEn) { Fail "Duplicate EN name '$($d.Name)' in $name" }
 
-    # Check basic brace/paren balance
-    $openBrace = ([regex]::Matches($content, '\{')).Count
-    $closeBrace = ([regex]::Matches($content, '\}')).Count
-    if ($openBrace -ne $closeBrace) {
-        Fail "Unbalanced braces in modules/$name/index.js ($openBrace vs $closeBrace)"
+    # Check zero-duplicate helper tuples for hair/tops & inline SVG uniqueness for others
+    if ($name -eq 'hair') {
+        $tuples = [regex]::Matches($content, "makeHair\('[^']+',\s*'[^']+',\s*'[^']+',\s*'[^']+',\s*([^)]+)\)") | ForEach-Object { ($_.Groups[1].Value -replace '\s+', '') }
+        $dupT = $tuples | Group-Object | Where-Object { $_.Count -gt 1 }
+        foreach ($d in $dupT) { Fail "Duplicate hair builder combo '$($d.Name)' in hair" }
+    }
+    if ($name -eq 'tops') {
+        $tuples = [regex]::Matches($content, "makeTop\('[^']+',\s*'[^']+',\s*'[^']+',\s*'[^']+',\s*([\s\S]*?)\);") | ForEach-Object { ($_.Groups[1].Value -replace '\s+', '') }
+        $dupT = $tuples | Group-Object | Where-Object { $_.Count -gt 1 }
+        foreach ($d in $dupT) { Fail "Duplicate top builder combo in tops" }
     }
 
-    Write-Host "OK: $name (v$expectedVer, $($ids.Count) ids)"
+    # Check no duplicate gradients in dress-up modules
+    if ($dressUpModules -contains $name) {
+        if ($content -match '<linearGradient|<radialGradient') {
+            Fail "Forbidden <linearGradient>/<radialGradient> found in modules/$name/index.js"
+        }
+        $actualCounts[$name] = $ids.Count
+        $totalDressUp += $ids.Count
+        if ($minCounts.ContainsKey($name) -and $ids.Count -lt $minCounts[$name]) {
+            Fail "Item count below Phase 2 target in ${name}: found $($ids.Count), expected >= $($minCounts[$name])"
+        }
+        # Gender spread check
+        $hasF = $content -match "'female'"
+        $hasM = $content -match "'male'"
+        $hasN = $content -match "'nonbinary'"
+        if (-not ($hasF -and $hasM -and $hasN)) {
+            Fail "Missing gender coverage (F/M/NB) in modules/$name/index.js"
+        }
+    }
+
+    Check-Balance $content "modules/$name/index.js"
+    Write-Host "OK: $name (v$expectedVer, $($ids.Count) unique ids)"
 }
 
-# 4. Check core JS files brace balance & required manifest entries
+# 6. Check outfit combo count >= 2000
+$combos = $actualCounts['tops'] * $actualCounts['bottoms']
+if ($combos -lt 2000) {
+    Fail "Outfit combos below 2000: $($actualCounts['tops']) x $($actualCounts['bottoms']) = $combos"
+} else {
+    Write-Host "OK: Outfit combos = $($actualCounts['tops']) tops x $($actualCounts['bottoms']) bottoms = $combos (>= 2,000)!" -ForegroundColor Cyan
+    Write-Host "OK: Total Phase 2 dress-up items = $totalDressUp unique items across 7 modules." -ForegroundColor Cyan
+}
+
+# 7. Check core JS files balance & MODULE_VERSION match against CORE_VERSIONS
 $coreFiles = Get-ChildItem -Path (Join-Path $root 'core') -Filter '*.js'
 foreach ($cf in $coreFiles) {
     $text = Get-Content -Raw -Encoding UTF8 $cf.FullName
-    $ob = ([regex]::Matches($text, '\{')).Count
-    $cb = ([regex]::Matches($text, '\}')).Count
-    if ($ob -ne $cb) {
-        Fail "Unbalanced braces in core/$($cf.Name) ($ob vs $cb)"
-    }
+    Check-Balance $text "core/$($cf.Name)"
     $vm = [regex]::Match($text, "export\s+const\s+MODULE_VERSION\s*=\s*'([^']+)'")
     if (-not $vm.Success) {
         Fail "Missing MODULE_VERSION in core/$($cf.Name)"
+    } else {
+        $baseKey = [System.IO.Path]::GetFileNameWithoutExtension($cf.Name)
+        if ($manifestCore.ContainsKey($baseKey) -and $manifestCore[$baseKey] -ne $vm.Groups[1].Value) {
+            Fail "Core version mismatch in core/$($cf.Name): file=$($vm.Groups[1].Value), manifest=$($manifestCore[$baseKey])"
+        }
     }
 }
 Write-Host "OK: core/ files verified ($($coreFiles.Count) files)."
 
-# 5. Check skin tones count (must be 16)
+# 8. Check skin tones count >= 16 & EQUIP_MAP alignment
 $bodyText = Get-Content -Raw -Encoding UTF8 (Join-Path $root 'modules\body-skin\index.js')
 $skinCount = ([regex]::Matches($bodyText, "id:\s*'skin_\d+'")).Count
 if ($skinCount -lt 16) {
@@ -103,6 +210,16 @@ if ($skinCount -lt 16) {
 } else {
     Write-Host "OK: skin tones count = $skinCount (light -> dark)."
 }
+
+$appText = Get-Content -Raw -Encoding UTF8 (Join-Path $root 'core\app.js')
+$stateText = Get-Content -Raw -Encoding UTF8 (Join-Path $root 'core\app-state.js')
+$eqBlock = [regex]::Match($appText, 'EQUIP_MAP\s*=\s*\{([\s\S]*?)\}').Groups[1].Value
+$stBlock = [regex]::Match($stateText, 'equipped:\s*\{([\s\S]*?)\}').Groups[1].Value
+foreach ($m in [regex]::Matches($eqBlock, ":\s*'([^']+)'")) {
+    $k = $m.Groups[1].Value
+    if ($stBlock -notmatch "\b$k\s*:") { Fail "EQUIP_MAP key mismatch: $k" }
+}
+Write-Host "OK: EQUIP_MAP matches app-state.js equipped keys."
 
 if ($errors -gt 0) {
     Write-Host "`nValidation FAILED with $errors error(s)." -ForegroundColor Red

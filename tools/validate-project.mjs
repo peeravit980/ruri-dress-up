@@ -1,4 +1,4 @@
-/* RuRi Dress Up — Automated Version & Zero-Duplicate Validator (build# ver 1.00) */
+/* RuRi Dress Up — Automated Version & Zero-Duplicate Validator (Phase 2) (build# ver 1.01) */
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -7,17 +7,32 @@ import { MODULE_VERSIONS } from '../core/version-manifest.js';
 const root = path.resolve(import.meta.dirname, '..');
 let errors = 0;
 
+const MIN_COUNTS = {
+  eyes: 36,
+  hair: 50,
+  tops: 50,
+  bottoms: 45,
+  socks: 20,
+  shoes: 25,
+  bags: 20
+};
+const DRESS_UP = new Set(Object.keys(MIN_COUNTS));
+const counts = {};
+
 function fail(msg) {
   console.error(`FAIL: ${msg}`);
   errors++;
 }
 
-const modules = Object.keys(MODULE_VERSIONS);
-for (const name of modules) {
+for (const name of Object.keys(MODULE_VERSIONS)) {
   const file = path.join(root, 'modules', name, 'index.js');
   if (!fs.existsSync(file)) {
     fail(`Missing module file: modules/${name}/index.js`);
     continue;
+  }
+  const raw = fs.readFileSync(file, 'utf8');
+  if (DRESS_UP.has(name) && /<linearGradient|<radialGradient/i.test(raw)) {
+    fail(`Forbidden gradient definition inside modules/${name}/index.js`);
   }
   const mod = await import(pathToFileURL(file).href);
   if (mod.MODULE_VERSION !== MODULE_VERSIONS[name]) {
@@ -28,6 +43,7 @@ for (const name of modules) {
     const namesTh = new Set();
     const namesEn = new Set();
     const signatures = new Set();
+    const genders = new Set();
     for (const it of mod.ITEMS) {
       if (ids.has(it.id)) fail(`Duplicate id "${it.id}" in ${name}`);
       ids.add(it.id);
@@ -35,17 +51,29 @@ for (const name of modules) {
       namesTh.add(it.name.th);
       if (namesEn.has(it.name.en)) fail(`Duplicate EN name "${it.name.en}" in ${name}`);
       namesEn.add(it.name.en);
+      if (it.gender) genders.add(it.gender);
       const sig = typeof it.sample === 'function'
         ? it.sample.toString().replace(/\s+/g, '')
         : JSON.stringify([it.svg, it.back, it.front, it.torso, it.sleeveL, it.sleeveR, it.hip, it.legL, it.legR, it.left, it.right]);
       if (signatures.has(sig)) fail(`Duplicate geometry/animation signature for "${it.id}" in ${name}`);
       signatures.add(sig);
     }
+    counts[name] = mod.ITEMS.length;
+    if (MIN_COUNTS[name] && mod.ITEMS.length < MIN_COUNTS[name]) {
+      fail(`${name} count ${mod.ITEMS.length} < target ${MIN_COUNTS[name]}`);
+    }
+    if (DRESS_UP.has(name) && !(genders.has('female') && genders.has('male') && genders.has('nonbinary'))) {
+      fail(`Missing gender coverage (female/male/nonbinary) in ${name}`);
+    }
     console.log(`OK: ${name} (${mod.ITEMS.length} unique items, v${mod.MODULE_VERSION})`);
   } else {
     console.log(`OK: ${name} (v${mod.MODULE_VERSION})`);
   }
 }
+
+const combos = (counts.tops || 0) * (counts.bottoms || 0);
+if (combos < 2000) fail(`Outfit combos ${combos} < 2000`);
+else console.log(`OK: Outfit combos = ${counts.tops} x ${counts.bottoms} = ${combos} (>= 2,000)`);
 
 if (errors > 0) {
   console.error(`\nValidation failed with ${errors} error(s).`);

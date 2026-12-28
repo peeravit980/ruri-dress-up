@@ -1,7 +1,7 @@
-/* RuRi Dress Up — Lazy Module Loader with Cache Busting (build# ver 1.00) */
-import { getModuleUrl, getModuleVersion } from './version-manifest.js?v=1.00';
+/* RuRi Dress Up — Lazy Module Loader with Cache Busting (build# ver 1.01) */
+import { getModuleUrl, getModuleVersion } from './version-manifest.js?v=1.01';
 
-export const MODULE_VERSION = '1.00';
+export const MODULE_VERSION = '1.01';
 
 const loadedModules = new Map();
 const pendingLoads = new Map();
