@@ -1,6 +1,6 @@
 # Project-Guide (เอกสารนำทางโปรเจกต์เกม)
 
-- **เวอร์ชันเอกสาร:** `build# ver 1.03`
+- **เวอร์ชันเอกสาร:** `build# ver 1.04`
 - **อัปเดตล่าสุด:** `2026-12-28`
 
 ---
@@ -15,6 +15,7 @@
 - **เป้าหมายแพลตฟอร์ม:** Web / Windows 11 / Android / iOS (PWA One-Step Install)
 - **ชื่อเกม:** `RuRi Dress Up`
 - **GitHub Repository:** `https://github.com/peeravit980/ruri-dress-up` *(เชื่อมต่อแล้ว — branch `main`)*
+- **Live Online URL:** https://peeravit980.github.io/ruri-dress-up/ *(GitHub Pages — HTTPS + PWA One-Step Install พร้อมใช้งาน)*
 
 ---
 
@@ -144,7 +145,7 @@ game-project/
 
 | ไฟล์ / โมดูล | หน้าที่ | เวอร์ชันปัจจุบัน | หมายเหตุ |
 | :--- | :--- | :--- | :--- |
-| `project-guide.md` | เอกสารนำทางโปรเจกต์ กฎเหล็ก และ Blueprint เกม RuRi Dress Up | `build# ver 1.03` | อัปเดตผลเฟส 1 MVP, ชื่อเกม และ GitHub Repo |
+| `project-guide.md` | เอกสารนำทางโปรเจกต์ กฎเหล็ก และ Blueprint เกม RuRi Dress Up | `build# ver 1.04` | บันทึก Live Online URL (GitHub Pages) |
 | `index.html` | เปลือก Web App / PWA + ลิงก์ `?v=1.00` | `build# ver 1.00` | สร้างใหม่ (เฟส 1) |
 | `styles/main.css` | สไตล์ Crisp Pastel Anime/Gacha UI (Responsive) | `build# ver 1.00` | สร้างใหม่ (เฟส 1) |
 | `assets/icon.svg` | ไอคอนแอป RuRi Dress Up (SVG) | `build# ver 1.00` | สร้างใหม่ (เฟส 1) |
@@ -186,6 +187,7 @@ game-project/
   - รองรับ **3 เพศ** (หญิง / ชาย / เพศที่ 3-อิสระ), **16 สีผิวครบ** (ขาวหิมะ → ดำสนิทเงา), สไลเดอร์ปรับร่างอิสระ 6 แกน + Preset 4 แบบ, แถบตัวกรอง + ปุ่มปิดกรอง (`Filter OFF`), สลับภาษา **TH / EN** ทันที, ปุ่ม Play/Pause/Speed/FX, Undo, Randomize, Export PNG 800×1000 พร้อมลายน้ำ
   - สร้างโมดูลตัวอย่างเฟส 1 ครบ 13 โมดูล พร้อม Lazy Loading และ `?v=1.00` กันแคชค้าง
   - สร้างและรันตัวตรวจสอบอัตโนมัติ (`tools/validate-project.ps1`) ผ่าน 0 errors, 0 duplicates
+- **เปิดออนไลน์จริงผ่าน GitHub Pages:** https://peeravit980.github.io/ruri-dress-up/ (`https_enforced: true`, branch `main` root `/`) พร้อมใช้งาน HTTPS และ PWA One-Step Install บน Windows 11, Android, iOS
 
 ---
 
@@ -197,6 +199,8 @@ game-project/
   - อัปเดตส่วน สิ่งที่ทำแล้ว, สิ่งที่แก้ไข, สิ่งที่ค้างอยู่ และประวัติการแก้ไข
 - **`core/app.js` (แก้ไขก่อน Push ครั้งแรก — คง `build# ver 1.00`):**
   - ตรวจพบและแก้ไข bug ใน `EQUIP_MAP`: เปลี่ยน `eyes: 'eye'` เป็น `eyes: 'eyes'` เพื่อให้ตรงกับ `state.equipped.eyes` ใน `core/app-state.js` และ `resolveEquippedAssets`
+- **`project-guide.md` (`build# ver 1.03` → `build# ver 1.04`):**
+  - เปิดใช้งาน GitHub Pages และเพิ่มลิงก์ **Live Online URL** (`https://peeravit980.github.io/ruri-dress-up/`) ในส่วนที่ 1 พร้อมอัปเดต Build Registry, สิ่งที่ทำแล้ว และประวัติการแก้ไข
 
 ---
 
@@ -225,3 +229,4 @@ game-project/
 | `2026-12-28` | `project-guide.md` | `build# ver 1.01` | บันทึกแผนการพัฒนาเกมแต่งตัวชิบิ (Blueprint 4 เฟส, ระบบปรับร่างอิสระ, 3 เพศ, ตัวกรอง/ปิดกรอง, TH/EN, พื้นหลัง 20 แบบ, แอนิเมชันพื้นฐาน 20 + ท่าเต้น 30) |
 | `2026-12-28` | `project-guide.md` | `build# ver 1.02` | เพิ่มกฎเหล็กข้อ 6 (สรุปผลทดสอบภาษาไทย, สรุปสิ่งที่ทำ/แก้ไข/ค้างอยู่, อัปเดตขึ้น GitHub ทุกครั้ง) และเพิ่มส่วนสิ่งที่แก้ไขและสถานะ GitHub Repository |
 | `2026-12-28` | `project-guide.md` + เฟส 1 MVP (26 ไฟล์) | `build# ver 1.03` / `1.00` | ติดตั้ง Git 2.56.1.2, สร้าง GitHub Repo `ruri-dress-up`, พัฒนา RuRi Dress Up เฟส 1 (2-Layer Rig, 3 เพศ, 16 สีผิว, Filter/OFF, TH/EN, PWA One-Step Install, โมดูลตัวอย่าง 13 โมดูล), แก้ `EQUIP_MAP.eyes`, ทดสอบผ่าน 0 errors/0 duplicates |
+| `2026-12-28` | `project-guide.md` | `build# ver 1.04` | เปิดใช้งาน GitHub Pages ออนไลน์จริง (`https://peeravit980.github.io/ruri-dress-up/`) และบันทึก Live URL |
