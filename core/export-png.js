@@ -1,18 +1,19 @@
-/* RuRi Dress Up — Crisp 800x1000 PNG Exporter with Watermark (build# ver 1.00) */
-export const MODULE_VERSION = '1.00';
+/* RuRi Dress Up — Ultra-HD 1600x2000 PNG Exporter with Black-Ink Watermark (build# ver 1.01) */
+export const MODULE_VERSION = '1.01';
 
-export async function exportStagePng(svgEl, { width = 800, height = 1000, transparent = false } = {}) {
+export async function exportStagePng(svgEl, { width = 1600, height = 2000, transparent = false } = {}) {
   const clone = svgEl.cloneNode(true);
   clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+  clone.setAttribute('shape-rendering', 'geometricPrecision');
   clone.setAttribute('width', String(width));
   clone.setAttribute('height', String(height));
 
-  // Add subtle brand watermark at bottom right
+  // Add subtle brand watermark at bottom right (black ink crisp style)
   const wm = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-  wm.setAttribute('opacity', '0.85');
+  wm.setAttribute('opacity', '0.9');
   wm.innerHTML = `
-    <rect x="278" y="468" width="110" height="22" rx="11" fill="rgba(255,255,255,0.82)" stroke="#4A3759" stroke-width="1.6"/>
-    <text x="333" y="483" font-family="Nunito, Prompt, sans-serif" font-size="11" font-weight="800" text-anchor="middle" fill="#4A3759">RuRi Dress Up</text>
+    <rect x="278" y="468" width="110" height="22" rx="11" fill="rgba(255,255,255,0.88)" stroke="#1B1720" stroke-width="1.8"/>
+    <text x="333" y="483" font-family="Nunito, Prompt, sans-serif" font-size="11" font-weight="800" text-anchor="middle" fill="#1B1720">RuRi Dress Up</text>
   `;
   clone.appendChild(wm);
 
@@ -33,6 +34,8 @@ export async function exportStagePng(svgEl, { width = 800, height = 1000, transp
     canvas.width = width;
     canvas.height = height;
     const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
     if (!transparent) {
       ctx.clearRect(0, 0, width, height);
     }

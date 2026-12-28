@@ -1,5 +1,5 @@
-/* RuRi Dress Up — 3 Genders, 16 Skin Tones (Porcelain→Deep) & Body Presets (build# ver 1.00) */
-export const MODULE_VERSION = '1.00';
+/* RuRi Dress Up — 3 Genders, 16 Skin Tones (Porcelain→Deep) & 3-Scale Body Presets (build# ver 1.01) */
+export const MODULE_VERSION = '1.01';
 
 export const GENDERS = [
   {
@@ -25,18 +25,18 @@ export const GENDERS = [
 export const BODY_PRESETS = [
   {
     id: 'preset_mini',
-    name: { th: 'จิ๋วหัวโต', en: 'Mini Chibi' },
-    values: { height: 0.90, width: 1.02, shoulder: 0.96, waist: 1.02, headScale: 1.14, legLength: 0.86 }
+    name: { th: 'จิ๋ว 1:1.6', en: 'Mini 1:1.6' },
+    values: { height: 0.88, width: 1.04, shoulder: 0.96, waist: 1.04, headScale: 1.15, legLength: 0.82 }
   },
   {
     id: 'preset_standard',
-    name: { th: 'มาตรฐาน', en: 'Classic' },
+    name: { th: 'กลาง 1:2.0', en: 'Mid 1:2.0' },
     values: { height: 1.0, width: 1.0, shoulder: 1.0, waist: 1.0, headScale: 1.0, legLength: 1.0 }
   },
   {
     id: 'preset_tall',
-    name: { th: 'โปร่งสูง', en: 'Tall Cute' },
-    values: { height: 1.10, width: 0.93, shoulder: 0.98, waist: 0.94, headScale: 0.90, legLength: 1.16 }
+    name: { th: 'โปร่ง 1:2.5', en: 'Tall 1:2.5' },
+    values: { height: 1.12, width: 0.92, shoulder: 0.98, waist: 0.94, headScale: 0.88, legLength: 1.18 }
   },
   {
     id: 'preset_soft',

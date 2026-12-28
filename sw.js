@@ -1,17 +1,17 @@
-/* RuRi Dress Up Service Worker (build# ver 1.02) */
-const CACHE_NAME = 'ruri-dress-up-v1.02';
+/* RuRi Dress Up Service Worker (build# ver 1.03) */
+const CACHE_NAME = 'ruri-dress-up-v1.03';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest?v=1.00',
   './styles/main.css?v=1.01',
   './assets/icon.svg?v=1.00',
-  './core/app.js?v=1.02',
-  './core/version-manifest.js?v=1.02',
-  './core/module-loader.js?v=1.02',
+  './core/app.js?v=1.03',
+  './core/version-manifest.js?v=1.03',
+  './core/module-loader.js?v=1.03',
   './core/app-state.js?v=1.00',
-  './core/chibi-rig.js?v=1.00',
-  './core/export-png.js?v=1.00'
+  './core/chibi-rig.js?v=1.01',
+  './core/export-png.js?v=1.01'
 ];
 
 self.addEventListener('install', (event) => {

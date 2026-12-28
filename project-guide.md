@@ -1,6 +1,6 @@
 # Project-Guide (เอกสารนำทางโปรเจกต์เกม)
 
-- **เวอร์ชันเอกสาร:** `build# ver 1.06`
+- **เวอร์ชันเอกสาร:** `build# ver 1.07`
 - **อัปเดตล่าสุด:** `2026-12-28`
 
 ---
@@ -139,26 +139,36 @@ game-project/
 4. **เฟส 4 — ทดสอบทุกหน้าจอ & One-Step Install + ปิดงาน:**
    - ทดสอบ 60fps บนมือถือ/แท็บเล็ต/Windows 11, ตรวจ Zero-Duplicate ครบทุกหมวด, ทดสอบ One-Step Install PWA และ Cache Busting, อัปเดต `project-guide.md`
 
+### 3.8 แผนยกเครื่องลายเส้นมือวาดคมชัด (Hand-Drawn Black Ink Overhaul — รอบ A ถึง D)
+- **สีเส้นหมึกหลัก (Outline Color):** **สีหมึกดำคม `#1B1720`** (เปลี่ยนทั้งระบบผ่าน `OUTLINE` และ `{outline}` เพื่อให้ทุกชิ้นคมเข้มชัดเจนสไตล์มือวาด)
+- **ความคมชัดระดับสูง:** เปิด `shape-rendering="geometricPrecision"` ทั้งบนหน้าเวที `#chibiStage` และตอนส่งออก PNG พร้อมอัปเกรด **Export PNG เป็น Ultra-HD `1600×2000`**
+- **ลิขสิทธิ์:** ใช้ภาพอ้างอิงของผู้ใช้เป็นแรงบันดาลใจด้านสัดส่วนและน้ำหนักเส้นเท่านั้น วาดโครงสร้างใหม่ทั้งหมดเป็นงาน **Original Art 100%** เพื่อนำไปทำเงินเชิงพาณิชย์ได้อย่างปลอดภัย
+- **4 รอบการดำเนินงาน (คงเมนู/UI/ตัวแปร/ID เดิม 100%):**
+  1. **รอบ A — โครงตัวละครฐาน + เส้นหมึกดำ + Export HD + Preset 3 ระดับ:** *(เสร็จแล้วใน `build# ver 1.07`)* รีวาด `core/chibi-rig.js` (`1.01`) เป็นหน้าแก้มป่องนุ่ม (Mochi Cheek), เส้นหนา-บางแบบ G-Pen, เงาใต้คาง/หน้าผาก 2 ชั้น, ขีดแก้ม `///`, หูเส้นหยัก, แขนมือไร้รอยต่อ, ขาปลายเรียว + อัปเกรด `core/export-png.js` (`1.01`) เป็น `1600×2000` + ปรับ Preset 3 ระดับใน `modules/body-skin/index.js` (`1.01`: จิ๋ว `1:1.6`, กลาง `1:2.0`, โปร่ง `1:2.5`)
+  2. **รอบ B — รีวาดดวงตา 36 แบบ + ทรงผม 50 ทรง:** (`modules/eyes/`, `modules/hair/`) ขอบตาบนหนาเรียวปลาย, แววตา 3 ชั้น, ช่อผมปลายแหลม + เส้นซอยผมด้านใน + ไฮไลต์แฉกอนิเมะ
+  3. **รอบ C — รีวาดเสื้อผ้า 95 ชิ้น + เครื่องประดับ 65 ชิ้น:** (`tops` 50, `bottoms` 45, `socks` 20, `shoes` 25, `bags` 20) เพิ่มเส้นหนา-บาง รอยพับผ้า ตะเข็บ เงาใต้คอ/เอว และขอบลูกไม้มือวาด
+  4. **รอบ D — ยกระดับความคมชัดพื้นหลัง 20 ฉาก + ปิดเฟส 4:** (`modules/backgrounds/`) เส้นตัดขอบมือวาดเข้าชุดกับตัวละคร + ทดสอบทุกหน้าจอ/PWA One-Step Install และปิดงาน
+
 ---
 
 ## 4. ทะเบียนเวอร์ชันไฟล์และโมดูล (Module & File Build Registry)
 
 | ไฟล์ / โมดูล | หน้าที่ | เวอร์ชันปัจจุบัน | หมายเหตุ |
 | :--- | :--- | :--- | :--- |
-| `project-guide.md` | เอกสารนำทางโปรเจกต์ กฎเหล็ก และ Blueprint เกม RuRi Dress Up | `build# ver 1.06` | อัปเดตผลเฟส 3 (พื้นหลัง 20+1, แอนิเมชัน 50 ท่า, Save Slots & VIP Ads) |
-| `index.html` | เปลือก Web App / PWA + `#rewardModal` + ลิงก์ `?v=1.02` | `build# ver 1.02` | เพิ่ม `#rewardModal`, อัปเดต `styles/main.css?v=1.01`, `core/app.js?v=1.02` |
-| `styles/main.css` | สไตล์ Crisp Pastel Anime/Gacha UI (Responsive) | `build# ver 1.01` | ต่อท้ายคลาส Save Slots, VIP badge และ Reward Modal |
-| `assets/icon.svg` | ไอคอนแอป RuRi Dress Up (SVG) | `build# ver 1.00` | ไม่ได้แก้ไขในเฟส 3 |
-| `manifest.webmanifest` | ตั้งค่าติดตั้ง One-Step PWA (Win 11 / Android / iOS) | `build# ver 1.00` | ไม่ได้แก้ไขในเฟส 3 |
-| `sw.js` | Service Worker แคชตามเวอร์ชัน `ruri-dress-up-v1.02` | `build# ver 1.02` | อัปเดต `CACHE_NAME` และ URL ของไฟล์ที่แก้ |
-| `core/version-manifest.js` | ทะเบียนเลขเวอร์ชันกลางสำหรับ `?v=x.xx` | `build# ver 1.02` | ปรับ `APP_VERSION = '1.02'`, เพิ่ม `save-slots` & `monetization` |
-| `core/module-loader.js` | ตัวโหลดโมดูล Lazy Loading + Cache Busting | `build# ver 1.02` | อัปเดต import `./version-manifest.js?v=1.02` |
-| `core/app-state.js` | จัดการ State, Undo Stack, `localStorage` | `build# ver 1.00` | ไม่ได้แก้ไขในเฟส 3 |
-| `core/chibi-rig.js` | 2-Layer Bone Rig SVG + แอนิเมชัน 60fps + FX | `build# ver 1.00` | ไม่ได้แก้ไขในเฟส 3 |
-| `core/export-png.js` | ส่งออก PNG 800×1000 พร้อมลายน้ำ RuRi Dress Up | `build# ver 1.00` | ไม่ได้แก้ไขในเฟส 3 |
-| `core/app.js` | ตัวควบคุมแอปหลัก, UI, Filter, Randomize, i18n, Save Slots, VIP | `build# ver 1.02` | เพิ่มแท็บ `save-slots`, เชื่อม `monetization` & สุ่มเฉพาะไอเทมที่ปลดล็อก |
-| `modules/i18n/index.js` | คำแปลภาษา ไทย / English | `build# ver 1.01` | เพิ่มคำแปล Save Slots & VIP Rewarded Ads |
-| `modules/body-skin/index.js` | 3 เพศ, **16 สีผิว (ขาว→ดำ)**, Preset รูปร่าง | `build# ver 1.00` | ครบ 16 สีผิวแล้ว (ไม่ได้แก้ไขในเฟส 3) |
+| `project-guide.md` | เอกสารนำทางโปรเจกต์ กฎเหล็ก และ Blueprint เกม RuRi Dress Up | `build# ver 1.07` | บันทึกแผนยกเครื่องลายเส้นมือวาด 4 รอบ + ผลรอบ A (หมึกดำ `#1B1720` + HD) |
+| `index.html` | เปลือก Web App / PWA + `#rewardModal` + ลิงก์ `?v=1.03` | `build# ver 1.03` | เพิ่ม `shape-rendering="geometricPrecision"`, อัปเดต `#buildBadge` & `core/app.js?v=1.03` |
+| `styles/main.css` | สไตล์ Crisp Pastel Anime/Gacha UI (Responsive) | `build# ver 1.01` | ไม่ได้แก้ไขในรอบ A |
+| `assets/icon.svg` | ไอคอนแอป RuRi Dress Up (SVG) | `build# ver 1.00` | ไม่ได้แก้ไขในรอบ A |
+| `manifest.webmanifest` | ตั้งค่าติดตั้ง One-Step PWA (Win 11 / Android / iOS) | `build# ver 1.00` | ไม่ได้แก้ไขในรอบ A |
+| `sw.js` | Service Worker แคชตามเวอร์ชัน `ruri-dress-up-v1.03` | `build# ver 1.03` | อัปเดต `CACHE_NAME` และ URL ของไฟล์ที่แก้ |
+| `core/version-manifest.js` | ทะเบียนเลขเวอร์ชันกลางสำหรับ `?v=x.xx` | `build# ver 1.03` | ปรับ `APP_VERSION = '1.03'` และเวอร์ชันเฉพาะไฟล์ที่แก้ |
+| `core/module-loader.js` | ตัวโหลดโมดูล Lazy Loading + Cache Busting | `build# ver 1.03` | อัปเดต import `./version-manifest.js?v=1.03` |
+| `core/app-state.js` | จัดการ State, Undo Stack, `localStorage` | `build# ver 1.00` | ไม่ได้แก้ไขในรอบ A |
+| `core/chibi-rig.js` | 2-Layer Bone Rig SVG + ลายเส้นมือวาดหมึกดำ `#1B1720` + 60fps FX | `build# ver 1.01` | รีวาดหน้าแก้มป่อง, เส้นหนา-บาง, เงา 2 ชั้น, แขนมือไร้รอยต่อ, ขาเรียว |
+| `core/export-png.js` | ส่งออก PNG **Ultra-HD 1600×2000** พร้อมลายน้ำหมึกดำ `#1B1720` | `build# ver 1.01` | อัปเกรดความละเอียด 2×, `geometricPrecision`, high-quality smoothing |
+| `core/app.js` | ตัวควบคุมแอปหลัก, UI, Filter, Randomize, i18n, Save Slots, VIP | `build# ver 1.03` | อัปเดต import `?v=` เท่านั้น (คง UI/เมนู/ตัวแปรเดิม) |
+| `modules/i18n/index.js` | คำแปลภาษา ไทย / English | `build# ver 1.01` | ไม่ได้แก้ไขในรอบ A |
+| `modules/body-skin/index.js` | 3 เพศ, **16 สีผิว (ขาว→ดำ)**, Preset 3 ระดับ (1:1.6 / 1:2.0 / 1:2.5) | `build# ver 1.01` | ปรับชื่อและค่าสัดส่วน `BODY_PRESETS` (คง ID เดิม) |
 | `modules/eyes/index.js` | ดวงตาครบสเปก (**36 แบบไม่ซ้ำ**) | `build# ver 1.01` | ไม่ได้แก้ไขในเฟส 3 |
 | `modules/hair/index.js` | ทรงผมครบสเปก (**50 ทรงไม่ซ้ำ**, front+back) | `build# ver 1.01` | ไม่ได้แก้ไขในเฟส 3 |
 | `modules/tops/index.js` | เสื้อครบสเปก (**50 แบบไม่ซ้ำ**) | `build# ver 1.01` | ไม่ได้แก้ไขในเฟส 3 |
@@ -199,6 +209,12 @@ game-project/
   - แอนิเมชันครบ **50 ท่าไม่ซ้ำ** (`animations-basic` **20 ท่า** + `animations-dance` **30 ท่า**) สูตร `sample(t)` ต่างกัน 100% ทำงานกับ `core/chibi-rig.js` เดิมโดยไม่ต้องแก้ไข
   - เพิ่มโมดูลอิสระ `modules/save-slots/index.js` (`1.00` — บันทึกชุดโปรด 6 ช่องลง `localStorage`) และ `modules/monetization/index.js` (`1.00` — ไอเทม VIP **56 ชิ้น ≈ 17.7%**, เล่นฟรีทันที **≈ 82.3%**, รองรับ SDK Poki / CrazyGames / Google H5 Ads + Modal จำลอง 3 วินาที)
   - อัปเกรดและรัน `tools/validate-project.ps1` (`build# ver 1.02`) ผ่าน **0 errors, 0 duplicates** พร้อมตรวจสอบ VIP IDs และคีย์ภาษา TH/EN ครบ 100%
+- **ยกเครื่องลายเส้นมือวาดหมึกดำคมชัด — รอบ A (`build# ver 1.07`):**
+  - บันทึกแผนยกเครื่องลายเส้นมือวาด 4 รอบ (A → B → C → D) และนโยบายงานต้นฉบับ 100% ลงในหัวข้อ **3.8**
+  - เปลี่ยนเส้นหมึกหลักเป็น **สีดำคม `#1B1720`** (มีผลกับไอเทมทั้ง 246 ชิ้นทันทีผ่าน `{outline}`), เปิด `shape-rendering="geometricPrecision"` ทั้งบนเวทีและ Export PNG
+  - รีวาดโครงตัวละครฐานแบบมือวาดต้นฉบับใน `core/chibi-rig.js` (`1.01`): หน้าแก้มป่องนุ่ม, เส้นหนา-บางแบบ G-Pen, ขีดแก้ม `///`, หูเส้นหยัก, เงาใต้คาง/หน้าผาก 2 ชั้น, แขนและมือไร้รอยต่อ, ขาปลายเรียว (คง Anchor/Pivot 2-Layer Bone Rig และ API เดิม 100%)
+  - อัปเกรด `core/export-png.js` (`1.01`) เป็น **Ultra-HD `1600×2000`** พร้อมลายน้ำหมึกดำ `#1B1720`
+  - ปรับ `BODY_PRESETS` ใน `modules/body-skin/index.js` (`1.01`) เป็นสัดส่วนชิบิ 3 ระดับ (จิ๋ว `1:1.6`, กลาง `1:2.0`, โปร่ง `1:2.5` + อวบน่ารัก) โดยคง ID เดิมทั้งหมด
 
 ---
 
@@ -224,15 +240,22 @@ game-project/
   - อัปเดต `index.html` (`1.02`), `core/version-manifest.js` (`1.02`), `core/module-loader.js` (`1.02`), `core/app.js` (`1.02`), `sw.js` (`1.02`) พร้อม Cache Busting `?v=1.02`
   - อัปเกรด `tools/validate-project.ps1` & `tools/validate-project.mjs` (`1.02`) และ **แก้ไข bug regex** `th:`/`en:` เป็น `\bth:`/`\ben:` เพื่อไม่ให้ไปชนกับ `mouth:` ในไฟล์แอนิเมชัน
   - อัปเดต `project-guide.md` เป็น `build# ver 1.06`
+- **รอบ A — ลายเส้นมือวาดหมึกดำคมชัด (`+0.01` เฉพาะไฟล์ที่แก้ไขจริงตามกฎข้อ 5):**
+  - `core/chibi-rig.js` (`1.00` → `1.01`): เปลี่ยน `OUTLINE` เป็น `#1B1720`, เพิ่ม `geometricPrecision`, รีวาดโครงหน้า/หู/คิ้ว/ปาก/คอ/ลำตัว/แขนมือ/ขาแบบมือวาดพร้อมเงา 2 ชั้น
+  - `core/export-png.js` (`1.00` → `1.01`): อัปเกรดเป็น `1600×2000`, `geometricPrecision`, high-quality smoothing และลายน้ำ `#1B1720`
+  - `modules/body-skin/index.js` (`1.00` → `1.01`): ปรับชื่อและสัดส่วน `BODY_PRESETS` (1:1.6 / 1:2.0 / 1:2.5)
+  - `core/version-manifest.js` (`1.02` → `1.03`), `core/module-loader.js` (`1.02` → `1.03`), `core/app.js` (`1.02` → `1.03`), `index.html` (`1.02` → `1.03`), `sw.js` (`1.02` → `1.03`) อัปเดต Cache Busting `?v=1.03`
+  - `project-guide.md` (`1.06` → `1.07`): บันทึกแผน 4 รอบ (หัวข้อ 3.8) และสรุปผลรอบ A
 
 ---
 
 ## 7. สิ่งที่ค้างอยู่ (Pending / Next Steps)
 
-- รอผู้ใช้ทดลองตรวจงาน **เฟส 3** (พื้นหลัง 20+1, ท่าทางพื้นฐาน 20, ท่าเต้น 30, Save Slots 6 ช่อง, และระบบ VIP Rewarded Ads) บนเว็บออนไลน์ https://peeravit980.github.io/ruri-dress-up/ ก่อนเริ่มเฟส 4
-- **เฟส 4 — ทดสอบทุกหน้าจอ 60fps & One-Step Install PWA + ปิดงาน:**
-  - ทดสอบบนมือถือ (Android / iOS), แท็บเล็ต และ Windows 11 จริง (ความลื่น 60fps, การติดตั้ง One-Step PWA, การสลับ Cache Busting, และ Export PNG บนพื้นหลังโปร่งใส/ท่าเต้นหยุดกลางอากาศ)
-  - เชื่อมต่อ Ad Network จริง (Poki / CrazyGames / Google H5 Games Ads) เมื่อพร้อมนำเกมขึ้นพอร์ทัล
+- รอผู้ใช้ทดลองตรวจลายเส้นมือวาดหมึกดำ **รอบ A** (โครงฐานแก้มป่อง, เส้นหนา-บาง `#1B1720`, Preset 3 ระดับ, Export Ultra-HD `1600×2000`) บนเว็บออนไลน์ https://peeravit980.github.io/ruri-dress-up/ ก่อนเริ่มรอบ B
+- **แผนยกเครื่องลายเส้นมือวาดส่วนที่เหลือ (หัวข้อ 3.8):**
+  - **รอบ B:** รีวาดดวงตา 36 แบบ + ทรงผม 50 ทรง (`modules/eyes/`, `modules/hair/`) ให้มีเส้นหนา-บางเรียวปลาย แววตา 3 ชั้น และเส้นซอยผมมือวาด
+  - **รอบ C:** รีวาดเสื้อผ้า 95 ชิ้น + เครื่องประดับ 65 ชิ้น (`tops`, `bottoms`, `socks`, `shoes`, `bags`) เพิ่มรอยพับผ้า ตะเข็บ เงา 2 ชั้น และลูกไม้มือวาด
+  - **รอบ D:** ยกระดับความคมชัดพื้นหลัง 20 ฉาก (`modules/backgrounds/`) + **ปิดเฟส 4** (ทดสอบทุกหน้าจอ 60fps บน Android/iOS/Windows 11, One-Step Install PWA, Cache Busting, และต่อ Ad Network จริงเมื่อพร้อม)
   - *(หมายเหตุ: เครื่องยังไม่มี `node` จึงทดสอบอัตโนมัติด้วย `tools/validate-project.ps1` แทน)*
 
 ---
@@ -248,3 +271,4 @@ game-project/
 | `2026-12-28` | `project-guide.md` | `build# ver 1.04` | เปิดใช้งาน GitHub Pages ออนไลน์จริง (`https://peeravit980.github.io/ruri-dress-up/`) และบันทึก Live URL |
 | `2026-12-28` | `project-guide.md` + 7 โมดูล + core/sw/index/tools | `build# ver 1.05` / `1.01` | เฟส 2 ครบสเปก: ตา 36, ผม 50, เสื้อ 50 × ล่าง 45 (2,250 คู่แมตช์), ถุงเท้า 20, รองเท้า 25, กระเป๋า 20 (รวม 246 ชิ้นไม่ซ้ำ), อัปเดต `?v=1.01` เฉพาะไฟล์ที่แก้ และตรวจผ่าน 0 errors/0 duplicates |
 | `2026-12-28` | `project-guide.md` + 5 โมดูล + core/styles/index/sw/tools | `build# ver 1.06` / `1.02` | เฟส 3 ครบสเปก: พื้นหลัง 20+1 (21), ท่าทางพื้นฐาน 20, ท่าเต้น 30 (รวม 50 ท่า), สร้าง `save-slots` & `monetization` (VIP 56 ชิ้น ≈17.7%), แก้ regex `\bth:`/`\ben:` ใน validator และตรวจผ่าน 0 errors/0 duplicates |
+| `2026-12-28` | `project-guide.md` + `chibi-rig`/`export-png`/`body-skin`/manifest/loader/app/index/sw | `build# ver 1.07` / `1.03` | บันทึกแผนยกเครื่องลายเส้นมือวาด 4 รอบ (หัวข้อ 3.8) และดำเนิน **รอบ A**: เส้นหมึกดำ `#1B1720`, `geometricPrecision`, รีวาดโครงฐานแก้มป่องมือวาด + เงา 2 ชั้น, Export Ultra-HD `1600×2000`, Preset 3 ระดับ (1:1.6/1:2.0/1:2.5), ตรวจผ่าน 0 errors/0 duplicates |

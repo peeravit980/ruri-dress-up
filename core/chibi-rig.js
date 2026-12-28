@@ -1,7 +1,7 @@
-/* RuRi Dress Up — 2-Layer Bone Rig SVG Renderer & 60fps Animation Engine (build# ver 1.00) */
-export const MODULE_VERSION = '1.00';
+/* RuRi Dress Up — 2-Layer Bone Rig SVG Renderer & 60fps Animation Engine (Hand-Drawn Ink) (build# ver 1.01) */
+export const MODULE_VERSION = '1.01';
 
-const OUTLINE = '#4A3759';
+const OUTLINE = '#1B1720';
 
 function hexToRgb(hex) {
   const clean = (hex || '#ffffff').replace('#', '');
@@ -61,40 +61,57 @@ function buildPalette(colors) {
 function getBrowsMarkup(gender) {
   if (gender === 'male') {
     return `
-      <path d="M161 154 Q173 148 186 153" fill="none" stroke="${OUTLINE}" stroke-width="3.6" stroke-linecap="round"/>
-      <path d="M214 153 Q227 148 239 154" fill="none" stroke="${OUTLINE}" stroke-width="3.6" stroke-linecap="round"/>
+      <path d="M159 155 Q172 146 187 151 Q188 153 185 154 Q173 150 160 157 Z" fill="${OUTLINE}"/>
+      <path d="M241 155 Q228 146 213 151 Q212 153 215 154 Q227 150 240 157 Z" fill="${OUTLINE}"/>
     `;
   }
   if (gender === 'female') {
     return `
-      <path d="M162 153 Q174 146 185 151" fill="none" stroke="${OUTLINE}" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M215 151 Q226 146 238 153" fill="none" stroke="${OUTLINE}" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M161 154 Q174 146 186 150 Q186 151.6 184.5 152 Q174 149 162 155.5 Z" fill="${OUTLINE}"/>
+      <path d="M239 154 Q226 146 214 150 Q214 151.6 215.5 152 Q226 149 238 155.5 Z" fill="${OUTLINE}"/>
     `;
   }
   return `
-    <path d="M162 154 Q174 149 185 152" fill="none" stroke="${OUTLINE}" stroke-width="2.9" stroke-linecap="round"/>
-    <path d="M215 152 Q226 149 238 154" fill="none" stroke="${OUTLINE}" stroke-width="2.9" stroke-linecap="round"/>
+    <path d="M160 154.5 Q173 147.5 186 151 Q186.5 152.8 184.5 153 Q173 150 161.5 156 Z" fill="${OUTLINE}"/>
+    <path d="M240 154.5 Q227 147.5 214 151 Q213.5 152.8 215.5 153 Q227 150 238.5 156 Z" fill="${OUTLINE}"/>
   `;
 }
 
 function getMouthMarkup(expr = 'smile') {
   switch (expr) {
     case 'open':
-      return `<path d="M192 204 Q200 218 208 204 Z" fill="#FF8CA8" stroke="${OUTLINE}" stroke-width="2.5" stroke-linejoin="round"/>`;
+      return `
+        <path d="M192 203.5 Q200 218.5 208 203.5 Q200 205.5 192 203.5 Z" fill="#FF84A6" stroke="${OUTLINE}" stroke-width="2.3" stroke-linejoin="round"/>
+        <path d="M195.5 210.5 Q200 208 204.5 210.5 Q200 214 195.5 210.5 Z" fill="#FFC2D4"/>
+      `;
     case 'cat':
-      return `<path d="M189 204 Q194 211 200 205 Q206 211 211 204" fill="none" stroke="${OUTLINE}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+      return `
+        <path d="M189 203.5 Q194.5 211 200 204.5 Q205.5 211 211 203.5" fill="none" stroke="${OUTLINE}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M198 203.2 L200 205.6 L202 203.2" fill="none" stroke="${OUTLINE}" stroke-width="1.3" stroke-linecap="round"/>
+      `;
     case 'o':
-      return `<ellipse cx="200" cy="207" rx="5.5" ry="6.5" fill="#FF8CA8" stroke="${OUTLINE}" stroke-width="2.5"/>`;
+      return `
+        <ellipse cx="200" cy="207" rx="5.2" ry="6.2" fill="#FF84A6" stroke="${OUTLINE}" stroke-width="2.3"/>
+        <ellipse cx="200" cy="209.5" rx="3.2" ry="2.2" fill="#FFC2D4"/>
+      `;
     case 'grin':
-      return `<path d="M188 202 Q200 219 212 202 Q200 206 188 202 Z" fill="#FF92AD" stroke="${OUTLINE}" stroke-width="2.4" stroke-linejoin="round"/>`;
+      return `
+        <path d="M188 201.5 Q200 218.5 212 201.5 Q200 205.5 188 201.5 Z" fill="#FF84A6" stroke="${OUTLINE}" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M191 203 Q200 206.5 209 203 L208 205.5 Q200 208 192 205.5 Z" fill="#FFFFFF"/>
+        <path d="M195 210 Q200 207.8 205 210 Q200 213.8 195 210 Z" fill="#FFC2D4"/>
+      `;
     default:
-      return `<path d="M192 204 Q200 212 208 204" fill="none" stroke="${OUTLINE}" stroke-width="2.6" stroke-linecap="round"/>`;
+      return `
+        <path d="M192.5 204 Q200 211.5 207.5 204" fill="none" stroke="${OUTLINE}" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M191.5 203.5 L192.8 204.2 M208.5 203.5 L207.2 204.2" fill="none" stroke="${OUTLINE}" stroke-width="1.4" stroke-linecap="round"/>
+      `;
   }
 }
 
 export class ChibiRig {
   constructor(svgEl) {
     this.svg = svgEl;
+    this.svg.setAttribute('shape-rendering', 'geometricPrecision');
     this.layerBg = svgEl.querySelector('#layer-bg');
     this.layerFxBack = svgEl.querySelector('#layer-fx-back');
     this.layerChar = svgEl.querySelector('#layer-character');
@@ -120,7 +137,7 @@ export class ChibiRig {
 
   mountSkeleton() {
     this.layerChar.innerHTML = `
-      <ellipse id="rig-shadow" cx="200" cy="438" rx="68" ry="13" fill="rgba(74,55,89,0.16)" />
+      <ellipse id="rig-shadow" cx="200" cy="438" rx="68" ry="13" fill="rgba(27,23,32,0.16)" />
 
       <!-- LAYER 1 (Proportion Root) -> LAYER 2 (Animation Root) -->
       <g id="rig-root-anim">
@@ -248,51 +265,86 @@ export class ChibiRig {
     // 1. Background
     this.layerBg.innerHTML = assets.background ? assets.background.svg : '';
 
-    // 2. Base Body Skin (crisp pastel chibi proportions)
+    // 2. Base Body Skin (Hand-Drawn Mochi Chibi Proportions + Tapered Black Ink Linework)
     const shoulderAdj = state.gender === 'male' ? 4 : state.gender === 'female' ? -2 : 1;
-    const faceJaw = state.gender === 'male' ? 204 : state.gender === 'female' ? 198 : 201;
+    const cheekFull = state.gender === 'male' ? 2 : state.gender === 'female' ? 6 : 4;
+    const faceJaw = state.gender === 'male' ? 204 : state.gender === 'female' ? 199 : 202;
 
     this.nodes['rig-ears'].innerHTML = `
-      <ellipse cx="131" cy="182" rx="11" ry="14" fill="${palette.skin}" stroke="${OUTLINE}" stroke-width="3.2"/>
-      <ellipse cx="132" cy="183" rx="5.5" ry="7.5" fill="${palette.skinShadow}" opacity="0.55"/>
-      <ellipse cx="269" cy="182" rx="11" ry="14" fill="${palette.skin}" stroke="${OUTLINE}" stroke-width="3.2"/>
-      <ellipse cx="268" cy="183" rx="5.5" ry="7.5" fill="${palette.skinShadow}" opacity="0.55"/>
+      <path d="M137 175 C124 170 119 182 123 194 C126 203 134 205 140 201 Z"
+            fill="${palette.skin}" stroke="${OUTLINE}" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M134 182 Q128 184 128 190 Q129 194 134 194" fill="none" stroke="${palette.skinShadow}" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M135 182 Q129 183 128.5 189 Q129 193 133 194" fill="none" stroke="${OUTLINE}" stroke-width="1.6" stroke-linecap="round"/>
+
+      <path d="M263 175 C276 170 281 182 277 194 C274 203 266 205 260 201 Z"
+            fill="${palette.skin}" stroke="${OUTLINE}" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M266 182 Q272 184 272 190 Q271 194 266 194" fill="none" stroke="${palette.skinShadow}" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M265 182 Q271 183 271.5 189 Q271 193 267 194" fill="none" stroke="${OUTLINE}" stroke-width="1.6" stroke-linecap="round"/>
     `;
 
     this.nodes['rig-face-base'].innerHTML = `
-      <path d="M134 166 C134 112 266 112 266 166 C266 ${faceJaw + 16} 238 230 200 230 C162 230 134 ${faceJaw + 16} 134 166 Z"
-            fill="${palette.skin}" stroke="${OUTLINE}" stroke-width="3.4"/>
-      <ellipse cx="156" cy="197" rx="14" ry="7.5" fill="${palette.blush}" opacity="0.58"/>
-      <ellipse cx="244" cy="197" rx="14" ry="7.5" fill="${palette.blush}" opacity="0.58"/>
-      <path d="M198 190 Q200 193 202 190" fill="none" stroke="${palette.skinShadow}" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- Main Mochi Cheek Silhouette -->
+      <path d="M134 166 C133 110 267 110 266 166 C269 ${faceJaw + 4} ${262 + cheekFull} 218 242 225 C228 230 214 232 200 232 C186 232 172 230 158 225 C${138 - cheekFull} 218 131 ${faceJaw + 4} 134 166 Z"
+            fill="${palette.skin}"/>
+      <!-- Subtle 2-Tone Cel Shading: Under-Bangs & Soft Cheek Rim -->
+      <path d="M136 160 C138 118 262 118 264 160 Q232 146 200 150 Q168 146 136 160 Z"
+            fill="${palette.skinShadow}" opacity="0.28"/>
+      <path d="M150 216 Q178 231 200 231 Q222 231 250 216 Q226 226 200 226 Q174 226 150 216 Z"
+            fill="${palette.skinShadow}" opacity="0.42"/>
+      <!-- Soft Cheek Blush + Hand-Drawn Hatch Lines (///) -->
+      <ellipse cx="155" cy="198" rx="14.5" ry="7.2" fill="${palette.blush}" opacity="0.58"/>
+      <ellipse cx="245" cy="198" rx="14.5" ry="7.2" fill="${palette.blush}" opacity="0.58"/>
+      <path d="M148 201 L151 195 M153 202 L156 196 M158 201 L161 195" fill="none" stroke="${OUTLINE}" stroke-width="1.25" stroke-linecap="round" opacity="0.32"/>
+      <path d="M239 201 L242 195 M244 202 L247 196 M249 201 L252 195" fill="none" stroke="${OUTLINE}" stroke-width="1.25" stroke-linecap="round" opacity="0.32"/>
+      <!-- Crisp Delicate Nose Dot -->
+      <path d="M198.8 190.5 Q200 192.4 201.4 190.5" fill="none" stroke="${OUTLINE}" stroke-width="1.7" stroke-linecap="round" opacity="0.72"/>
+      <!-- Tapered Hand-Drawn Outer Ink Contour (thicker lower jaw, fine crown) -->
+      <path d="M134 166 C133 110 267 110 266 166 C269 ${faceJaw + 4} ${262 + cheekFull} 218 242 225 C228 230 214 232 200 232 C186 232 172 230 158 225 C${138 - cheekFull} 218 131 ${faceJaw + 4} 134 166 Z"
+            fill="none" stroke="${OUTLINE}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M140 198 C144 218 164 230 200 232 C236 230 256 218 260 198"
+            fill="none" stroke="${OUTLINE}" stroke-width="4.1" stroke-linecap="round" opacity="0.92"/>
     `;
 
     this.nodes['rig-torso-skin'].innerHTML = `
-      <rect x="190" y="220" width="20" height="24" rx="8" fill="${palette.skin}" stroke="${OUTLINE}" stroke-width="3"/>
-      <path d="M${170 - shoulderAdj} 246 Q200 234 ${230 + shoulderAdj} 246 L${234 + shoulderAdj * 0.4} 316 Q200 326 ${166 - shoulderAdj * 0.4} 316 Z"
-            fill="${palette.skin}" stroke="${OUTLINE}" stroke-width="3.2" stroke-linejoin="round"/>
+      <!-- Neck with crisp under-chin cast shadow -->
+      <path d="M191 222 L209 222 L211 245 Q200 248 189 245 Z" fill="${palette.skin}" stroke="${OUTLINE}" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M191 226 Q200 238 209 226 L210 235 Q200 242 190 235 Z" fill="${palette.skinShadow}" opacity="0.72"/>
+      <!-- Soft Hand-Drawn Torso -->
+      <path d="M${170 - shoulderAdj} 246 Q200 234 ${230 + shoulderAdj} 246 C${236 + shoulderAdj * 0.4} 274 ${236 + shoulderAdj * 0.4} 298 ${234 + shoulderAdj * 0.4} 316 Q200 326 ${166 - shoulderAdj * 0.4} 316 C${164 - shoulderAdj * 0.4} 298 ${164 - shoulderAdj * 0.4} 274 ${170 - shoulderAdj} 246 Z"
+            fill="${palette.skin}" stroke="${OUTLINE}" stroke-width="3.3" stroke-linejoin="round"/>
+      <!-- Delicate Collarbone & Rib Shadow -->
+      <path d="M184 252 Q194 255 198 253 M216 252 Q206 255 202 253" fill="none" stroke="${OUTLINE}" stroke-width="1.35" stroke-linecap="round" opacity="0.45"/>
+      <path d="M170 308 Q200 318 230 308 L232 315 Q200 324 168 315 Z" fill="${palette.skinShadow}" opacity="0.35"/>
     `;
 
     this.nodes['rig-arm-l-skin'].innerHTML = `
-      <path d="M168 249 Q148 278 144 316 Q143 328 154 329 Q164 329 167 316 Q173 284 179 258 Z"
-            fill="${palette.skin}" stroke="${OUTLINE}" stroke-width="3.2" stroke-linejoin="round"/>
-      <circle cx="155" cy="322" r="10.5" fill="${palette.skin}" stroke="${OUTLINE}" stroke-width="3"/>
+      <!-- Seamless Hand-Drawn Left Arm & Mitten Hand -->
+      <path d="M172 246 Q152 270 144 306 C141 318 145 330 155 331 C163 331 167 325 168 318 Q170 317 171 313 Q170 308 167 308 Q172 280 180 258 Z"
+            fill="${palette.skin}" stroke="${OUTLINE}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M161 312 Q165 314 166 318" fill="none" stroke="${OUTLINE}" stroke-width="1.45" stroke-linecap="round" opacity="0.55"/>
     `;
 
     this.nodes['rig-arm-r-skin'].innerHTML = `
-      <path d="M232 249 Q252 278 256 316 Q257 328 246 329 Q236 329 233 316 Q227 284 221 258 Z"
-            fill="${palette.skin}" stroke="${OUTLINE}" stroke-width="3.2" stroke-linejoin="round"/>
-      <circle cx="245" cy="322" r="10.5" fill="${palette.skin}" stroke="${OUTLINE}" stroke-width="3"/>
+      <!-- Seamless Hand-Drawn Right Arm & Mitten Hand -->
+      <path d="M228 246 Q248 270 256 306 C259 318 255 330 245 331 C237 331 233 325 232 318 Q230 317 229 313 Q230 308 233 308 Q228 280 220 258 Z"
+            fill="${palette.skin}" stroke="${OUTLINE}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M239 312 Q235 314 234 318" fill="none" stroke="${OUTLINE}" stroke-width="1.45" stroke-linecap="round" opacity="0.55"/>
     `;
 
     this.nodes['rig-leg-l-skin'].innerHTML = `
-      <path d="M172 316 L195 316 L192 414 Q182 422 172 414 Z"
+      <!-- Soft Tapered Hand-Drawn Left Leg -->
+      <path d="M171 315 L196 315 C196 352 195 384 192 414 Q182 423 172 414 C169 384 169 352 171 315 Z"
             fill="${palette.skin}" stroke="${OUTLINE}" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M172 317 L195 317 L194 332 Q183 336 172 332 Z" fill="${palette.skinShadow}" opacity="0.32"/>
+      <path d="M178 364 Q183 367 187 364" fill="none" stroke="${OUTLINE}" stroke-width="1.45" stroke-linecap="round" opacity="0.35"/>
     `;
 
     this.nodes['rig-leg-r-skin'].innerHTML = `
-      <path d="M205 316 L228 316 L228 414 Q218 422 208 414 Z"
+      <!-- Soft Tapered Hand-Drawn Right Leg -->
+      <path d="M204 315 L229 315 C231 352 231 384 228 414 Q218 423 208 414 C205 384 204 352 204 315 Z"
             fill="${palette.skin}" stroke="${OUTLINE}" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M205 317 L228 317 L228 332 Q217 336 206 332 Z" fill="${palette.skinShadow}" opacity="0.32"/>
+      <path d="M213 364 Q217 367 222 364" fill="none" stroke="${OUTLINE}" stroke-width="1.45" stroke-linecap="round" opacity="0.35"/>
     `;
 
     // 3. Brows, Eyes, Mouth
