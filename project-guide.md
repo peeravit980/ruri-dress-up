@@ -1,6 +1,6 @@
 # Project-Guide (เอกสารนำทางโปรเจกต์เกม)
 
-- **เวอร์ชันเอกสาร:** `build# ver 1.05`
+- **เวอร์ชันเอกสาร:** `build# ver 1.06`
 - **อัปเดตล่าสุด:** `2026-12-28`
 
 ---
@@ -145,33 +145,35 @@ game-project/
 
 | ไฟล์ / โมดูล | หน้าที่ | เวอร์ชันปัจจุบัน | หมายเหตุ |
 | :--- | :--- | :--- | :--- |
-| `project-guide.md` | เอกสารนำทางโปรเจกต์ กฎเหล็ก และ Blueprint เกม RuRi Dress Up | `build# ver 1.05` | อัปเดตผลเฟส 2 (ไอเทมแต่งตัวครบ 246 ชิ้น / 2,250 คู่แมตช์) |
-| `index.html` | เปลือก Web App / PWA + ลิงก์ `?v=1.01` (เฉพาะไฟล์ที่แก้) | `build# ver 1.01` | อัปเดต `#buildBadge` และ `core/app.js?v=1.01` |
-| `styles/main.css` | สไตล์ Crisp Pastel Anime/Gacha UI (Responsive) | `build# ver 1.00` | ไม่ได้แก้ไขในเฟส 2 |
-| `assets/icon.svg` | ไอคอนแอป RuRi Dress Up (SVG) | `build# ver 1.00` | ไม่ได้แก้ไขในเฟส 2 |
-| `manifest.webmanifest` | ตั้งค่าติดตั้ง One-Step PWA (Win 11 / Android / iOS) | `build# ver 1.00` | ไม่ได้แก้ไขในเฟส 2 |
-| `sw.js` | Service Worker แคชตามเวอร์ชัน `ruri-dress-up-v1.01` | `build# ver 1.01` | อัปเดต `CACHE_NAME` และ URL ของไฟล์ที่แก้เป็น `?v=1.01` |
-| `core/version-manifest.js` | ทะเบียนเลขเวอร์ชันกลางสำหรับ `?v=x.xx` | `build# ver 1.01` | ปรับ `APP_VERSION = '1.01'` และเวอร์ชันเฉพาะไฟล์ที่แก้ |
-| `core/module-loader.js` | ตัวโหลดโมดูล Lazy Loading + Cache Busting | `build# ver 1.01` | อัปเดต import `./version-manifest.js?v=1.01` |
-| `core/app-state.js` | จัดการ State, Undo Stack, `localStorage` | `build# ver 1.00` | ไม่ได้แก้ไขในเฟส 2 |
-| `core/chibi-rig.js` | 2-Layer Bone Rig SVG + แอนิเมชัน 60fps + FX | `build# ver 1.00` | ไม่ได้แก้ไขในเฟส 2 |
-| `core/export-png.js` | ส่งออก PNG 800×1000 พร้อมลายน้ำ RuRi Dress Up | `build# ver 1.00` | ไม่ได้แก้ไขในเฟส 2 |
-| `core/app.js` | ตัวควบคุมแอปหลัก, UI, Filter, Randomize, i18n | `build# ver 1.01` | อัปเดต import `version-manifest.js` / `module-loader.js` เป็น `?v=1.01` |
-| `modules/i18n/index.js` | คำแปลภาษา ไทย / English | `build# ver 1.00` | ไม่ได้แก้ไขในเฟส 2 |
-| `modules/body-skin/index.js` | 3 เพศ, **16 สีผิว (ขาว→ดำ)**, Preset รูปร่าง | `build# ver 1.00` | ครบ 16 สีผิวแล้ว (ไม่ได้แก้ไขในเฟส 2) |
-| `modules/eyes/index.js` | ดวงตาครบสเปก (**36 แบบไม่ซ้ำ**) | `build# ver 1.01` | ญ=13 / ช=10 / อิสระ=13 (คง ID เดิม `eye_01`–`05`) |
-| `modules/hair/index.js` | ทรงผมครบสเปก (**50 ทรงไม่ซ้ำ**, front+back) | `build# ver 1.01` | ญ=24 / ช=11 / อิสระ=15 (คง ID เดิม `hair_01`–`05`) |
-| `modules/tops/index.js` | เสื้อครบสเปก (**50 แบบไม่ซ้ำ**) | `build# ver 1.01` | ญ=18 / ช=16 / อิสระ=16 (คง ID เดิม `top_01`–`05`) |
-| `modules/bottoms/index.js` | กางเกง/กระโปรงครบสเปก (**45 แบบไม่ซ้ำ**) | `build# ver 1.01` | ญ=21 / ช=11 / อิสระ=13 (**50×45 = 2,250 คู่แมตช์**) |
-| `modules/socks/index.js` | ถุงเท้าครบสเปก (**20 แบบไม่ซ้ำ**) | `build# ver 1.01` | ญ=8 / ช=5 / อิสระ=7 (คง ID เดิม `sock_01`–`04`) |
-| `modules/shoes/index.js` | รองเท้าครบสเปก (**25 แบบไม่ซ้ำ**) | `build# ver 1.01` | ญ=9 / ช=7 / อิสระ=9 (คง ID เดิม `shoe_01`–`04`) |
-| `modules/bags/index.js` | กระเป๋าครบสเปก (**20 แบบไม่ซ้ำ**) | `build# ver 1.01` | ญ=7 / ช=4 / อิสระ=9 (คง ID เดิม `bag_01`–`04`) |
-| `modules/backgrounds/index.js` | พื้นหลังตัวอย่างเฟส 1 (4 แบบ รวมโปร่งใส) | `build# ver 1.00` | เป้าหมายเฟส 3: 20 แบบ + โปร่งใส |
-| `modules/animations-basic/index.js` | ท่าทางพื้นฐานตัวอย่างเฟส 1 (4 ท่าไม่ซ้ำ) | `build# ver 1.00` | เป้าหมายเฟส 3: 20 ท่า |
-| `modules/animations-dance/index.js` | ท่าเต้นตัวอย่างเฟส 1 (4 ท่าไม่ซ้ำ) | `build# ver 1.00` | เป้าหมายเฟส 3: 30 ท่า |
-| `modules/pwa-install/index.js` | ตัวติดตั้ง One-Step PWA (Win 11 / Android / iOS) | `build# ver 1.00` | ไม่ได้แก้ไขในเฟส 2 |
-| `tools/validate-project.mjs` | สคริปต์ตรวจเวอร์ชัน, จำนวน, Gradient & Zero-Duplicate (Node.js) | `build# ver 1.01` | อัปเกรดเกณฑ์เฟส 2 (246 ชิ้น, ≥2,000 คู่) |
-| `tools/validate-project.ps1` | สคริปต์ตรวจเวอร์ชัน, Cache Busting, จำนวน, Gradient & Zero-Duplicate (PowerShell) | `build# ver 1.01` | ทดสอบผ่าน 0 errors, 0 duplicates |
+| `project-guide.md` | เอกสารนำทางโปรเจกต์ กฎเหล็ก และ Blueprint เกม RuRi Dress Up | `build# ver 1.06` | อัปเดตผลเฟส 3 (พื้นหลัง 20+1, แอนิเมชัน 50 ท่า, Save Slots & VIP Ads) |
+| `index.html` | เปลือก Web App / PWA + `#rewardModal` + ลิงก์ `?v=1.02` | `build# ver 1.02` | เพิ่ม `#rewardModal`, อัปเดต `styles/main.css?v=1.01`, `core/app.js?v=1.02` |
+| `styles/main.css` | สไตล์ Crisp Pastel Anime/Gacha UI (Responsive) | `build# ver 1.01` | ต่อท้ายคลาส Save Slots, VIP badge และ Reward Modal |
+| `assets/icon.svg` | ไอคอนแอป RuRi Dress Up (SVG) | `build# ver 1.00` | ไม่ได้แก้ไขในเฟส 3 |
+| `manifest.webmanifest` | ตั้งค่าติดตั้ง One-Step PWA (Win 11 / Android / iOS) | `build# ver 1.00` | ไม่ได้แก้ไขในเฟส 3 |
+| `sw.js` | Service Worker แคชตามเวอร์ชัน `ruri-dress-up-v1.02` | `build# ver 1.02` | อัปเดต `CACHE_NAME` และ URL ของไฟล์ที่แก้ |
+| `core/version-manifest.js` | ทะเบียนเลขเวอร์ชันกลางสำหรับ `?v=x.xx` | `build# ver 1.02` | ปรับ `APP_VERSION = '1.02'`, เพิ่ม `save-slots` & `monetization` |
+| `core/module-loader.js` | ตัวโหลดโมดูล Lazy Loading + Cache Busting | `build# ver 1.02` | อัปเดต import `./version-manifest.js?v=1.02` |
+| `core/app-state.js` | จัดการ State, Undo Stack, `localStorage` | `build# ver 1.00` | ไม่ได้แก้ไขในเฟส 3 |
+| `core/chibi-rig.js` | 2-Layer Bone Rig SVG + แอนิเมชัน 60fps + FX | `build# ver 1.00` | ไม่ได้แก้ไขในเฟส 3 |
+| `core/export-png.js` | ส่งออก PNG 800×1000 พร้อมลายน้ำ RuRi Dress Up | `build# ver 1.00` | ไม่ได้แก้ไขในเฟส 3 |
+| `core/app.js` | ตัวควบคุมแอปหลัก, UI, Filter, Randomize, i18n, Save Slots, VIP | `build# ver 1.02` | เพิ่มแท็บ `save-slots`, เชื่อม `monetization` & สุ่มเฉพาะไอเทมที่ปลดล็อก |
+| `modules/i18n/index.js` | คำแปลภาษา ไทย / English | `build# ver 1.01` | เพิ่มคำแปล Save Slots & VIP Rewarded Ads |
+| `modules/body-skin/index.js` | 3 เพศ, **16 สีผิว (ขาว→ดำ)**, Preset รูปร่าง | `build# ver 1.00` | ครบ 16 สีผิวแล้ว (ไม่ได้แก้ไขในเฟส 3) |
+| `modules/eyes/index.js` | ดวงตาครบสเปก (**36 แบบไม่ซ้ำ**) | `build# ver 1.01` | ไม่ได้แก้ไขในเฟส 3 |
+| `modules/hair/index.js` | ทรงผมครบสเปก (**50 ทรงไม่ซ้ำ**, front+back) | `build# ver 1.01` | ไม่ได้แก้ไขในเฟส 3 |
+| `modules/tops/index.js` | เสื้อครบสเปก (**50 แบบไม่ซ้ำ**) | `build# ver 1.01` | ไม่ได้แก้ไขในเฟส 3 |
+| `modules/bottoms/index.js` | กางเกง/กระโปรงครบสเปก (**45 แบบไม่ซ้ำ**) | `build# ver 1.01` | ไม่ได้แก้ไขในเฟส 3 (**50×45 = 2,250 คู่แมตช์**) |
+| `modules/socks/index.js` | ถุงเท้าครบสเปก (**20 แบบไม่ซ้ำ**) | `build# ver 1.01` | ไม่ได้แก้ไขในเฟส 3 |
+| `modules/shoes/index.js` | รองเท้าครบสเปก (**25 แบบไม่ซ้ำ**) | `build# ver 1.01` | ไม่ได้แก้ไขในเฟส 3 |
+| `modules/bags/index.js` | กระเป๋าครบสเปก (**20 แบบไม่ซ้ำ**) | `build# ver 1.01` | ไม่ได้แก้ไขในเฟส 3 |
+| `modules/backgrounds/index.js` | พื้นหลังครบสเปก (**20 ฉาก + 1 โปร่งใส = 21 รายการ**) | `build# ver 1.01` | คง `bg_01`–`bg_04_transparent`, Zero gradient ID collisions |
+| `modules/animations-basic/index.js` | ท่าทางพื้นฐานครบสเปก (**20 ท่าไม่ซ้ำ**) | `build# ver 1.01` | คง `basic_idle`–`basic_peace`, สูตร `sample(t)` ต่างกัน 100% |
+| `modules/animations-dance/index.js` | ท่าเต้นครบสเปก (**30 ท่าไม่ซ้ำ**) | `build# ver 1.01` | คง `dance_kpop`–`dance_disco`, รวมแอนิเมชัน 50 ท่า |
+| `modules/save-slots/index.js` | ระบบบันทึกชุดโปรดลงเครื่อง 6 ช่อง (`localStorage`) | `build# ver 1.00` | สร้างใหม่ (เฟส 3 — Lazy Loaded) |
+| `modules/monetization/index.js` | ระบบ VIP Unlock (~17.7%) & Rewarded Ads Hook + 3s Fallback | `build# ver 1.00` | สร้างใหม่ (เฟส 3 — เล่นฟรี ~82.3%) |
+| `modules/pwa-install/index.js` | ตัวติดตั้ง One-Step PWA (Win 11 / Android / iOS) | `build# ver 1.00` | ไม่ได้แก้ไขในเฟส 3 |
+| `tools/validate-project.mjs` | สคริปต์ตรวจเวอร์ชัน, จำนวน, Gradient & Zero-Duplicate (Node.js) | `build# ver 1.02` | อัปเกรดเกณฑ์เฟส 3 (21 BG, 50 anims) |
+| `tools/validate-project.ps1` | สคริปต์ตรวจเวอร์ชัน, Cache Busting, จำนวน, Gradient & Zero-Duplicate (PowerShell) | `build# ver 1.02` | แก้ regex `\bth:`/`\ben:` และผ่าน 0 errors, 0 duplicates |
 
 ---
 
@@ -192,6 +194,11 @@ game-project/
   - ดวงตา **36 แบบ**, ทรงผม **50 ทรง**, เสื้อ **50 แบบ** × กางเกง/กระโปรง **45 แบบ** = **2,250 คู่แมตช์** (เกินขั้นต่ำ 2,000 รูปแบบ), ถุงเท้า **20 แบบ**, รองเท้า **25 แบบ**, กระเป๋า **20 แบบ**
   - คง ID และลายเส้นเดิมของเฟส 1 ทั้งหมดไว้เพื่อไม่ให้เซฟผู้เล่นเดิมเสีย กระจายไอเทมครบ 3 เพศทุกหมวด (`female`, `male`, `nonbinary`) และปลอด `<linearGradient>`/`<radialGradient>` ในการ์ดพรีวิว
   - อัปเกรดและรัน `tools/validate-project.ps1` (`build# ver 1.01`) ผ่าน **0 errors, 0 duplicates** พร้อมตรวจขอบเขตพิกัด SVG และความสอดคล้องของ `?v=x.xx` ทุกไฟล์
+- **พัฒนา RuRi Dress Up เฟส 3 สำเร็จครบสเปก (รวมคอนเทนต์ทั้งเกม 317 ชิ้นไม่ซ้ำ):**
+  - พื้นหลังครบ **20 ฉาก + 1 โปร่งใส = 21 รายการ** (คง `bg_01`–`bg_04_transparent`, ปลอด gradient ID ชนกัน)
+  - แอนิเมชันครบ **50 ท่าไม่ซ้ำ** (`animations-basic` **20 ท่า** + `animations-dance` **30 ท่า**) สูตร `sample(t)` ต่างกัน 100% ทำงานกับ `core/chibi-rig.js` เดิมโดยไม่ต้องแก้ไข
+  - เพิ่มโมดูลอิสระ `modules/save-slots/index.js` (`1.00` — บันทึกชุดโปรด 6 ช่องลง `localStorage`) และ `modules/monetization/index.js` (`1.00` — ไอเทม VIP **56 ชิ้น ≈ 17.7%**, เล่นฟรีทันที **≈ 82.3%**, รองรับ SDK Poki / CrazyGames / Google H5 Ads + Modal จำลอง 3 วินาที)
+  - อัปเกรดและรัน `tools/validate-project.ps1` (`build# ver 1.02`) ผ่าน **0 errors, 0 duplicates** พร้อมตรวจสอบ VIP IDs และคีย์ภาษา TH/EN ครบ 100%
 
 ---
 
@@ -210,18 +217,23 @@ game-project/
   - อัปเดต `core/version-manifest.js`, `core/module-loader.js`, `core/app.js`, `index.html`, และ `sw.js` (`ruri-dress-up-v1.01`) เฉพาะจุดอ้างอิงเวอร์ชันและ Cache Busting `?v=1.01` (คงไฟล์อื่นไว้ที่ `1.00` และไม่แตะเมนู/UI/ตัวแปรเดิม)
   - อัปเกรด `tools/validate-project.ps1` และ `tools/validate-project.mjs` เป็น `1.01` เพื่อตรวจเกณฑ์เฟส 2 (246 ชิ้น, 2,250 คู่แมตช์, zero gradients, import `?v=` consistency, balanced brackets)
   - อัปเดต `project-guide.md` เป็น `build# ver 1.05`
+- **เฟส 3 (`+0.01` เฉพาะไฟล์ที่แก้ไขจริงตามกฎข้อ 5):**
+  - ขยาย 3 โมดูลเป็น `1.01`: `backgrounds` (4→21), `animations-basic` (4→20), `animations-dance` (4→30)
+  - สร้างโมดูลใหม่ 2 โมดูล (`1.00`): `modules/save-slots/index.js` และ `modules/monetization/index.js`
+  - ต่อเติม `modules/i18n/index.js` (`1.01`) และ `styles/main.css` (`1.01`) เฉพาะส่วนใหม่โดยคงของเดิมครบถ้วน
+  - อัปเดต `index.html` (`1.02`), `core/version-manifest.js` (`1.02`), `core/module-loader.js` (`1.02`), `core/app.js` (`1.02`), `sw.js` (`1.02`) พร้อม Cache Busting `?v=1.02`
+  - อัปเกรด `tools/validate-project.ps1` & `tools/validate-project.mjs` (`1.02`) และ **แก้ไข bug regex** `th:`/`en:` เป็น `\bth:`/`\ben:` เพื่อไม่ให้ไปชนกับ `mouth:` ในไฟล์แอนิเมชัน
+  - อัปเดต `project-guide.md` เป็น `build# ver 1.06`
 
 ---
 
 ## 7. สิ่งที่ค้างอยู่ (Pending / Next Steps)
 
-- รอผู้ใช้ทดลองตรวจไอเทมแต่งตัว **เฟส 2** (246 ชิ้น / 2,250 คู่แมตช์) บนเว็บออนไลน์ https://peeravit980.github.io/ruri-dress-up/ ก่อนเริ่มเฟส 3
-- **เฟส 3 — ผลิตพื้นหลัง & แอนิเมชันครบสเปก + ลูกเล่นเสริม:**
-  - พื้นหลัง: 4 → **20 แบบ + โปร่งใส** (+16)
-  - ท่าทางพื้นฐาน: 4 → **20 แบบ** (+16) และ ท่าเต้น: 4 → **30 แบบ** (+26) *(รวม 50+ ท่า)*
-  - เพิ่ม Save Slots และโมดูล `monetization/` (Rewarded Ads Slot)
-- **เฟส 4 — ทดสอบทุกหน้าจอ 60fps & One-Step Install PWA:**
-  - ทดสอบบนมือถือ/แท็บเล็ต/Windows 11 จริง (หมายเหตุ: เครื่องยังไม่มี `node` จึงทดสอบอัตโนมัติด้วย `tools/validate-project.ps1` แทน)
+- รอผู้ใช้ทดลองตรวจงาน **เฟส 3** (พื้นหลัง 20+1, ท่าทางพื้นฐาน 20, ท่าเต้น 30, Save Slots 6 ช่อง, และระบบ VIP Rewarded Ads) บนเว็บออนไลน์ https://peeravit980.github.io/ruri-dress-up/ ก่อนเริ่มเฟส 4
+- **เฟส 4 — ทดสอบทุกหน้าจอ 60fps & One-Step Install PWA + ปิดงาน:**
+  - ทดสอบบนมือถือ (Android / iOS), แท็บเล็ต และ Windows 11 จริง (ความลื่น 60fps, การติดตั้ง One-Step PWA, การสลับ Cache Busting, และ Export PNG บนพื้นหลังโปร่งใส/ท่าเต้นหยุดกลางอากาศ)
+  - เชื่อมต่อ Ad Network จริง (Poki / CrazyGames / Google H5 Games Ads) เมื่อพร้อมนำเกมขึ้นพอร์ทัล
+  - *(หมายเหตุ: เครื่องยังไม่มี `node` จึงทดสอบอัตโนมัติด้วย `tools/validate-project.ps1` แทน)*
 
 ---
 
@@ -235,3 +247,4 @@ game-project/
 | `2026-12-28` | `project-guide.md` + เฟส 1 MVP (26 ไฟล์) | `build# ver 1.03` / `1.00` | ติดตั้ง Git 2.56.1.2, สร้าง GitHub Repo `ruri-dress-up`, พัฒนา RuRi Dress Up เฟส 1 (2-Layer Rig, 3 เพศ, 16 สีผิว, Filter/OFF, TH/EN, PWA One-Step Install, โมดูลตัวอย่าง 13 โมดูล), แก้ `EQUIP_MAP.eyes`, ทดสอบผ่าน 0 errors/0 duplicates |
 | `2026-12-28` | `project-guide.md` | `build# ver 1.04` | เปิดใช้งาน GitHub Pages ออนไลน์จริง (`https://peeravit980.github.io/ruri-dress-up/`) และบันทึก Live URL |
 | `2026-12-28` | `project-guide.md` + 7 โมดูล + core/sw/index/tools | `build# ver 1.05` / `1.01` | เฟส 2 ครบสเปก: ตา 36, ผม 50, เสื้อ 50 × ล่าง 45 (2,250 คู่แมตช์), ถุงเท้า 20, รองเท้า 25, กระเป๋า 20 (รวม 246 ชิ้นไม่ซ้ำ), อัปเดต `?v=1.01` เฉพาะไฟล์ที่แก้ และตรวจผ่าน 0 errors/0 duplicates |
+| `2026-12-28` | `project-guide.md` + 5 โมดูล + core/styles/index/sw/tools | `build# ver 1.06` / `1.02` | เฟส 3 ครบสเปก: พื้นหลัง 20+1 (21), ท่าทางพื้นฐาน 20, ท่าเต้น 30 (รวม 50 ท่า), สร้าง `save-slots` & `monetization` (VIP 56 ชิ้น ≈17.7%), แก้ regex `\bth:`/`\ben:` ใน validator และตรวจผ่าน 0 errors/0 duplicates |

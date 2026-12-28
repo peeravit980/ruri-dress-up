@@ -1,4 +1,4 @@
-/* RuRi Dress Up — Automated Version & Zero-Duplicate Validator (Phase 2) (build# ver 1.01) */
+/* RuRi Dress Up — Automated Version & Zero-Duplicate Validator (Phase 3) (build# ver 1.02) */
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -14,9 +14,12 @@ const MIN_COUNTS = {
   bottoms: 45,
   socks: 20,
   shoes: 25,
-  bags: 20
+  bags: 20,
+  backgrounds: 21,
+  'animations-basic': 20,
+  'animations-dance': 30
 };
-const DRESS_UP = new Set(Object.keys(MIN_COUNTS));
+const DRESS_UP = new Set(['eyes', 'hair', 'tops', 'bottoms', 'socks', 'shoes', 'bags']);
 const counts = {};
 
 function fail(msg) {
@@ -74,6 +77,9 @@ for (const name of Object.keys(MODULE_VERSIONS)) {
 const combos = (counts.tops || 0) * (counts.bottoms || 0);
 if (combos < 2000) fail(`Outfit combos ${combos} < 2000`);
 else console.log(`OK: Outfit combos = ${counts.tops} x ${counts.bottoms} = ${combos} (>= 2,000)`);
+const totalAnims = (counts['animations-basic'] || 0) + (counts['animations-dance'] || 0);
+if (totalAnims < 50) fail(`Total animations ${totalAnims} < 50`);
+else console.log(`OK: Animations = ${counts['animations-basic']} basic + ${counts['animations-dance']} dance = ${totalAnims}`);
 
 if (errors > 0) {
   console.error(`\nValidation failed with ${errors} error(s).`);

@@ -1,4 +1,4 @@
-﻿# RuRi Dress Up — Automated Version, Cache-Busting & Zero-Duplicate Validator (PowerShell) (build# ver 1.01)
+﻿# RuRi Dress Up — Automated Version, Cache-Busting & Zero-Duplicate Validator (PowerShell) (build# ver 1.02)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $errors = 0
@@ -30,7 +30,7 @@ foreach ($m in [regex]::Matches($coreBlockMatch.Groups[1].Value, "'([^']+)'\s*:\
     $manifestCore[$m.Groups[1].Value] = $m.Groups[2].Value
 }
 
-Write-Host "=== RuRi Dress Up Phase 2 Validation ===" -ForegroundColor Cyan
+Write-Host "=== RuRi Dress Up Phase 3 Validation ===" -ForegroundColor Cyan
 
 # 2. Check index.html references carry ?v= matching CORE_VERSIONS
 $indexText = Get-Content -Raw -Encoding UTF8 (Join-Path $root 'index.html')
@@ -79,15 +79,18 @@ foreach ($swAsset in [regex]::Matches($swText, "'(\./([^'?]+))\?v=(\d+\.\d{2})'"
 }
 Write-Host "OK: sw.js CACHE_NAME & CORE_ASSETS match manifest."
 
-# 5. Phase 2 target minimums & gradient ban
+# 5. Phase 2 & 3 target minimums & gradient checks
 $minCounts = @{
-    'eyes'    = 36
-    'hair'    = 50
-    'tops'    = 50
-    'bottoms' = 45
-    'socks'   = 20
-    'shoes'   = 25
-    'bags'    = 20
+    'eyes'             = 36
+    'hair'             = 50
+    'tops'             = 50
+    'bottoms'          = 45
+    'socks'            = 20
+    'shoes'            = 25
+    'bags'             = 20
+    'backgrounds'      = 21
+    'animations-basic' = 20
+    'animations-dance' = 30
 }
 $dressUpModules = @('eyes', 'hair', 'tops', 'bottoms', 'socks', 'shoes', 'bags')
 $actualCounts = @{}
@@ -130,8 +133,8 @@ foreach ($name in ($manifestModules.Keys | Sort-Object)) {
     # Check TH / EN names (object literals + makeHair/makeTop args)
     $thNames = New-Object System.Collections.Generic.List[string]
     $enNames = New-Object System.Collections.Generic.List[string]
-    foreach ($m in [regex]::Matches($content, "th:\s*'([^']+)'")) { $thNames.Add($m.Groups[1].Value) }
-    foreach ($m in [regex]::Matches($content, "en:\s*'([^']+)'")) { $enNames.Add($m.Groups[1].Value) }
+    foreach ($m in [regex]::Matches($content, "\bth:\s*'([^']+)'")) { $thNames.Add($m.Groups[1].Value) }
+    foreach ($m in [regex]::Matches($content, "\ben:\s*'([^']+)'")) { $enNames.Add($m.Groups[1].Value) }
     foreach ($m in [regex]::Matches($content, "make(?:Hair|Top)\(\s*'[^']+',\s*'[^']+',\s*'([^']+)',\s*'([^']+)'")) {
         $thNames.Add($m.Groups[1].Value)
         $enNames.Add($m.Groups[2].Value)
@@ -141,7 +144,7 @@ foreach ($name in ($manifestModules.Keys | Sort-Object)) {
     $dupEn = $enNames | Group-Object | Where-Object { $_.Count -gt 1 }
     foreach ($d in $dupEn) { Fail "Duplicate EN name '$($d.Name)' in $name" }
 
-    # Check zero-duplicate helper tuples for hair/tops & inline SVG uniqueness for others
+    # Check zero-duplicate helper tuples for hair/tops & inline SVG/animation uniqueness for Phase 3 modules
     if ($name -eq 'hair') {
         $tuples = [regex]::Matches($content, "makeHair\('[^']+',\s*'[^']+',\s*'[^']+',\s*'[^']+',\s*([^)]+)\)") | ForEach-Object { ($_.Groups[1].Value -replace '\s+', '') }
         $dupT = $tuples | Group-Object | Where-Object { $_.Count -gt 1 }
@@ -151,6 +154,33 @@ foreach ($name in ($manifestModules.Keys | Sort-Object)) {
         $tuples = [regex]::Matches($content, "makeTop\('[^']+',\s*'[^']+',\s*'[^']+',\s*'[^']+',\s*([\s\S]*?)\);") | ForEach-Object { ($_.Groups[1].Value -replace '\s+', '') }
         $dupT = $tuples | Group-Object | Where-Object { $_.Count -gt 1 }
         foreach ($d in $dupT) { Fail "Duplicate top builder combo in tops" }
+    }
+    if ($name -eq 'backgrounds') {
+        if ($ids.Count -lt $minCounts['backgrounds']) {
+            Fail "Item count below Phase 3 target in backgrounds: found $($ids.Count), expected >= $($minCounts['backgrounds'])"
+        }
+        if ($content -notmatch "id:\s*'bg_04_transparent'") {
+            Fail "Missing transparent background id 'bg_04_transparent' in backgrounds"
+        }
+        $gradIds = [regex]::Matches($content, '<(?:linear|radial)Gradient\s+id="([^"]+)"') | ForEach-Object { $_.Groups[1].Value }
+        $dupGrads = $gradIds | Group-Object | Where-Object { $_.Count -gt 1 }
+        foreach ($d in $dupGrads) { Fail "Duplicate gradient id '$($d.Name)' in backgrounds" }
+        $bgSvgs = [regex]::Matches($content, 'svg:\s*`([\s\S]*?)`') | ForEach-Object { ($_.Groups[1].Value -replace '\s+', '') }
+        $dupBg = $bgSvgs | Group-Object | Where-Object { $_.Count -gt 1 }
+        foreach ($d in $dupBg) { Fail "Duplicate background SVG markup in backgrounds" }
+        $actualCounts[$name] = $ids.Count
+    }
+    if ($name -eq 'animations-basic' -or $name -eq 'animations-dance') {
+        if ($ids.Count -lt $minCounts[$name]) {
+            Fail "Item count below Phase 3 target in ${name}: found $($ids.Count), expected >= $($minCounts[$name])"
+        }
+        $samples = [regex]::Matches($content, 'sample\(t\)\s*\{([\s\S]*?)\n    \}') | ForEach-Object { ($_.Groups[1].Value -replace '\s+', '') }
+        if ($samples.Count -ne $ids.Count) {
+            Fail "Sample function count mismatch in ${name}: samples=$($samples.Count), ids=$($ids.Count)"
+        }
+        $dupSamples = $samples | Group-Object | Where-Object { $_.Count -gt 1 }
+        foreach ($d in $dupSamples) { Fail "Duplicate sample(t) animation formula in $name" }
+        $actualCounts[$name] = $ids.Count
     }
 
     # Check no duplicate gradients in dress-up modules
@@ -176,14 +206,26 @@ foreach ($name in ($manifestModules.Keys | Sort-Object)) {
     Write-Host "OK: $name (v$expectedVer, $($ids.Count) unique ids)"
 }
 
-# 6. Check outfit combo count >= 2000
+# 6. Check outfit combo count >= 2000 & Phase 3 animations >= 50
 $combos = $actualCounts['tops'] * $actualCounts['bottoms']
 if ($combos -lt 2000) {
     Fail "Outfit combos below 2000: $($actualCounts['tops']) x $($actualCounts['bottoms']) = $combos"
 } else {
     Write-Host "OK: Outfit combos = $($actualCounts['tops']) tops x $($actualCounts['bottoms']) bottoms = $combos (>= 2,000)!" -ForegroundColor Cyan
-    Write-Host "OK: Total Phase 2 dress-up items = $totalDressUp unique items across 7 modules." -ForegroundColor Cyan
+    Write-Host "OK: Total dress-up items = $totalDressUp unique items across 7 modules." -ForegroundColor Cyan
 }
+$totalAnims = $actualCounts['animations-basic'] + $actualCounts['animations-dance']
+if ($totalAnims -lt 50) {
+    Fail "Total animations below 50: $totalAnims"
+} else {
+    Write-Host "OK: Backgrounds = $($actualCounts['backgrounds']) (20 scenes + transparent), Animations = $($actualCounts['animations-basic']) basic + $($actualCounts['animations-dance']) dance = $totalAnims total!" -ForegroundColor Cyan
+}
+foreach ($reqMod in @('save-slots', 'monetization')) {
+    if (-not $manifestModules.ContainsKey($reqMod)) {
+        Fail "Missing required Phase 3 module in version-manifest.js: $reqMod"
+    }
+}
+Write-Host "OK: Phase 3 modules save-slots & monetization registered." -ForegroundColor Cyan
 
 # 7. Check core JS files balance & MODULE_VERSION match against CORE_VERSIONS
 $coreFiles = Get-ChildItem -Path (Join-Path $root 'core') -Filter '*.js'

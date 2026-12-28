@@ -1,11 +1,11 @@
-/* RuRi Dress Up — Main App Controller (build# ver 1.01) */
-import { APP_VERSION } from './version-manifest.js?v=1.01';
-import { loadModule, getLoadedModule } from './module-loader.js?v=1.01';
+/* RuRi Dress Up — Main App Controller (build# ver 1.02) */
+import { APP_VERSION } from './version-manifest.js?v=1.02';
+import { loadModule, getLoadedModule } from './module-loader.js?v=1.02';
 import { getState, updateState, subscribe, undo, resetBody, DEFAULT_BODY } from './app-state.js?v=1.00';
 import { ChibiRig, applyTokens, shadeColor } from './chibi-rig.js?v=1.00';
 import { exportStagePng } from './export-png.js?v=1.00';
 
-export const MODULE_VERSION = '1.01';
+export const MODULE_VERSION = '1.02';
 
 const HAIR_SWATCHES = [
   '#FF8FC4', '#FF6B9E', '#FFAE7A', '#FFE074',
@@ -30,7 +30,8 @@ const TABS = [
   { id: 'bags', emoji: '🎒', i18n: 'tabBags' },
   { id: 'backgrounds', emoji: '🖼️', i18n: 'tabBg' },
   { id: 'animations-basic', emoji: '😊', i18n: 'tabAnimBasic' },
-  { id: 'animations-dance', emoji: '💃', i18n: 'tabAnimDance' }
+  { id: 'animations-dance', emoji: '💃', i18n: 'tabAnimDance' },
+  { id: 'save-slots', emoji: '💾', i18n: 'tabSaves' }
 ];
 
 const EQUIP_MAP = {
@@ -47,6 +48,7 @@ const EQUIP_MAP = {
 const FILTERABLE_TABS = new Set(['eyes', 'hair', 'tops', 'bottoms', 'socks', 'shoes', 'bags']);
 
 let i18nDict = null;
+let monetizationMod = null;
 let rig = null;
 let toastTimer = null;
 
@@ -333,6 +335,33 @@ async function renderPanelBody() {
     return;
   }
 
+  if (tabId === 'save-slots') {
+    mod.renderSaveSlotsPanel({
+      container: body,
+      state,
+      t,
+      onLoad: (slot) => {
+        updateState((s) => {
+          s.gender = slot.gender || s.gender;
+          s.body = { ...DEFAULT_BODY, ...(slot.body || {}) };
+          s.colors = { ...s.colors, ...(slot.colors || {}) };
+          s.equipped = { ...s.equipped, ...(slot.equipped || {}) };
+          s.animation = { ...s.animation, ...(slot.animation || {}) };
+        }, { reason: 'slot-load' });
+        showToast(t('slotLoaded'));
+      },
+      onSave: () => {
+        showToast(t('slotSaved'));
+        renderPanelBody();
+      },
+      onDelete: () => {
+        showToast(t('slotDeleted'));
+        renderPanelBody();
+      }
+    });
+    return;
+  }
+
   // Optional Hair / Eye Color Bar
   if (tabId === 'hair') {
     body.appendChild(buildColorBar('hairColorTitle', HAIR_SWATCHES, state.colors.hair, (hex) => {
@@ -361,24 +390,27 @@ async function renderPanelBody() {
   const isAnimTab = tabId === 'animations-basic' || tabId === 'animations-dance';
 
   filtered.forEach((item) => {
+    const isUnlocked = !monetizationMod || monetizationMod.isItemUnlocked(item.id);
     const isActive = isAnimTab
       ? state.animation.category === tabId && state.animation.id === item.id
       : state.equipped[equipKey] === item.id;
 
     const card = document.createElement('button');
     card.type = 'button';
-    card.className = `item-card${isActive ? ' active' : ''}`;
+    card.className = `item-card${isActive ? ' active' : ''}${isUnlocked ? '' : ' locked'}`;
+    const vipMarkup = isUnlocked ? '' : `<span class="item-tag vip">${t('vipTag')}</span>`;
     const tagMarkup = item.gender
       ? `<span class="item-tag ${item.gender}">${t(`tag_${item.gender}`)}</span>`
       : '';
 
     card.innerHTML = `
+      ${vipMarkup}
       ${tagMarkup}
       <div class="item-preview">${buildItemPreviewSvg(tabId, item)}</div>
       <div class="item-name">${item.name[state.lang]}</div>
     `;
 
-    card.addEventListener('click', () => {
+    const applyItem = () => {
       if (isAnimTab) {
         updateState((s) => {
           s.animation.category = tabId;
@@ -390,6 +422,22 @@ async function renderPanelBody() {
           s.equipped[equipKey] = item.id;
         }, { reason: 'equip' });
       }
+    };
+
+    card.addEventListener('click', () => {
+      if (!isUnlocked && monetizationMod) {
+        monetizationMod.openRewardUnlock({
+          item,
+          lang: state.lang,
+          t,
+          onUnlocked: () => {
+            showToast(t('vipUnlocked'));
+            applyItem();
+          }
+        });
+        return;
+      }
+      applyItem();
     });
 
     grid.appendChild(card);
@@ -448,6 +496,10 @@ async function randomizeOutfit() {
     loadModule('backgrounds')
   ]);
   const r = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  const pickUnlocked = (arr) => {
+    const pool = monetizationMod ? arr.filter((it) => monetizationMod.isItemUnlocked(it.id)) : arr;
+    return r(pool.length > 0 ? pool : arr);
+  };
   const skin = r(bodyM.SKIN_TONES);
   updateState((s) => {
     s.colors.skinId = skin.id;
@@ -456,14 +508,14 @@ async function randomizeOutfit() {
     s.colors.blush = skin.blush;
     s.colors.hair = r(HAIR_SWATCHES);
     s.colors.eye = r(EYE_SWATCHES);
-    s.equipped.eyes = r(eyesM.ITEMS).id;
-    s.equipped.hair = r(hairM.ITEMS).id;
-    s.equipped.top = r(topsM.ITEMS).id;
-    s.equipped.bottom = r(bottomsM.ITEMS).id;
-    s.equipped.sock = r(socksM.ITEMS).id;
-    s.equipped.shoe = r(shoesM.ITEMS).id;
-    s.equipped.bag = r(bagsM.ITEMS).id;
-    s.equipped.background = r(bgM.ITEMS).id;
+    s.equipped.eyes = pickUnlocked(eyesM.ITEMS).id;
+    s.equipped.hair = pickUnlocked(hairM.ITEMS).id;
+    s.equipped.top = pickUnlocked(topsM.ITEMS).id;
+    s.equipped.bottom = pickUnlocked(bottomsM.ITEMS).id;
+    s.equipped.sock = pickUnlocked(socksM.ITEMS).id;
+    s.equipped.shoe = pickUnlocked(shoesM.ITEMS).id;
+    s.equipped.bag = pickUnlocked(bagsM.ITEMS).id;
+    s.equipped.background = pickUnlocked(bgM.ITEMS).id;
   }, { reason: 'random' });
   showToast(t('randomized'));
 }
@@ -532,8 +584,12 @@ function bindGlobalControls() {
 
 async function init() {
   registerServiceWorker();
-  const i18nMod = await loadModule('i18n');
+  const [i18nMod, monet] = await Promise.all([
+    loadModule('i18n'),
+    loadModule('monetization').catch(() => null)
+  ]);
   i18nDict = i18nMod.DICT;
+  monetizationMod = monet;
 
   rig = new ChibiRig(document.getElementById('chibiStage'));
   bindGlobalControls();

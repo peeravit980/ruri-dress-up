@@ -1,5 +1,5 @@
-/* RuRi Dress Up — Bilingual i18n Module (TH / EN) (build# ver 1.00) */
-export const MODULE_VERSION = '1.00';
+/* RuRi Dress Up — Bilingual i18n Module (TH / EN) (build# ver 1.01) */
+export const MODULE_VERSION = '1.01';
 
 export const DICT = {
   th: {
@@ -51,7 +51,27 @@ export const DICT = {
     installedOk: 'ติดตั้ง RuRi Dress Up เรียบร้อยแล้ว 🎉',
     installTitle: 'ติดตั้ง RuRi Dress Up',
     installIosHint: 'บน iPhone / iPad: กดปุ่ม แชร์ (Share) แล้วเลือก "เพิ่มไปยังหน้าจอโฮม" เพื่อเล่นเต็มจอได้ทันที',
-    ok: 'เข้าใจแล้ว'
+    ok: 'เข้าใจแล้ว',
+    tabSaves: 'เซฟชุด',
+    savesTitle: 'ช่องบันทึกชุดโปรด (6 ช่อง)',
+    savesHint: 'บันทึกชุด สี ตัวละคร และท่าทางเก็บไว้ในเครื่องนี้ เพื่อกลับมาแต่งต่อได้ทุกเมื่อ',
+    slotLabel: 'ช่องที่',
+    slotEmpty: 'ว่าง',
+    slotSave: 'บันทึกชุดนี้',
+    slotOverwrite: 'บันทึกทับ',
+    slotLoad: 'โหลดชุด',
+    slotDelete: 'ลบ',
+    slotSaved: 'บันทึกชุดโปรดเรียบร้อย 💾',
+    slotLoaded: 'โหลดชุดโปรดเรียบร้อย ✨',
+    slotDeleted: 'ลบช่องบันทึกแล้ว',
+    vipTag: '🎬 VIP',
+    vipTitle: 'ปลดล็อกไอเทมพิเศษ',
+    vipBody: 'ดูคลิปโฆษณาสั้นเพื่อปลดล็อกไอเทมหรือท่าพิเศษชิ้นนี้ใช้งานถาวรฟรี!',
+    vipWatch: 'ดูโฆษณาปลดล็อก',
+    vipCancel: 'ยกเลิก',
+    vipCountdown: 'กำลังจำลองโฆษณา...',
+    vipFailed: 'ไม่สามารถแสดงโฆษณาได้ในขณะนี้ ลองใหม่อีกครั้งนะ',
+    vipUnlocked: 'ปลดล็อกไอเทมพิเศษเรียบร้อย 🎉'
   },
   en: {
     undo: 'Undo',
@@ -102,6 +122,26 @@ export const DICT = {
     installedOk: 'RuRi Dress Up installed 🎉',
     installTitle: 'Install RuRi Dress Up',
     installIosHint: 'On iPhone / iPad: tap Share, then choose "Add to Home Screen" for one-step fullscreen play.',
-    ok: 'Got it'
+    ok: 'Got it',
+    tabSaves: 'Saves',
+    savesTitle: 'Favorite Outfit Slots (6 Slots)',
+    savesHint: 'Save your current look, colors, body sliders, and animation locally to reload anytime.',
+    slotLabel: 'Slot',
+    slotEmpty: 'Empty',
+    slotSave: 'Save Look',
+    slotOverwrite: 'Overwrite',
+    slotLoad: 'Load',
+    slotDelete: 'Delete',
+    slotSaved: 'Outfit saved 💾',
+    slotLoaded: 'Outfit loaded ✨',
+    slotDeleted: 'Slot cleared',
+    vipTag: '🎬 VIP',
+    vipTitle: 'Unlock Special Item',
+    vipBody: 'Watch a short rewarded ad to unlock this special item or dance permanently for free!',
+    vipWatch: 'Watch Ad & Unlock',
+    vipCancel: 'Cancel',
+    vipCountdown: 'Previewing ad...',
+    vipFailed: 'Ad unavailable right now. Please try again.',
+    vipUnlocked: 'Special item unlocked 🎉'
   }
 };
