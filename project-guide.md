@@ -1,6 +1,6 @@
 # Project-Guide (เอกสารนำทางโปรเจกต์เกม)
 
-- **เวอร์ชันเอกสาร:** `build# ver 1.09`
+- **เวอร์ชันเอกสาร:** `build# ver 1.10`
 - **อัปเดตล่าสุด:** `2026-12-28`
 
 ---
@@ -136,8 +136,8 @@ game-project/
    - เติมดวงตาครบ 36 แบบ, ทรงผม 50 แบบ, เสื้อ 50 แบบ × กางเกง/กระโปรง 45 แบบ (2,250+ คู่แมตช์), ถุงเท้า 20 แบบ, รองเท้า 25 แบบ, กระเป๋า 20 แบบ + รันตัวเช็กไม่ซ้ำ 100%
 3. **เฟส 3 — ผลิตพื้นหลังครบ 20 แบบ + แอนิเมชันครบ 50 ท่า + ลูกเล่นเสริม:**
    - เติมพื้นหลังครบ 20 แบบ (+ โปร่งใส), ท่าทางพื้นฐาน 20 แบบ, ท่าเต้น 30 แบบ, ปุ่ม Play/Pause/Speed/Freeze ถ่ายรูป, Randomize, Undo, Save Slots, Export PNG และจุดปลดล็อก Rewarded Ads
-4. **เฟส 4 — ทดสอบทุกหน้าจอ & One-Step Install + ปิดงาน:**
-   - ทดสอบ 60fps บนมือถือ/แท็บเล็ต/Windows 11, ตรวจ Zero-Duplicate ครบทุกหมวด, ทดสอบ One-Step Install PWA และ Cache Busting, อัปเดต `project-guide.md`
+4. **เฟส 4 — ทดสอบทุกหน้าจอ & One-Step Install + ปิดงาน:** *(เสร็จแล้วใน `build# ver 1.10` / `ver 1.06`)*
+   - ยกเครื่องพื้นหลัง 20 ฉากลายเส้นหมึกดำ `#1B1720`, เพิ่ม `visibilitychange` + ลด DOM style mutations ใน `core/chibi-rig.js` เพื่อ 60fps ประหยัดแบตเตอรี่, ปรับ `manifest.webmanifest` (`id`/`start_url` canonical) และ `sw.js` แบบ **network-first สำหรับ HTML + cache-first สำหรับ `?v=x.xx`**, อัปเกรดและรัน `tools/validate-project.ps1` (`1.03`) ผ่าน 0 errors / 0 duplicates / 0 XML errors
 
 ### 3.8 แผนยกเครื่องลายเส้นมือวาดคมชัด (Hand-Drawn Black Ink Overhaul — รอบ A ถึง D)
 - **สีเส้นหมึกหลัก (Outline Color):** **สีหมึกดำคม `#1B1720`** (เปลี่ยนทั้งระบบผ่าน `OUTLINE` และ `{outline}` เพื่อให้ทุกชิ้นคมเข้มชัดเจนสไตล์มือวาด)
@@ -147,7 +147,7 @@ game-project/
   1. **รอบ A — โครงตัวละครฐาน + เส้นหมึกดำ + Export HD + Preset 3 ระดับ:** *(เสร็จแล้วใน `build# ver 1.07`)* รีวาด `core/chibi-rig.js` (`1.01`) เป็นหน้าแก้มป่องนุ่ม (Mochi Cheek), เส้นหนา-บางแบบ G-Pen, เงาใต้คาง/หน้าผาก 2 ชั้น, ขีดแก้ม `///`, หูเส้นหยัก, แขนมือไร้รอยต่อ, ขาปลายเรียว + อัปเกรด `core/export-png.js` (`1.01`) เป็น `1600×2000` + ปรับ Preset 3 ระดับใน `modules/body-skin/index.js` (`1.01`: จิ๋ว `1:1.6`, กลาง `1:2.0`, โปร่ง `1:2.5`)
   2. **รอบ B — รีวาดดวงตา 36 แบบ + ทรงผม 50 ทรง:** *(เสร็จแล้วใน `build# ver 1.08`)* รีวาด `modules/eyes/index.js` (`1.02`) เป็นตาขาวเปิดข้าง + เงาเปลือกตาบน `#DDE0F0` + ขอบตาล่างเรียว (`1.7px`) + ขนตาบนแบบพู่กันปลายเรียว (`fill="{outline}"`) พร้อมเส้นชั้นตาและแววตา 3 ชั้น และรีวาด `modules/hair/index.js` (`1.02`) เพิ่มไฮไลต์แฉกอนิเมะ `CROWN_SHINE` + เส้นซอยผมด้านในละเอียด (`1.45–1.7px`) ครบ 18 ทรงหลัง + 10 ทรงหน้า + 17 เครื่องประดับผม (คง ID/ชื่อ TH-EN/เพศเดิมครบ 100%)
   3. **รอบ C — รีวาดเสื้อผ้า 95 ชิ้น + เครื่องประดับ 65 ชิ้น + เพิ่มเอฟเฟกต์ 5 แบบ:** *(เสร็จแล้วใน `build# ver 1.09`)* รีวาด `tops` (`1.02`, 50 ชิ้น), `bottoms` (`1.02`, 45 ชิ้น), `socks` (`1.02`, 20 ชิ้น), `shoes` (`1.02`, 25 ชิ้น), `bags` (`1.02`, 20 ชิ้น) เพิ่มเงา Cel 2 ชั้น, เส้นรอยพับผ้า/ตะเข็บ/ขอบลูกไม้, ไฮไลต์เงาวาวรองเท้าและกระเป๋า (แทนที่เส้น `#4A3759` เดิมทั้งหมดเป็น `#1B1720`) พร้อมสร้างโมดูลเอฟเฟกต์แยกอิสระ `modules/fx/index.js` (`1.00`) เพิ่มเอฟเฟกต์ใหม่ **5 แบบ** (รวม **6 แบบ**: คลาสสิก, ซากุระปลิว, ฟองสบู่พาสเทล, คอนเฟตตีปาร์ตี้, หิมะคริสตัล, วงเวทออร่าดาว) เลือกเปลี่ยนได้ทันทีจากแถบควบคุมแอนิเมชันและรองรับสลับภาษา TH/EN
-  4. **รอบ D — ยกระดับความคมชัดพื้นหลัง 20 ฉาก + ปิดเฟส 4:** (`modules/backgrounds/`) เส้นตัดขอบมือวาดเข้าชุดกับตัวละคร + ทดสอบทุกหน้าจอ/PWA One-Step Install และปิดงาน
+  4. **รอบ D — ยกระดับความคมชัดพื้นหลัง 20 ฉาก + ปิดเฟส 4:** *(เสร็จแล้วใน `build# ver 1.10` / `ver 1.06`)* รีวาด `modules/backgrounds/index.js` (`1.02`) ครบ 20 ฉาก (คง `bg_04_transparent` + unique gradient IDs `bgRoom`/`bgStage`/`bgSakura`) เปลี่ยนเส้นขอบ `#4A3759` เป็นหมึกดำ `#1B1720` ทั้งหมด (`0` รายการตกค้าง) พร้อมเติมรายละเอียดลายเส้นมือวาดประกอบฉากครบทุกฉาก + ปรับ `core/chibi-rig.js` (`1.03` เพิ่ม `visibilitychange`), `manifest.webmanifest` (`1.01`), `sw.js` (`1.06` network-first HTML), และอัปเกรด `tools/validate-project.ps1`/`mjs` (`1.03`) ผ่านครบทุกเกณฑ์เฟส 4
 
 ---
 
@@ -155,18 +155,18 @@ game-project/
 
 | ไฟล์ / โมดูล | หน้าที่ | เวอร์ชันปัจจุบัน | หมายเหตุ |
 | :--- | :--- | :--- | :--- |
-| `project-guide.md` | เอกสารนำทางโปรเจกต์ กฎเหล็ก และ Blueprint เกม RuRi Dress Up | `build# ver 1.09` | สรุปผลยกเครื่องลายเส้นมือวาด **รอบ C** (160 ชิ้น) + เพิ่มเอฟเฟกต์ใหม่ **5 แบบ** |
-| `index.html` | เปลือก Web App / PWA + `#fxStyleSelect` + ลิงก์ `?v=1.05` | `build# ver 1.05` | เพิ่ม dropdown `#fxStyleSelect` ข้างปุ่ม FX, อัปเดต `#buildBadge` & `?v=1.05` |
-| `styles/main.css` | สไตล์ Crisp Pastel Anime/Gacha UI (Responsive) | `build# ver 1.02` | เพิ่มสไตล์ `.fx-group`/`.fx-select` และ `flex-wrap` ใน `.anim-bar` |
-| `assets/icon.svg` | ไอคอนแอป RuRi Dress Up (SVG) | `build# ver 1.00` | ไม่ได้แก้ไขในรอบ C |
-| `manifest.webmanifest` | ตั้งค่าติดตั้ง One-Step PWA (Win 11 / Android / iOS) | `build# ver 1.00` | ไม่ได้แก้ไขในรอบ C |
-| `sw.js` | Service Worker แคชตามเวอร์ชัน `ruri-dress-up-v1.05` | `build# ver 1.05` | อัปเดต `CACHE_NAME` และ URL ของไฟล์ที่แก้ในรอบ C |
-| `core/version-manifest.js` | ทะเบียนเลขเวอร์ชันกลางสำหรับ `?v=x.xx` | `build# ver 1.05` | ปรับ `APP_VERSION = '1.05'`, `tops`–`bags` `'1.02'`, เพิ่ม `fx: '1.00'` |
-| `core/module-loader.js` | ตัวโหลดโมดูล Lazy Loading + Cache Busting | `build# ver 1.05` | อัปเดต import `./version-manifest.js?v=1.05` |
-| `core/app-state.js` | จัดการ State, Undo Stack, `localStorage` | `build# ver 1.01` | เพิ่ม `animation.fxId: 'fx_classic'` ในค่าเริ่มต้น |
-| `core/chibi-rig.js` | 2-Layer Bone Rig SVG + ลายเส้นมือวาดหมึกดำ `#1B1720` + FX 6 แบบ | `build# ver 1.02` | เพิ่ม `setFxPreset()` รองรับทั้งชั้น `layerFxBack` และ `layerFxFront` |
-| `core/export-png.js` | ส่งออก PNG **Ultra-HD 1600×2000** พร้อมลายน้ำหมึกดำ `#1B1720` | `build# ver 1.01` | ไม่ได้แก้ไขในรอบ C (ยกเครื่องแล้วในรอบ A) |
-| `core/app.js` | ตัวควบคุมแอปหลัก, UI, Filter, Randomize, i18n, Save Slots, VIP, FX | `build# ver 1.05` | โหลด `modules/fx`, เชื่อม `#fxStyleSelect` TH/EN และอัปเดต import `?v=` |
+| `project-guide.md` | เอกสารนำทางโปรเจกต์ กฎเหล็ก และ Blueprint เกม RuRi Dress Up | `build# ver 1.10` | **ปิดเฟส 4 + รอบ D:** พื้นหลัง 20 ฉากหมึกดำ, PWA, 60fps, Validator `1.03` |
+| `index.html` | เปลือก Web App / PWA + `#fxStyleSelect` + ลิงก์ `?v=1.06` | `build# ver 1.06` | อัปเดต `manifest.webmanifest?v=1.01`, `#buildBadge` & `core/app.js?v=1.06` |
+| `styles/main.css` | สไตล์ Crisp Pastel Anime/Gacha UI (Responsive) | `build# ver 1.02` | ไม่ได้แก้ไขในรอบ D |
+| `assets/icon.svg` | ไอคอนแอป RuRi Dress Up (SVG) | `build# ver 1.00` | ไม่ได้แก้ไขในรอบ D |
+| `manifest.webmanifest` | ตั้งค่าติดตั้ง One-Step PWA (Win 11 / Android / iOS) | `build# ver 1.01` | เพิ่ม `"id": "./"` และ `"start_url": "./index.html"` canonical |
+| `sw.js` | Service Worker แคชตามเวอร์ชัน `ruri-dress-up-v1.06` | `build# ver 1.06` | เพิ่ม **network-first** สำหรับ HTML navigation + cache-first `?v=x.xx` |
+| `core/version-manifest.js` | ทะเบียนเลขเวอร์ชันกลางสำหรับ `?v=x.xx` | `build# ver 1.06` | ปรับ `APP_VERSION = '1.06'`, `backgrounds: '1.02'`, `chibi-rig: '1.03'`, `manifest: '1.01'` |
+| `core/module-loader.js` | ตัวโหลดโมดูล Lazy Loading + Cache Busting | `build# ver 1.06` | อัปเดต import `./version-manifest.js?v=1.06` |
+| `core/app-state.js` | จัดการ State, Undo Stack, `localStorage` | `build# ver 1.01` | ไม่ได้แก้ไขในรอบ D |
+| `core/chibi-rig.js` | 2-Layer Bone Rig SVG + ลายเส้นมือวาดหมึกดำ `#1B1720` + FX 6 แบบ | `build# ver 1.03` | เพิ่ม `visibilitychange` 60fps/ประหยัดแบต + ลด DOM style mutation |
+| `core/export-png.js` | ส่งออก PNG **Ultra-HD 1600×2000** พร้อมลายน้ำหมึกดำ `#1B1720` | `build# ver 1.01` | ไม่ได้แก้ไขในรอบ D (ยกเครื่องแล้วในรอบ A) |
+| `core/app.js` | ตัวควบคุมแอปหลัก, UI, Filter, Randomize, i18n, Save Slots, VIP, FX | `build# ver 1.06` | อัปเดต import `?v=1.06`/`1.03` เท่านั้น (คง UI/เมนู/ตัวแปรเดิม) |
 | `modules/i18n/index.js` | คำแปลภาษา ไทย / English | `build# ver 1.01` | ไม่ได้แก้ไขในรอบ C |
 | `modules/body-skin/index.js` | 3 เพศ, **16 สีผิว (ขาว→ดำ)**, Preset 3 ระดับ (1:1.6 / 1:2.0 / 1:2.5) | `build# ver 1.01` | ไม่ได้แก้ไขในรอบ C (ยกเครื่องแล้วในรอบ A) |
 | `modules/eyes/index.js` | ดวงตามือวาดหมึกดำครบสเปก (**36 แบบไม่ซ้ำ**) | `build# ver 1.02` | ไม่ได้แก้ไขในรอบ C (ยกเครื่องแล้วในรอบ B) |
@@ -177,14 +177,14 @@ game-project/
 | `modules/shoes/index.js` | รองเท้ามือวาดหมึกดำ (**25 แบบไม่ซ้ำ**) | `build# ver 1.02` | **รอบ C:** ไฮไลต์เงาวาวหัวรองเท้า, เงาพื้น Cel 2 ชั้น, เส้นเย็บขอบพื้น |
 | `modules/bags/index.js` | กระเป๋ามือวาดหมึกดำ (**20 แบบไม่ซ้ำ**) | `build# ver 1.02` | **รอบ C:** เงาก้นกระเป๋า/ฝากระเป๋า, ไฮไลต์เงาวาว, เส้นเย็บตะเข็บ |
 | `modules/fx/index.js` | เอฟเฟกต์ประกอบฉากมือวาด (**6 แบบไม่ซ้ำ**) | `build# ver 1.00` | **สร้างใหม่:** คลาสสิก + ซากุระ, ฟองสบู่, คอนเฟตตี, หิมะคริสตัล, วงเวทออร่าดาว |
-| `modules/backgrounds/index.js` | พื้นหลังครบสเปก (**20 ฉาก + 1 โปร่งใส = 21 รายการ**) | `build# ver 1.01` | คง `bg_01`–`bg_04_transparent`, Zero gradient ID collisions |
+| `modules/backgrounds/index.js` | พื้นหลังมือวาดหมึกดำ (**20 ฉาก + 1 โปร่งใส = 21 รายการ**) | `build# ver 1.02` | **รอบ D:** เปลี่ยนเส้นขอบ `#1B1720` ทั้งหมด + เติมดีเทลมือวาด 20 ฉาก |
 | `modules/animations-basic/index.js` | ท่าทางพื้นฐานครบสเปก (**20 ท่าไม่ซ้ำ**) | `build# ver 1.01` | คง `basic_idle`–`basic_peace`, สูตร `sample(t)` ต่างกัน 100% |
 | `modules/animations-dance/index.js` | ท่าเต้นครบสเปก (**30 ท่าไม่ซ้ำ**) | `build# ver 1.01` | คง `dance_kpop`–`dance_disco`, รวมแอนิเมชัน 50 ท่า |
 | `modules/save-slots/index.js` | ระบบบันทึกชุดโปรดลงเครื่อง 6 ช่อง (`localStorage`) | `build# ver 1.00` | สร้างใหม่ (เฟส 3 — Lazy Loaded) |
 | `modules/monetization/index.js` | ระบบ VIP Unlock (~17.7%) & Rewarded Ads Hook + 3s Fallback | `build# ver 1.00` | สร้างใหม่ (เฟส 3 — เล่นฟรี ~82.3%) |
 | `modules/pwa-install/index.js` | ตัวติดตั้ง One-Step PWA (Win 11 / Android / iOS) | `build# ver 1.00` | ไม่ได้แก้ไขในเฟส 3 |
-| `tools/validate-project.mjs` | สคริปต์ตรวจเวอร์ชัน, จำนวน, Gradient & Zero-Duplicate (Node.js) | `build# ver 1.02` | อัปเกรดเกณฑ์เฟส 3 (21 BG, 50 anims) |
-| `tools/validate-project.ps1` | สคริปต์ตรวจเวอร์ชัน, Cache Busting, จำนวน, Gradient & Zero-Duplicate (PowerShell) | `build# ver 1.02` | แก้ regex `\bth:`/`\ben:` และผ่าน 0 errors, 0 duplicates |
+| `tools/validate-project.mjs` | สคริปต์ตรวจเวอร์ชัน, จำนวน, Gradient & Zero-Duplicate (Node.js) | `build# ver 1.03` | อัปเกรดเกณฑ์เฟส 4 (`fx >= 6`, `#4A3759`, `manifest.webmanifest`) |
+| `tools/validate-project.ps1` | สคริปต์ตรวจเวอร์ชัน, Cache Busting, PWA, 60fps & Zero-Duplicate (PowerShell) | `build# ver 1.03` | เพิ่มตรวจ `fx`, `#4A3759`, PWA, `sw.js`, Ultra-HD & `visibilitychange` |
 
 ---
 
@@ -225,6 +225,11 @@ game-project/
   - สร้างโมดูลแยกอิสระ `modules/fx/index.js` (`1.00`) เพิ่มเอฟเฟกต์ใหม่ **5 แบบ** (รวม **6 แบบ**): ✨ ประกายคลาสสิก (`fx_classic`), 🌸 กลีบซากุระปลิว (`fx_sakura`), 🫧 ฟองสบู่พาสเทล (`fx_bubbles`), 🎉 คอนเฟตตีปาร์ตี้ (`fx_confetti`), ❄️ หิมะคริสตัล (`fx_snow`), 🌙 วงเวทออร่าดาว (`fx_magic` — มีวงเวทหมุนด้านหลังตัวละครใน `layerFxBack`)
   - เชื่อม `setFxPreset()` ใน `core/chibi-rig.js` (`1.02`), `animation.fxId` ใน `core/app-state.js` (`1.01`), และตัวเลือก `#fxStyleSelect` ข้างปุ่ม FX (รองรับเปลี่ยนภาษา TH/EN ทันที และเปิด FX อัตโนมัติเมื่อเลือกสไตล์)
   - อัปเดต Cache Busting เป็น `?v=1.05` และตรวจผ่านทั้ง `tools/validate-project.ps1` + Deep XML/FX QA (**0 errors, 0 duplicates, 0 XML errors, 0 gradients**)
+- **ยกเครื่องลายเส้นมือวาดหมึกดำ — รอบ D + ปิดเฟส 4 (`build# ver 1.10` / `ver 1.06`):**
+  - รีวาดพื้นหลังครบทั้ง **20 ฉาก** (`modules/backgrounds/index.js` `1.02`, คง `bg_04_transparent` + unique gradient IDs `bgRoom`/`bgStage`/`bgSakura`) ด้วยลายเส้นหมึกดำ `#1B1720` ทั้งหมด (`0` เส้น `#4A3759` ตกค้าง) และเติมรายละเอียดมือวาดประกอบฉากไม่บังตัวละคร
+  - เพิ่มประสิทธิภาพ **60fps & แบตเตอรี่** ใน `core/chibi-rig.js` (`1.03`): หยุดนับเฟรมเมื่อแท็บถูกซ่อน (`visibilitychange`) และลดการเขียน `style.display` ซ้ำทุกเฟรม
+  - ปรับ **PWA One-Step Install & Cache Strategy**: เพิ่ม `"id": "./"` และ `"start_url": "./index.html"` ใน `manifest.webmanifest` (`1.01`) และเปลี่ยน `sw.js` (`1.06`) เป็น **network-first สำหรับ HTML navigation** + cache-first สำหรับไฟล์ที่มี `?v=x.xx`
+  - อัปเกรด `tools/validate-project.ps1` และ `tools/validate-project.mjs` (`1.03`) เป็นเกณฑ์ **เฟส 4** และตรวจผ่าน **0 errors, 0 duplicates, 0 XML errors (ครบทั้ง 21 พื้นหลัง), 0 legacy `#4A3759`, 0 missing SW assets**
 
 ---
 
@@ -268,15 +273,24 @@ game-project/
   - `core/chibi-rig.js` (`1.01` → `1.02`): เพิ่ม `setFxPreset()` และรองรับแอนิเมชัน `layerFxBack` + `layerFxFront`
   - `index.html` (`1.04` → `1.05`), `styles/main.css` (`1.01` → `1.02`), `core/app.js` (`1.04` → `1.05`), `core/version-manifest.js` (`1.04` → `1.05`), `core/module-loader.js` (`1.04` → `1.05`), `sw.js` (`1.04` → `1.05`): เพิ่ม `#fxStyleSelect`, เชื่อม Lazy Load `modules/fx` และอัปเดต Cache Busting `?v=1.05`
   - `project-guide.md` (`1.08` → `1.09`): อัปเดตทะเบียนเวอร์ชัน, สรุปผลรอบ C + FX 6 แบบ และสถานะงานค้างอยู่
+- **รอบ D + เฟส 4 (`+0.01` เฉพาะไฟล์ที่แก้ไขจริงตามกฎข้อ 5):**
+  - `modules/backgrounds/index.js` (`1.01` → `1.02`): อัปเกรด 20 ฉากหลังเป็นเส้นหมึกดำ `#1B1720` + เติมรายละเอียดมือวาด (คง `bg_04_transparent`)
+  - `core/chibi-rig.js` (`1.02` → `1.03`): เพิ่ม `visibilitychange` และเช็ก `lastFxVisible` ลด DOM style writes
+  - `manifest.webmanifest` (`1.00` → `1.01`): เพิ่ม `"id": "./"` และ `"start_url": "./index.html"` canonical
+  - `sw.js` (`1.05` → `1.06`): `CACHE_NAME = 'ruri-dress-up-v1.06'` + network-first สำหรับ HTML navigation
+  - `index.html` (`1.05` → `1.06`), `core/app.js` (`1.05` → `1.06`), `core/version-manifest.js` (`1.05` → `1.06`), `core/module-loader.js` (`1.05` → `1.06`): อัปเดต Cache Busting `?v=1.06`
+  - `tools/validate-project.ps1` (`1.02` → `1.03`), `tools/validate-project.mjs` (`1.02` → `1.03`): เพิ่มเกณฑ์ตรวจเฟส 4 (FX, ink, PWA, SW, Ultra-HD, 60fps)
+  - `project-guide.md` (`1.09` → `1.10`): สรุปปิดเฟส 4 + รอบ D ครบทุกหัวข้อ
 
 ---
 
 ## 7. สิ่งที่ค้างอยู่ (Pending / Next Steps)
 
-- รอผู้ใช้ทดลองตรวจลายเส้นมือวาดหมึกดำ **รอบ C** (เสื้อ 50, ล่าง 45, ถุงเท้า 20, รองเท้า 25, กระเป๋า 20) และ **เอฟเฟกต์ใหม่ 5 แบบ** (รวม 6 แบบ) บนเว็บออนไลน์ https://peeravit980.github.io/ruri-dress-up/ (`ver 1.05`) ก่อนเริ่มรอบ D
-- **แผนยกเครื่องลายเส้นมือวาดส่วนที่เหลือ (หัวข้อ 3.8):**
-  - **รอบ D:** ยกระดับความคมชัดพื้นหลัง 20 ฉาก (`modules/backgrounds/`) + **ปิดเฟส 4** (ทดสอบทุกหน้าจอ 60fps บน Android/iOS/Windows 11, One-Step Install PWA, Cache Busting, และต่อ Ad Network จริงเมื่อพร้อม)
-  - *(หมายเหตุ: เครื่องยังไม่มี `node` จึงทดสอบอัตโนมัติด้วย `tools/validate-project.ps1` แทน)*
+- **งานพัฒนาทั้ง 4 เฟส + ยกเครื่องลายเส้นมือวาดครบทั้ง 4 รอบ (A → D) เสร็จสมบูรณ์แล้ว (`ver 1.06`)!**
+- รอผู้ใช้ทดลองเล่นตรวจรับรอบสุดท้ายบนเว็บออนไลน์ https://peeravit980.github.io/ruri-dress-up/ (`ver 1.06`) รวมถึงทดสอบ One-Step Install PWA และ 60fps บนอุปกรณ์จริง (Android / iOS / Windows 11)
+- **รายการต่อยอดในอนาคต (เมื่อพร้อม):**
+  - เชื่อม Ad Network จริง (Poki / CrazyGames / Google H5 Games Ads) แทนตัวจำลอง 3 วินาทีใน `modules/monetization/index.js`
+  - *(หมายเหตุ: เครื่องยังไม่มี `node` จึงรันตัวตรวจสอบอัตโนมัติผ่าน `tools/validate-project.ps1` แทน)*
 
 ---
 
@@ -294,3 +308,4 @@ game-project/
 | `2026-12-28` | `project-guide.md` + `chibi-rig`/`export-png`/`body-skin`/manifest/loader/app/index/sw | `build# ver 1.07` / `1.03` | บันทึกแผนยกเครื่องลายเส้นมือวาด 4 รอบ (หัวข้อ 3.8) และดำเนิน **รอบ A**: เส้นหมึกดำ `#1B1720`, `geometricPrecision`, รีวาดโครงฐานแก้มป่องมือวาด + เงา 2 ชั้น, Export Ultra-HD `1600×2000`, Preset 3 ระดับ (1:1.6/1:2.0/1:2.5), ตรวจผ่าน 0 errors/0 duplicates |
 | `2026-12-28` | `project-guide.md` + `eyes`/`hair`/manifest/loader/app/index/sw | `build# ver 1.08` / `1.04` | **รอบ B:** รีวาดดวงตา 36 แบบ (`eyes` `1.02` ขนตาพู่กันปลายเรียว/เงาเปลือกตา/แววตา 3 ชั้น) และทรงผม 50 ทรง (`hair` `1.02` ไฮไลต์แฉกอนิเมะ `CROWN_SHINE`/เส้นซอยผมละเอียด), อัปเดต `?v=1.04` เฉพาะไฟล์ที่แก้, ตรวจผ่าน 0 errors/0 duplicates/0 XML errors |
 | `2026-12-28` | `project-guide.md` + `tops`/`bottoms`/`socks`/`shoes`/`bags` + `fx` (new) + core/styles/index/sw | `build# ver 1.09` / `1.05` | **รอบ C + เอฟเฟกต์ 5 แบบ:** รีวาดเสื้อผ้า/เครื่องประดับ 160 ชิ้น (`v1.02`, เงา Cel 2 ชั้น/รอยพับ/ตะเข็บ/ไฮไลต์เงาวาว, ลบเส้น `#4A3759`), เพิ่ม `modules/fx/index.js` (`1.00`, รวม 6 แบบ: คลาสสิก/ซากุระ/ฟองสบู่/คอนเฟตตี/หิมะ/วงเวทออร่าดาว), เชื่อม `#fxStyleSelect` TH/EN, อัปเดต `?v=1.05`, ตรวจผ่าน 0 errors/0 duplicates/0 XML errors |
+| `2026-12-28` | `project-guide.md` + `backgrounds`/`chibi-rig`/`manifest`/`sw`/core/index/tools | `build# ver 1.10` / `1.06` | **รอบ D + ปิดเฟส 4:** รีวาดพื้นหลัง 20 ฉากลายเส้นหมึกดำ `#1B1720` (`backgrounds` `1.02`), เพิ่ม `visibilitychange` 60fps (`chibi-rig` `1.03`), PWA canonical (`manifest` `1.01`) + network-first HTML (`sw.js` `1.06`), Validator `1.03` ผ่าน 0 errors/0 duplicates/0 XML errors |

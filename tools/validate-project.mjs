@@ -1,4 +1,4 @@
-/* RuRi Dress Up — Automated Version & Zero-Duplicate Validator (Phase 3) (build# ver 1.02) */
+/* RuRi Dress Up — Automated Version & Zero-Duplicate Validator (Phase 4) (build# ver 1.03) */
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -17,7 +17,8 @@ const MIN_COUNTS = {
   bags: 20,
   backgrounds: 21,
   'animations-basic': 20,
-  'animations-dance': 30
+  'animations-dance': 30,
+  fx: 6
 };
 const DRESS_UP = new Set(['eyes', 'hair', 'tops', 'bottoms', 'socks', 'shoes', 'bags']);
 const counts = {};
@@ -34,8 +35,11 @@ for (const name of Object.keys(MODULE_VERSIONS)) {
     continue;
   }
   const raw = fs.readFileSync(file, 'utf8');
-  if (DRESS_UP.has(name) && /<linearGradient|<radialGradient/i.test(raw)) {
+  if ((DRESS_UP.has(name) || name === 'fx') && /<linearGradient|<radialGradient/i.test(raw)) {
     fail(`Forbidden gradient definition inside modules/${name}/index.js`);
+  }
+  if ((['tops', 'bottoms', 'socks', 'shoes', 'bags', 'backgrounds'].includes(name)) && /stroke="#4A3759"/i.test(raw)) {
+    fail(`Legacy #4A3759 stroke found in modules/${name}/index.js`);
   }
   const mod = await import(pathToFileURL(file).href);
   if (mod.MODULE_VERSION !== MODULE_VERSIONS[name]) {
@@ -57,7 +61,9 @@ for (const name of Object.keys(MODULE_VERSIONS)) {
       if (it.gender) genders.add(it.gender);
       const sig = typeof it.sample === 'function'
         ? it.sample.toString().replace(/\s+/g, '')
-        : JSON.stringify([it.svg, it.back, it.front, it.torso, it.sleeveL, it.sleeveR, it.hip, it.legL, it.legR, it.left, it.right]);
+        : typeof it.animate === 'function'
+          ? JSON.stringify([it.backSvg, it.animate.toString().replace(/\s+/g, '')])
+          : JSON.stringify([it.svg, it.back, it.front, it.torso, it.sleeveL, it.sleeveR, it.hip, it.legL, it.legR, it.left, it.right]);
       if (signatures.has(sig)) fail(`Duplicate geometry/animation signature for "${it.id}" in ${name}`);
       signatures.add(sig);
     }
@@ -80,6 +86,12 @@ else console.log(`OK: Outfit combos = ${counts.tops} x ${counts.bottoms} = ${com
 const totalAnims = (counts['animations-basic'] || 0) + (counts['animations-dance'] || 0);
 if (totalAnims < 50) fail(`Total animations ${totalAnims} < 50`);
 else console.log(`OK: Animations = ${counts['animations-basic']} basic + ${counts['animations-dance']} dance = ${totalAnims}`);
+const manifestJson = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));
+if (manifestJson.display !== 'standalone' || !manifestJson.start_url || !Array.isArray(manifestJson.icons) || manifestJson.icons.length < 1) {
+  fail('manifest.webmanifest missing standalone display, start_url, or icons');
+} else {
+  console.log(`OK: manifest.webmanifest valid (start_url=${manifestJson.start_url})`);
+}
 
 if (errors > 0) {
   console.error(`\nValidation failed with ${errors} error(s).`);

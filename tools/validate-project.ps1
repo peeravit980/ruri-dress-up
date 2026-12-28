@@ -1,4 +1,4 @@
-﻿# RuRi Dress Up — Automated Version, Cache-Busting & Zero-Duplicate Validator (PowerShell) (build# ver 1.02)
+﻿# RuRi Dress Up — Automated Version, Cache-Busting & Zero-Duplicate Validator (PowerShell) (build# ver 1.03)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $errors = 0
@@ -30,7 +30,7 @@ foreach ($m in [regex]::Matches($coreBlockMatch.Groups[1].Value, "'([^']+)'\s*:\
     $manifestCore[$m.Groups[1].Value] = $m.Groups[2].Value
 }
 
-Write-Host "=== RuRi Dress Up Phase 3 Validation ===" -ForegroundColor Cyan
+Write-Host "=== RuRi Dress Up Phase 4 Final Validation ===" -ForegroundColor Cyan
 
 # 2. Check index.html references carry ?v= matching CORE_VERSIONS
 $indexText = Get-Content -Raw -Encoding UTF8 (Join-Path $root 'index.html')
@@ -91,6 +91,7 @@ $minCounts = @{
     'backgrounds'      = 21
     'animations-basic' = 20
     'animations-dance' = 30
+    'fx'               = 6
 }
 $dressUpModules = @('eyes', 'hair', 'tops', 'bottoms', 'socks', 'shoes', 'bags')
 $actualCounts = @{}
@@ -168,6 +169,18 @@ foreach ($name in ($manifestModules.Keys | Sort-Object)) {
         $bgSvgs = [regex]::Matches($content, 'svg:\s*`([\s\S]*?)`') | ForEach-Object { ($_.Groups[1].Value -replace '\s+', '') }
         $dupBg = $bgSvgs | Group-Object | Where-Object { $_.Count -gt 1 }
         foreach ($d in $dupBg) { Fail "Duplicate background SVG markup in backgrounds" }
+        if ($content -match '#4A3759') {
+            Fail "Legacy #4A3759 ink stroke found in backgrounds (expected #1B1720)"
+        }
+        $actualCounts[$name] = $ids.Count
+    }
+    if ($name -eq 'fx') {
+        if ($ids.Count -lt $minCounts['fx']) {
+            Fail "FX count below Phase 4 target: found $($ids.Count), expected >= $($minCounts['fx'])"
+        }
+        if ($content -match '<linearGradient|<radialGradient') {
+            Fail "Forbidden <linearGradient>/<radialGradient> found in modules/fx/index.js"
+        }
         $actualCounts[$name] = $ids.Count
     }
     if ($name -eq 'animations-basic' -or $name -eq 'animations-dance') {
@@ -220,12 +233,47 @@ if ($totalAnims -lt 50) {
 } else {
     Write-Host "OK: Backgrounds = $($actualCounts['backgrounds']) (20 scenes + transparent), Animations = $($actualCounts['animations-basic']) basic + $($actualCounts['animations-dance']) dance = $totalAnims total!" -ForegroundColor Cyan
 }
-foreach ($reqMod in @('save-slots', 'monetization')) {
+foreach ($reqMod in @('save-slots', 'monetization', 'fx', 'pwa-install')) {
     if (-not $manifestModules.ContainsKey($reqMod)) {
-        Fail "Missing required Phase 3 module in version-manifest.js: $reqMod"
+        Fail "Missing required Phase 4 module in version-manifest.js: $reqMod"
     }
 }
-Write-Host "OK: Phase 3 modules save-slots & monetization registered." -ForegroundColor Cyan
+Write-Host "OK: Phase 4 modules save-slots, monetization, fx ($($actualCounts['fx'])), & pwa-install registered." -ForegroundColor Cyan
+
+# Phase 4 legacy ink sweep across Round C dress-up modules
+foreach ($inkMod in @('tops', 'bottoms', 'socks', 'shoes', 'bags', 'backgrounds')) {
+    $inkTxt = Get-Content -Raw -Encoding UTF8 (Join-Path $root "modules\$inkMod\index.js")
+    if ($inkTxt -match 'stroke="#4A3759"') {
+        Fail "Legacy stroke=#4A3759 found in modules/$inkMod/index.js"
+    }
+}
+Write-Host "OK: Zero legacy #4A3759 strokes across tops, bottoms, socks, shoes, bags & backgrounds."
+
+# Phase 4 PWA One-Step Install, Service Worker & 60fps/HD Export checks
+$manifestJson = Get-Content -Raw -Encoding UTF8 (Join-Path $root 'manifest.webmanifest') | ConvertFrom-Json
+if ($manifestJson.display -ne 'standalone' -or -not $manifestJson.start_url -or $manifestJson.icons.Count -lt 1) {
+    Fail "manifest.webmanifest missing standalone display, start_url, or icons"
+} else {
+    Write-Host "OK: manifest.webmanifest valid (id=$($manifestJson.id), start_url=$($manifestJson.start_url), display=$($manifestJson.display))."
+}
+if ($swText -notmatch 'install' -or $swText -notmatch 'activate' -or $swText -notmatch 'fetch' -or $swText -notmatch "mode === 'navigate'") {
+    Fail "sw.js missing lifecycle listeners or network-first navigation strategy"
+} else {
+    Write-Host "OK: sw.js lifecycle + network-first HTML navigation verified."
+}
+$pwaText = Get-Content -Raw -Encoding UTF8 (Join-Path $root 'modules\pwa-install\index.js')
+if ($pwaText -notmatch 'beforeinstallprompt') {
+    Fail "modules/pwa-install/index.js missing beforeinstallprompt handler"
+}
+$expText = Get-Content -Raw -Encoding UTF8 (Join-Path $root 'core\export-png.js')
+if ($expText -notmatch 'width = 1600' -or $expText -notmatch 'height = 2000') {
+    Fail "core/export-png.js missing 1600x2000 Ultra-HD defaults"
+}
+$rigText = Get-Content -Raw -Encoding UTF8 (Join-Path $root 'core\chibi-rig.js')
+if ($rigText -notmatch 'visibilitychange') {
+    Fail "core/chibi-rig.js missing visibilitychange 60fps battery optimization"
+}
+Write-Host "OK: PWA One-Step Install, Ultra-HD 1600x2000 export & visibilitychange 60fps checks passed."
 
 # 7. Check core JS files balance & MODULE_VERSION match against CORE_VERSIONS
 $coreFiles = Get-ChildItem -Path (Join-Path $root 'core') -Filter '*.js'

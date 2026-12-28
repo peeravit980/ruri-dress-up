@@ -1,5 +1,5 @@
-/* RuRi Dress Up — 2-Layer Bone Rig SVG Renderer & 60fps Animation Engine (Hand-Drawn Ink) (build# ver 1.02) */
-export const MODULE_VERSION = '1.02';
+/* RuRi Dress Up — 2-Layer Bone Rig SVG Renderer & 60fps Animation Engine (Hand-Drawn Ink) (build# ver 1.03) */
+export const MODULE_VERSION = '1.03';
 
 const OUTLINE = '#1B1720';
 
@@ -132,6 +132,7 @@ export class ChibiRig {
     this.currentFx = null;
     this.currentFxId = null;
     this.fxBackGroup = null;
+    this.lastFxVisible = null;
 
     this.mountSkeleton();
     this.buildFxNodes();
@@ -520,9 +521,12 @@ export class ChibiRig {
     }
 
     // FX particles (back + front layers)
-    const fxDisplay = this.fxEnabled ? '' : 'none';
-    this.layerFxBack.style.display = fxDisplay;
-    this.layerFxFront.style.display = fxDisplay;
+    if (this.lastFxVisible !== this.fxEnabled) {
+      this.lastFxVisible = this.fxEnabled;
+      const fxDisplay = this.fxEnabled ? '' : 'none';
+      this.layerFxBack.style.display = fxDisplay;
+      this.layerFxFront.style.display = fxDisplay;
+    }
     if (this.fxEnabled) {
       if (this.fxBackGroup && this.currentFx && typeof this.currentFx.backAnimate === 'function') {
         this.fxBackGroup.setAttribute('transform', this.currentFx.backAnimate(t));
@@ -547,7 +551,17 @@ export class ChibiRig {
   }
 
   startLoop() {
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        this.lastTs = 0;
+      }
+    });
     const tick = (ts) => {
+      if (document.hidden) {
+        this.lastTs = 0;
+        this.rafId = requestAnimationFrame(tick);
+        return;
+      }
       if (!this.lastTs) this.lastTs = ts;
       const dt = Math.min(0.05, (ts - this.lastTs) / 1000);
       this.lastTs = ts;

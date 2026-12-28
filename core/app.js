@@ -1,11 +1,11 @@
-/* RuRi Dress Up — Main App Controller (build# ver 1.05) */
-import { APP_VERSION } from './version-manifest.js?v=1.05';
-import { loadModule, getLoadedModule } from './module-loader.js?v=1.05';
+/* RuRi Dress Up — Main App Controller (build# ver 1.06) */
+import { APP_VERSION } from './version-manifest.js?v=1.06';
+import { loadModule, getLoadedModule } from './module-loader.js?v=1.06';
 import { getState, updateState, subscribe, undo, resetBody, DEFAULT_BODY } from './app-state.js?v=1.01';
-import { ChibiRig, applyTokens, shadeColor } from './chibi-rig.js?v=1.02';
+import { ChibiRig, applyTokens, shadeColor } from './chibi-rig.js?v=1.03';
 import { exportStagePng } from './export-png.js?v=1.01';
 
-export const MODULE_VERSION = '1.05';
+export const MODULE_VERSION = '1.06';
 
 const HAIR_SWATCHES = [
   '#FF8FC4', '#FF6B9E', '#FFAE7A', '#FFE074',
