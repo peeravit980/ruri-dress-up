@@ -1,6 +1,6 @@
 # Project-Guide (เอกสารนำทางโปรเจกต์เกม)
 
-- **เวอร์ชันเอกสาร:** `build# ver 1.10`
+- **เวอร์ชันเอกสาร:** `build# ver 1.11`
 - **อัปเดตล่าสุด:** `2026-12-28`
 
 ---
@@ -155,23 +155,23 @@ game-project/
 
 | ไฟล์ / โมดูล | หน้าที่ | เวอร์ชันปัจจุบัน | หมายเหตุ |
 | :--- | :--- | :--- | :--- |
-| `project-guide.md` | เอกสารนำทางโปรเจกต์ กฎเหล็ก และ Blueprint เกม RuRi Dress Up | `build# ver 1.10` | **ปิดเฟส 4 + รอบ D:** พื้นหลัง 20 ฉากหมึกดำ, PWA, 60fps, Validator `1.03` |
-| `index.html` | เปลือก Web App / PWA + `#fxStyleSelect` + ลิงก์ `?v=1.06` | `build# ver 1.06` | อัปเดต `manifest.webmanifest?v=1.01`, `#buildBadge` & `core/app.js?v=1.06` |
-| `styles/main.css` | สไตล์ Crisp Pastel Anime/Gacha UI (Responsive) | `build# ver 1.02` | ไม่ได้แก้ไขในรอบ D |
-| `assets/icon.svg` | ไอคอนแอป RuRi Dress Up (SVG) | `build# ver 1.00` | ไม่ได้แก้ไขในรอบ D |
-| `manifest.webmanifest` | ตั้งค่าติดตั้ง One-Step PWA (Win 11 / Android / iOS) | `build# ver 1.01` | เพิ่ม `"id": "./"` และ `"start_url": "./index.html"` canonical |
-| `sw.js` | Service Worker แคชตามเวอร์ชัน `ruri-dress-up-v1.06` | `build# ver 1.06` | เพิ่ม **network-first** สำหรับ HTML navigation + cache-first `?v=x.xx` |
-| `core/version-manifest.js` | ทะเบียนเลขเวอร์ชันกลางสำหรับ `?v=x.xx` | `build# ver 1.06` | ปรับ `APP_VERSION = '1.06'`, `backgrounds: '1.02'`, `chibi-rig: '1.03'`, `manifest: '1.01'` |
-| `core/module-loader.js` | ตัวโหลดโมดูล Lazy Loading + Cache Busting | `build# ver 1.06` | อัปเดต import `./version-manifest.js?v=1.06` |
-| `core/app-state.js` | จัดการ State, Undo Stack, `localStorage` | `build# ver 1.01` | ไม่ได้แก้ไขในรอบ D |
-| `core/chibi-rig.js` | 2-Layer Bone Rig SVG + ลายเส้นมือวาดหมึกดำ `#1B1720` + FX 6 แบบ | `build# ver 1.03` | เพิ่ม `visibilitychange` 60fps/ประหยัดแบต + ลด DOM style mutation |
-| `core/export-png.js` | ส่งออก PNG **Ultra-HD 1600×2000** พร้อมลายน้ำหมึกดำ `#1B1720` | `build# ver 1.01` | ไม่ได้แก้ไขในรอบ D (ยกเครื่องแล้วในรอบ A) |
-| `core/app.js` | ตัวควบคุมแอปหลัก, UI, Filter, Randomize, i18n, Save Slots, VIP, FX | `build# ver 1.06` | อัปเดต import `?v=1.06`/`1.03` เท่านั้น (คง UI/เมนู/ตัวแปรเดิม) |
-| `modules/i18n/index.js` | คำแปลภาษา ไทย / English | `build# ver 1.01` | ไม่ได้แก้ไขในรอบ C |
-| `modules/body-skin/index.js` | 3 เพศ, **16 สีผิว (ขาว→ดำ)**, Preset 3 ระดับ (1:1.6 / 1:2.0 / 1:2.5) | `build# ver 1.01` | ไม่ได้แก้ไขในรอบ C (ยกเครื่องแล้วในรอบ A) |
-| `modules/eyes/index.js` | ดวงตามือวาดหมึกดำครบสเปก (**36 แบบไม่ซ้ำ**) | `build# ver 1.02` | ไม่ได้แก้ไขในรอบ C (ยกเครื่องแล้วในรอบ B) |
-| `modules/hair/index.js` | ทรงผมมือวาดหมึกดำครบสเปก (**50 ทรงไม่ซ้ำ**, front+back) | `build# ver 1.02` | ไม่ได้แก้ไขในรอบ C (ยกเครื่องแล้วในรอบ B) |
-| `modules/tops/index.js` | เสื้อมือวาดหมึกดำครบสเปก (**50 แบบไม่ซ้ำ**) | `build# ver 1.02` | **รอบ C:** เงา Cel 2 ชั้น, รอยพับแขน/ตัว, ตะเข็บ, ลบเส้น `#4A3759` เดิม |
+| `project-guide.md` | เอกสารนำทางโปรเจกต์ กฎเหล็ก และ Blueprint เกม RuRi Dress Up | `build# ver 1.11` | **เตรียมส่ง Poki:** แก้ชื่อ IP-safe, ภาษาอัตโนมัติ, เสียง Web Audio, Poki SDK v2 |
+| `index.html` | เปลือก Web App / PWA + `#btnSfxToggle` + `#fxStyleSelect` + ลิงก์ `?v=1.07` | `build# ver 1.07` | เพิ่มปุ่มเปิด-ปิดเสียง `#btnSfxToggle`, อัปเดต `#buildBadge` & `?v=1.07` |
+| `styles/main.css` | สไตล์ Crisp Pastel Anime/Gacha UI (Responsive) | `build# ver 1.02` | ไม่ได้แก้ไขในรอบนี้ |
+| `assets/icon.svg` | ไอคอนแอป RuRi Dress Up (SVG) | `build# ver 1.00` | ไม่ได้แก้ไขในรอบนี้ |
+| `manifest.webmanifest` | ตั้งค่าติดตั้ง One-Step PWA (Win 11 / Android / iOS) | `build# ver 1.01` | ไม่ได้แก้ไขในรอบนี้ |
+| `sw.js` | Service Worker แคชตามเวอร์ชัน `ruri-dress-up-v1.07` | `build# ver 1.07` | อัปเดต `CACHE_NAME` และ URL ของไฟล์ที่แก้ในรอบเตรียมส่ง Poki |
+| `core/version-manifest.js` | ทะเบียนเลขเวอร์ชันกลางสำหรับ `?v=x.xx` | `build# ver 1.07` | ปรับ `APP_VERSION = '1.07'`, `tops: '1.03'`, `i18n: '1.02'`, `monetization: '1.01'`, เพิ่ม `sfx`/`poki-sdk` `'1.00'` |
+| `core/module-loader.js` | ตัวโหลดโมดูล Lazy Loading + Cache Busting | `build# ver 1.07` | อัปเดต import `./version-manifest.js?v=1.07` |
+| `core/app-state.js` | จัดการ State, Undo Stack, `localStorage` | `build# ver 1.02` | เพิ่ม `detectDefaultLang()` (TH/EN ตามเบราว์เซอร์) และ `sfxEnabled: true` |
+| `core/chibi-rig.js` | 2-Layer Bone Rig SVG + ลายเส้นมือวาดหมึกดำ `#1B1720` + FX 6 แบบ | `build# ver 1.03` | ไม่ได้แก้ไขในรอบนี้ |
+| `core/export-png.js` | ส่งออก PNG **Ultra-HD 1600×2000** พร้อมลายน้ำหมึกดำ `#1B1720` | `build# ver 1.01` | ไม่ได้แก้ไขในรอบนี้ |
+| `core/app.js` | ตัวควบคุมแอปหลัก, UI, Filter, Randomize, i18n, Save Slots, VIP, FX, SFX, Poki | `build# ver 1.07` | เชื่อม `sfx`, `poki-sdk` lifecycle, ซ่อน `#btnInstall` ใน Poki iframe |
+| `modules/i18n/index.js` | คำแปลภาษา ไทย / English | `build# ver 1.02` | เพิ่มคีย์ `sfxOn` / `sfxOff` ทั้ง TH และ EN |
+| `modules/body-skin/index.js` | 3 เพศ, **16 สีผิว (ขาว→ดำ)**, Preset 3 ระดับ (1:1.6 / 1:2.0 / 1:2.5) | `build# ver 1.01` | ไม่ได้แก้ไขในรอบนี้ |
+| `modules/eyes/index.js` | ดวงตามือวาดหมึกดำครบสเปก (**36 แบบไม่ซ้ำ**) | `build# ver 1.02` | ไม่ได้แก้ไขในรอบนี้ |
+| `modules/hair/index.js` | ทรงผมมือวาดหมึกดำครบสเปก (**50 ทรงไม่ซ้ำ**, front+back) | `build# ver 1.02` | ไม่ได้แก้ไขในรอบนี้ |
+| `modules/tops/index.js` | เสื้อมือวาดหมึกดำครบสเปก (**50 แบบไม่ซ้ำ**) | `build# ver 1.03` | แก้ชื่อ `top_29` เป็น `สเวตเตอร์หมีน้อยครีม` (ปลอดคำลิขสิทธิ์ตามกฎ Poki) |
 | `modules/bottoms/index.js` | กางเกง/กระโปรงมือวาดหมึกดำ (**45 แบบไม่ซ้ำ**) | `build# ver 1.02` | **รอบ C:** เงาขอบเอว Cel 2 ชั้น, รอยพับเข่า/จีบ, ตะเข็บเดินเส้น (**2,250 คู่แมตช์**) |
 | `modules/socks/index.js` | ถุงเท้ามือวาดหมึกดำ (**20 แบบไม่ซ้ำ**) | `build# ver 1.02` | **รอบ C:** ขอบจั๊ม, เงาข้อเท้า Cel 2 ชั้น, รอยย่นผ้ามือวาด |
 | `modules/shoes/index.js` | รองเท้ามือวาดหมึกดำ (**25 แบบไม่ซ้ำ**) | `build# ver 1.02` | **รอบ C:** ไฮไลต์เงาวาวหัวรองเท้า, เงาพื้น Cel 2 ชั้น, เส้นเย็บขอบพื้น |
@@ -181,7 +181,9 @@ game-project/
 | `modules/animations-basic/index.js` | ท่าทางพื้นฐานครบสเปก (**20 ท่าไม่ซ้ำ**) | `build# ver 1.01` | คง `basic_idle`–`basic_peace`, สูตร `sample(t)` ต่างกัน 100% |
 | `modules/animations-dance/index.js` | ท่าเต้นครบสเปก (**30 ท่าไม่ซ้ำ**) | `build# ver 1.01` | คง `dance_kpop`–`dance_disco`, รวมแอนิเมชัน 50 ท่า |
 | `modules/save-slots/index.js` | ระบบบันทึกชุดโปรดลงเครื่อง 6 ช่อง (`localStorage`) | `build# ver 1.00` | สร้างใหม่ (เฟส 3 — Lazy Loaded) |
-| `modules/monetization/index.js` | ระบบ VIP Unlock (~17.7%) & Rewarded Ads Hook + 3s Fallback | `build# ver 1.00` | สร้างใหม่ (เฟส 3 — เล่นฟรี ~82.3%) |
+| `modules/monetization/index.js` | ระบบ VIP Unlock (~17.7%) & Rewarded Ads Hook + 3s Fallback | `build# ver 1.01` | เพิ่ม optional `onAdStart`/`onAdEnd` สำหรับหยุด-เริ่ม Poki & ปิด-เปิดเสียง |
+| `modules/sfx/index.js` | เสียงเอฟเฟกต์ Web Audio API ในตัว (0 KB ภายนอก) | `build# ver 1.00` | **สร้างใหม่:** `pop`/`sparkle`/`random`/`shutter`/`undo`/`save` + `setMuted` |
+| `modules/poki-sdk/index.js` | ตัวหุ้ม Poki SDK v2 Lifecycle (safe no-op นอก Poki) | `build# ver 1.00` | **สร้างใหม่:** `init`/`gameLoadingFinished`/`gameplayStart`/`Stop`/`commercialBreak` |
 | `modules/pwa-install/index.js` | ตัวติดตั้ง One-Step PWA (Win 11 / Android / iOS) | `build# ver 1.00` | ไม่ได้แก้ไขในเฟส 3 |
 | `tools/validate-project.mjs` | สคริปต์ตรวจเวอร์ชัน, จำนวน, Gradient & Zero-Duplicate (Node.js) | `build# ver 1.03` | อัปเกรดเกณฑ์เฟส 4 (`fx >= 6`, `#4A3759`, `manifest.webmanifest`) |
 | `tools/validate-project.ps1` | สคริปต์ตรวจเวอร์ชัน, Cache Busting, PWA, 60fps & Zero-Duplicate (PowerShell) | `build# ver 1.03` | เพิ่มตรวจ `fx`, `#4A3759`, PWA, `sw.js`, Ultra-HD & `visibilitychange` |
@@ -230,6 +232,11 @@ game-project/
   - เพิ่มประสิทธิภาพ **60fps & แบตเตอรี่** ใน `core/chibi-rig.js` (`1.03`): หยุดนับเฟรมเมื่อแท็บถูกซ่อน (`visibilitychange`) และลดการเขียน `style.display` ซ้ำทุกเฟรม
   - ปรับ **PWA One-Step Install & Cache Strategy**: เพิ่ม `"id": "./"` และ `"start_url": "./index.html"` ใน `manifest.webmanifest` (`1.01`) และเปลี่ยน `sw.js` (`1.06`) เป็น **network-first สำหรับ HTML navigation** + cache-first สำหรับไฟล์ที่มี `?v=x.xx`
   - อัปเกรด `tools/validate-project.ps1` และ `tools/validate-project.mjs` (`1.03`) เป็นเกณฑ์ **เฟส 4** และตรวจผ่าน **0 errors, 0 duplicates, 0 XML errors (ครบทั้ง 21 พื้นหลัง), 0 legacy `#4A3759`, 0 missing SW assets**
+- **ปรับแก้เตรียมส่ง Poki ครบ 4 ข้อ (`build# ver 1.11` / `ver 1.07`):**
+  - **IP-Safe Naming:** เปลี่ยนชื่อ `top_29` ภาษาไทยจาก `สเวตเตอร์หมีพูห์ครีม` → `สเวตเตอร์หมีน้อยครีม` (`modules/tops/index.js` `1.03`) และสแกนทั้ง `modules/` ปลอดคำลิขสิทธิ์ (`0` matches)
+  - **Auto-Detect Language (TH/EN):** เพิ่ม `detectDefaultLang()` ใน `core/app-state.js` (`1.02`) ให้เครื่องภาษาไทยเปิดเป็น `TH` และเครื่องต่างประเทศเปิดเป็น `EN` อัตโนมัติ (ยังกดสลับได้ตลอดเวลา)
+  - **Zero-External Web Audio SFX:** สร้าง `modules/sfx/index.js` (`1.00`) เสียงตอบสนองน่ารัก 6 แบบ (`pop`, `sparkle`, `random`, `shutter`, `undo`, `save`) น้ำหนัก 0 KB ภายนอก พร้อมปุ่มเปิด-ปิดเสียง `#btnSfxToggle`
+  - **Poki SDK v2 Lifecycle Wrapper:** สร้าง `modules/poki-sdk/index.js` (`1.00`) และเพิ่ม `onAdStart`/`onAdEnd` ใน `modules/monetization/index.js` (`1.01`) เชื่อม `init`, `gameLoadingFinished`, `gameplayStart` (หลังแตะครั้งแรก), `gameplayStop` (ขณะสลับแท็บ/เปิดโฆษณา), และซ่อน `#btnInstall` อัตโนมัติเมื่อเปิดใน iframe ของ Poki
 
 ---
 
@@ -281,15 +288,23 @@ game-project/
   - `index.html` (`1.05` → `1.06`), `core/app.js` (`1.05` → `1.06`), `core/version-manifest.js` (`1.05` → `1.06`), `core/module-loader.js` (`1.05` → `1.06`): อัปเดต Cache Busting `?v=1.06`
   - `tools/validate-project.ps1` (`1.02` → `1.03`), `tools/validate-project.mjs` (`1.02` → `1.03`): เพิ่มเกณฑ์ตรวจเฟส 4 (FX, ink, PWA, SW, Ultra-HD, 60fps)
   - `project-guide.md` (`1.09` → `1.10`): สรุปปิดเฟส 4 + รอบ D ครบทุกหัวข้อ
+- **Poki Pre-Submission Polish (`+0.01` เฉพาะไฟล์ที่แก้ไขจริงตามกฎข้อ 5):**
+  - `modules/tops/index.js` (`1.02` → `1.03`): เปลี่ยนชื่อ `top_29` เป็น `สเวตเตอร์หมีน้อยครีม`
+  - `modules/i18n/index.js` (`1.01` → `1.02`): เพิ่มคีย์ `sfxOn`/`sfxOff`
+  - สร้างใหม่ `modules/sfx/index.js` (`1.00`) และ `modules/poki-sdk/index.js` (`1.00`)
+  - `modules/monetization/index.js` (`1.00` → `1.01`): เพิ่ม callback `onAdStart`/`onAdEnd`
+  - `core/app-state.js` (`1.01` → `1.02`): เพิ่ม `detectDefaultLang()` และ `sfxEnabled: true`
+  - `index.html` (`1.06` → `1.07`), `core/app.js` (`1.06` → `1.07`), `core/version-manifest.js` (`1.06` → `1.07`), `core/module-loader.js` (`1.06` → `1.07`), `sw.js` (`1.06` → `1.07`): เพิ่ม `#btnSfxToggle`, เชื่อม `sfx`/`poki-sdk` และอัปเดต `?v=1.07`
+  - `project-guide.md` (`1.10` → `1.11`): บันทึกการปรับแก้เตรียมส่ง Poki
 
 ---
 
 ## 7. สิ่งที่ค้างอยู่ (Pending / Next Steps)
 
-- **งานพัฒนาทั้ง 4 เฟส + ยกเครื่องลายเส้นมือวาดครบทั้ง 4 รอบ (A → D) เสร็จสมบูรณ์แล้ว (`ver 1.06`)!**
-- รอผู้ใช้ทดลองเล่นตรวจรับรอบสุดท้ายบนเว็บออนไลน์ https://peeravit980.github.io/ruri-dress-up/ (`ver 1.06`) รวมถึงทดสอบ One-Step Install PWA และ 60fps บนอุปกรณ์จริง (Android / iOS / Windows 11)
-- **รายการต่อยอดในอนาคต (เมื่อพร้อม):**
-  - เชื่อม Ad Network จริง (Poki / CrazyGames / Google H5 Games Ads) แทนตัวจำลอง 3 วินาทีใน `modules/monetization/index.js`
+- **งานพัฒนาทั้ง 4 เฟส + ลายเส้นมือวาดครบ 4 รอบ + ปรับแก้เตรียมส่ง Poki เสร็จสมบูรณ์แล้ว (`ver 1.07`)!**
+- ผู้ใช้ส่งแบบฟอร์มสมัคร **Poki for Developers** ต่อด้วยลิงก์ https://peeravit980.github.io/ruri-dress-up/ (`ver 1.07`) ได้เลย
+- **รายการต่อยอดในอนาคต (เมื่อผ่านการคัดเลือกจาก Poki):**
+  - แพ็กไฟล์ `.zip` พร้อมแนบ `<script src="https://game-cdn.poki.com/scripts/v2/poki-sdk.js"></script>` ในหน้า `index.html` ของชุดอัปโหลด Poki โดยตรง (ตัว wrapper `modules/poki-sdk/index.js` เชื่อมไว้พร้อมใช้งานแล้ว)
   - *(หมายเหตุ: เครื่องยังไม่มี `node` จึงรันตัวตรวจสอบอัตโนมัติผ่าน `tools/validate-project.ps1` แทน)*
 
 ---
@@ -309,3 +324,4 @@ game-project/
 | `2026-12-28` | `project-guide.md` + `eyes`/`hair`/manifest/loader/app/index/sw | `build# ver 1.08` / `1.04` | **รอบ B:** รีวาดดวงตา 36 แบบ (`eyes` `1.02` ขนตาพู่กันปลายเรียว/เงาเปลือกตา/แววตา 3 ชั้น) และทรงผม 50 ทรง (`hair` `1.02` ไฮไลต์แฉกอนิเมะ `CROWN_SHINE`/เส้นซอยผมละเอียด), อัปเดต `?v=1.04` เฉพาะไฟล์ที่แก้, ตรวจผ่าน 0 errors/0 duplicates/0 XML errors |
 | `2026-12-28` | `project-guide.md` + `tops`/`bottoms`/`socks`/`shoes`/`bags` + `fx` (new) + core/styles/index/sw | `build# ver 1.09` / `1.05` | **รอบ C + เอฟเฟกต์ 5 แบบ:** รีวาดเสื้อผ้า/เครื่องประดับ 160 ชิ้น (`v1.02`, เงา Cel 2 ชั้น/รอยพับ/ตะเข็บ/ไฮไลต์เงาวาว, ลบเส้น `#4A3759`), เพิ่ม `modules/fx/index.js` (`1.00`, รวม 6 แบบ: คลาสสิก/ซากุระ/ฟองสบู่/คอนเฟตตี/หิมะ/วงเวทออร่าดาว), เชื่อม `#fxStyleSelect` TH/EN, อัปเดต `?v=1.05`, ตรวจผ่าน 0 errors/0 duplicates/0 XML errors |
 | `2026-12-28` | `project-guide.md` + `backgrounds`/`chibi-rig`/`manifest`/`sw`/core/index/tools | `build# ver 1.10` / `1.06` | **รอบ D + ปิดเฟส 4:** รีวาดพื้นหลัง 20 ฉากลายเส้นหมึกดำ `#1B1720` (`backgrounds` `1.02`), เพิ่ม `visibilitychange` 60fps (`chibi-rig` `1.03`), PWA canonical (`manifest` `1.01`) + network-first HTML (`sw.js` `1.06`), Validator `1.03` ผ่าน 0 errors/0 duplicates/0 XML errors |
+| `2026-12-29` | `project-guide.md` + `tops`/`i18n`/`monetization` + `sfx`/`poki-sdk` (new) + core/index/sw | `build# ver 1.11` / `1.07` | **Poki Pre-Submission Polish:** แก้ชื่อ IP-safe `top_29` (`สเวตเตอร์หมีน้อยครีม`), Auto-detect ภาษา TH/EN, เพิ่มเสียง Web Audio API (`sfx v1.00`) + ปุ่มเปิด-ปิดเสียง, เพิ่ม Poki SDK v2 wrapper (`poki-sdk v1.00`) + ซ่อน PWA install ใน iframe, ตรวจผ่าน 0 errors/0 duplicates/0 IP matches |

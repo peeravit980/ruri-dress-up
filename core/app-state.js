@@ -1,5 +1,5 @@
-/* RuRi Dress Up — App State, Undo Stack & LocalStorage (build# ver 1.01) */
-export const MODULE_VERSION = '1.01';
+/* RuRi Dress Up — App State, Undo Stack & LocalStorage (build# ver 1.02) */
+export const MODULE_VERSION = '1.02';
 
 const STORAGE_KEY = 'ruri_dress_up_state_v1';
 const MAX_UNDO = 25;
@@ -13,9 +13,19 @@ export const DEFAULT_BODY = Object.freeze({
   legLength: 1.0    // 0.80 - 1.22
 });
 
+function detectDefaultLang() {
+  try {
+    const raw = (navigator.language || (navigator.languages && navigator.languages[0]) || 'en').toLowerCase();
+    return raw.startsWith('th') ? 'th' : 'en';
+  } catch {
+    return 'en';
+  }
+}
+
 export function createDefaultState() {
   return {
-    lang: 'th',
+    lang: detectDefaultLang(),
+    sfxEnabled: true,
     activeTab: 'body-skin',
     filterEnabled: false,
     filterGender: 'female',

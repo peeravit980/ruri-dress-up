@@ -1,11 +1,11 @@
-/* RuRi Dress Up — Main App Controller (build# ver 1.06) */
-import { APP_VERSION } from './version-manifest.js?v=1.06';
-import { loadModule, getLoadedModule } from './module-loader.js?v=1.06';
-import { getState, updateState, subscribe, undo, resetBody, DEFAULT_BODY } from './app-state.js?v=1.01';
+/* RuRi Dress Up — Main App Controller (build# ver 1.07) */
+import { APP_VERSION } from './version-manifest.js?v=1.07';
+import { loadModule, getLoadedModule } from './module-loader.js?v=1.07';
+import { getState, updateState, subscribe, undo, resetBody, DEFAULT_BODY } from './app-state.js?v=1.02';
 import { ChibiRig, applyTokens, shadeColor } from './chibi-rig.js?v=1.03';
 import { exportStagePng } from './export-png.js?v=1.01';
 
-export const MODULE_VERSION = '1.06';
+export const MODULE_VERSION = '1.07';
 
 const HAIR_SWATCHES = [
   '#FF8FC4', '#FF6B9E', '#FFAE7A', '#FFE074',
@@ -50,8 +50,17 @@ const FILTERABLE_TABS = new Set(['eyes', 'hair', 'tops', 'bottoms', 'socks', 'sh
 let i18nDict = null;
 let monetizationMod = null;
 let fxMod = null;
+let sfxMod = null;
+let pokiMod = null;
+let hasUserInteracted = false;
 let rig = null;
 let toastTimer = null;
+
+function playSound(kind = 'pop') {
+  if (sfxMod && typeof sfxMod.playSfx === 'function') {
+    sfxMod.playSfx(kind);
+  }
+}
 
 function t(key) {
   const lang = getState().lang;
@@ -93,6 +102,18 @@ function applyI18nLabels() {
       .join('');
     fxSelect.value = state.animation.fxId || 'fx_classic';
   }
+
+  const sfxEnabled = state.sfxEnabled !== false;
+  const sfxBtn = document.getElementById('btnSfxToggle');
+  const sfxIcon = document.getElementById('sfxIcon');
+  if (sfxBtn && sfxIcon) {
+    sfxIcon.textContent = sfxEnabled ? '🔊' : '🔇';
+    sfxBtn.title = t(sfxEnabled ? 'sfxOn' : 'sfxOff');
+    sfxBtn.setAttribute('aria-label', t(sfxEnabled ? 'sfxOn' : 'sfxOff'));
+  }
+  if (sfxMod && typeof sfxMod.setMuted === 'function') {
+    sfxMod.setMuted(!sfxEnabled);
+  }
 }
 
 function renderTabs() {
@@ -105,6 +126,7 @@ function renderTabs() {
     btn.className = `tab-btn${active === tab.id ? ' active' : ''}`;
     btn.innerHTML = `<span class="tab-emoji">${tab.emoji}</span><span>${t(tab.i18n)}</span>`;
     btn.addEventListener('click', () => {
+      playSound('pop');
       updateState((s) => { s.activeTab = tab.id; }, { recordUndo: false, reason: 'tab' });
     });
     strip.appendChild(btn);
@@ -233,6 +255,7 @@ async function renderPanelBody() {
       btn.className = `gender-card${state.gender === g.id ? ' active' : ''}`;
       btn.innerHTML = `<span style="font-size:1.4rem">${g.emoji}</span><span>${g.name[state.lang]}</span>`;
       btn.addEventListener('click', () => {
+        playSound('pop');
         updateState((s) => {
           s.gender = g.id;
           s.body = { ...s.body, ...g.bodyPreset };
@@ -289,7 +312,10 @@ async function renderPanelBody() {
     resetBtn.type = 'button';
     resetBtn.className = 'mini-btn';
     resetBtn.textContent = t('resetBody');
-    resetBtn.addEventListener('click', () => resetBody());
+    resetBtn.addEventListener('click', () => {
+      playSound('undo');
+      resetBody();
+    });
     bHeader.appendChild(resetBtn);
     bCard.appendChild(bHeader);
 
@@ -350,6 +376,7 @@ async function renderPanelBody() {
       state,
       t,
       onLoad: (slot) => {
+        playSound('save');
         updateState((s) => {
           s.gender = slot.gender || s.gender;
           s.body = { ...DEFAULT_BODY, ...(slot.body || {}) };
@@ -360,10 +387,12 @@ async function renderPanelBody() {
         showToast(t('slotLoaded'));
       },
       onSave: () => {
+        playSound('save');
         showToast(t('slotSaved'));
         renderPanelBody();
       },
       onDelete: () => {
+        playSound('undo');
         showToast(t('slotDeleted'));
         renderPanelBody();
       }
@@ -420,6 +449,7 @@ async function renderPanelBody() {
     `;
 
     const applyItem = () => {
+      playSound(isAnimTab ? 'sparkle' : 'pop');
       if (isAnimTab) {
         updateState((s) => {
           s.animation.category = tabId;
@@ -439,7 +469,16 @@ async function renderPanelBody() {
           item,
           lang: state.lang,
           t,
+          onAdStart: () => {
+            if (pokiMod && typeof pokiMod.notifyGameplayStop === 'function') pokiMod.notifyGameplayStop();
+            if (sfxMod && typeof sfxMod.setMuted === 'function') sfxMod.setMuted(true);
+          },
+          onAdEnd: () => {
+            if (sfxMod && typeof sfxMod.setMuted === 'function') sfxMod.setMuted(getState().sfxEnabled === false);
+            if (hasUserInteracted && pokiMod && typeof pokiMod.notifyGameplayStart === 'function') pokiMod.notifyGameplayStart();
+          },
           onUnlocked: () => {
+            playSound('sparkle');
             showToast(t('vipUnlocked'));
             applyItem();
           }
@@ -528,16 +567,29 @@ async function randomizeOutfit() {
     s.equipped.bag = pickUnlocked(bagsM.ITEMS).id;
     s.equipped.background = pickUnlocked(bgM.ITEMS).id;
   }, { reason: 'random' });
+  playSound('random');
   showToast(t('randomized'));
 }
 
 function bindGlobalControls() {
+  const sfxBtnEl = document.getElementById('btnSfxToggle');
+  if (sfxBtnEl) {
+    sfxBtnEl.addEventListener('click', () => {
+      updateState((s) => {
+        s.sfxEnabled = s.sfxEnabled === false;
+      }, { recordUndo: false, reason: 'sfx' });
+      if (getState().sfxEnabled !== false) playSound('pop');
+    });
+  }
+
   document.getElementById('btnLang').addEventListener('click', () => {
+    playSound('pop');
     updateState((s) => { s.lang = s.lang === 'th' ? 'en' : 'th'; }, { recordUndo: false, reason: 'lang' });
   });
 
   document.getElementById('btnUndo').addEventListener('click', () => {
     if (!undo()) showToast(t('nothingToUndo'));
+    else playSound('undo');
   });
 
   document.getElementById('btnRandom').addEventListener('click', () => randomizeOutfit());
@@ -547,6 +599,7 @@ function bindGlobalControls() {
     const isTransparent = state.equipped.background === 'bg_04_transparent';
     try {
       await exportStagePng(document.getElementById('chibiStage'), { transparent: isTransparent });
+      playSound('shutter');
       showToast(t('savedPng'));
     } catch {
       showToast(t('saveError'));
@@ -608,29 +661,62 @@ function bindGlobalControls() {
 
 async function init() {
   registerServiceWorker();
-  const [i18nMod, monet, loadedFx] = await Promise.all([
+  const [i18nMod, monet, loadedFx, loadedSfx, loadedPoki] = await Promise.all([
     loadModule('i18n'),
     loadModule('monetization').catch(() => null),
-    loadModule('fx').catch(() => null)
+    loadModule('fx').catch(() => null),
+    loadModule('sfx').catch(() => null),
+    loadModule('poki-sdk').catch(() => null)
   ]);
   i18nDict = i18nMod.DICT;
   monetizationMod = monet;
   fxMod = loadedFx;
+  sfxMod = loadedSfx;
+  pokiMod = loadedPoki;
+
+  if (pokiMod && typeof pokiMod.initPoki === 'function') {
+    await pokiMod.initPoki();
+  }
 
   rig = new ChibiRig(document.getElementById('chibiStage'));
   bindGlobalControls();
 
-  // Initialize One-Step PWA Installer module
-  loadModule('pwa-install').then((pwaMod) => {
-    pwaMod.initPwaInstall({
-      button: document.getElementById('btnInstall'),
-      modal: document.getElementById('installModal'),
-      onInstalled: () => showToast(t('installedOk'))
-    });
-  }).catch(() => {});
+  // First-interaction hook for Poki gameplayStart() + visibilitychange lifecycle
+  const onFirstInput = () => {
+    if (hasUserInteracted) return;
+    hasUserInteracted = true;
+    if (pokiMod && typeof pokiMod.notifyGameplayStart === 'function') {
+      pokiMod.notifyGameplayStart();
+    }
+  };
+  window.addEventListener('pointerdown', onFirstInput, { once: true });
+  window.addEventListener('keydown', onFirstInput, { once: true });
+  document.addEventListener('visibilitychange', () => {
+    if (!pokiMod) return;
+    if (document.hidden) {
+      if (typeof pokiMod.notifyGameplayStop === 'function') pokiMod.notifyGameplayStop();
+    } else if (hasUserInteracted && typeof pokiMod.notifyGameplayStart === 'function') {
+      pokiMod.notifyGameplayStart();
+    }
+  });
+
+  // Initialize One-Step PWA Installer module (hidden inside Poki iframe per Poki rules)
+  const installBtn = document.getElementById('btnInstall');
+  if (pokiMod && typeof pokiMod.isPokiEnvironment === 'function' && pokiMod.isPokiEnvironment()) {
+    if (installBtn) installBtn.classList.add('hidden');
+  } else {
+    loadModule('pwa-install').then((pwaMod) => {
+      pwaMod.initPwaInstall({
+        button: installBtn,
+        modal: document.getElementById('installModal'),
+        onInstalled: () => showToast(t('installedOk'))
+      });
+    }).catch(() => {});
+  }
 
   subscribe((state, reason) => {
     applyI18nLabels();
+    if (reason === 'sfx') return;
     renderTabs();
     renderFilterBar();
     if (reason === 'anim-ctl') {
@@ -656,6 +742,9 @@ async function init() {
   renderTabs();
   renderFilterBar();
   await Promise.all([refreshStage(), renderPanelBody()]);
+  if (pokiMod && typeof pokiMod.notifyLoadingFinished === 'function') {
+    pokiMod.notifyLoadingFinished();
+  }
 }
 
 init();

@@ -1,5 +1,5 @@
-/* RuRi Dress Up — Rewarded Ads & VIP Unlock Module (build# ver 1.00) */
-export const MODULE_VERSION = '1.00';
+/* RuRi Dress Up — Rewarded Ads & VIP Unlock Module (build# ver 1.01) */
+export const MODULE_VERSION = '1.01';
 
 const UNLOCK_KEY = 'ruri_dress_up_vip_unlocks_v1';
 
@@ -94,7 +94,7 @@ async function tryExternalRewardedAd() {
   return null;
 }
 
-export function openRewardUnlock({ item, lang, t, onUnlocked }) {
+export function openRewardUnlock({ item, lang, t, onUnlocked, onAdStart, onAdEnd }) {
   const modal = document.getElementById('rewardModal');
   const titleEl = document.getElementById('rewardModalTitle');
   const itemEl = document.getElementById('rewardItemName');
@@ -110,6 +110,7 @@ export function openRewardUnlock({ item, lang, t, onUnlocked }) {
   }
 
   clearInterval(countdownTimer);
+  if (typeof onAdStart === 'function') onAdStart();
   titleEl.textContent = t('vipTitle');
   itemEl.textContent = `🎬 ${item.name[lang] || item.name.en}`;
   bodyEl.textContent = t('vipBody');
@@ -126,6 +127,7 @@ export function openRewardUnlock({ item, lang, t, onUnlocked }) {
     modal.classList.add('hidden');
     watchBtn.onclick = null;
     cancelBtn.onclick = null;
+    if (typeof onAdEnd === 'function') onAdEnd();
   };
 
   cancelBtn.onclick = () => cleanup();

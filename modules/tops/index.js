@@ -1,5 +1,5 @@
-/* RuRi Dress Up — Tops Module (Round C: 50 Hand-Drawn Black Ink Styles) (build# ver 1.02) */
-export const MODULE_VERSION = '1.02';
+/* RuRi Dress Up — Tops Module (Round C: 50 Hand-Drawn Black Ink Styles) (build# ver 1.03) */
+export const MODULE_VERSION = '1.03';
 
 const SLV = {
   long: (col, trim = '') => ({
@@ -144,7 +144,7 @@ export const ITEMS = [
   makeTop('top_26', 'nonbinary', 'เสื้อยืดมัดย้อมพาสเทล', 'Tie-Dye Pastel Tee', 'std', '#C7F5EC', 'short', '#FFD6EB', `<path d="M168 276 Q200 264 232 276 L234 298 Q200 286 166 298 Z" fill="#D4C2FF" opacity="0.85"/><path d="M169 252 Q200 242 231 252 L232 268 Q200 258 168 268 Z" fill="#FFE89E" opacity="0.85"/>`),
   makeTop('top_27', 'female', 'เสื้อสายเดี่ยวระบาย', 'Ruffle Cami Top', 'tank', '#FFE0EC', 'none', '#FFFFFF', `<path d="M172 256 Q186 268 200 256 Q214 268 228 256" fill="none" stroke="#FF8FC4" stroke-width="6" stroke-linecap="round"/>`),
   makeTop('top_28', 'male', 'เสื้อเชิ้ตลายสก๊อตแดง', 'Red Plaid Shirt', 'std', '#FF99A8', 'long', '#FF99A8', `<path d="M184 242 L184 318 M216 242 L216 318 M168 268 L232 268 M166 296 L234 296" stroke="#C73E56" stroke-width="4" opacity="0.65"/>`, '#FFFFFF'),
-  makeTop('top_29', 'nonbinary', 'สเวตเตอร์หมีพูห์ครีม', 'Cream Bear Knit', 'std', '#FFF0D6', 'long', '#FFF0D6', `<circle cx="188" cy="266" r="5" fill="#C68E5E"/><circle cx="212" cy="266" r="5" fill="#C68E5E"/><circle cx="200" cy="278" r="14" fill="#D9A875" stroke="{outline}" stroke-width="2.2"/><circle cx="200" cy="281" r="3" fill="{outline}"/>`),
+  makeTop('top_29', 'nonbinary', 'สเวตเตอร์หมีน้อยครีม', 'Cream Bear Knit', 'std', '#FFF0D6', 'long', '#FFF0D6', `<circle cx="188" cy="266" r="5" fill="#C68E5E"/><circle cx="212" cy="266" r="5" fill="#C68E5E"/><circle cx="200" cy="278" r="14" fill="#D9A875" stroke="{outline}" stroke-width="2.2"/><circle cx="200" cy="281" r="3" fill="{outline}"/>`),
   makeTop('top_30', 'female', 'ชุดไอดอลชมพูวิบวับ', 'Idol Sparkle Top', 'crop', '#FF8BC2', 'puff', '#FFFFFF', `<polygon points="200,254 206,266 218,268 208,276 211,288 200,281 189,288 192,276 182,268 194,266" fill="#FFE38A" stroke="{outline}" stroke-width="1.8"/>`, '#FFE38A'),
   makeTop('top_31', 'male', 'เสื้อโค้ทนักสืบน้ำตาล', 'Detective Trench', 'std', '#D6B083', 'long', '#D6B083', `<path d="M174 242 L200 280 L226 242" fill="none" stroke="#8E5A3E" stroke-width="4"/><rect x="164" y="294" width="72" height="10" rx="3" fill="#A87048" stroke="{outline}" stroke-width="2"/>`),
   makeTop('top_32', 'nonbinary', 'เสื้อยืดหน้าแมวยิ้ม', 'Smile Kitty Tee', 'std', '#E5DCFF', 'short', '#FFFFFF', `<polygon points="184,264 190,252 196,264" fill="#FFFFFF" stroke="{outline}" stroke-width="2"/><polygon points="204,264 210,252 216,264" fill="#FFFFFF" stroke="{outline}" stroke-width="2"/><circle cx="200" cy="278" r="17" fill="#FFFFFF" stroke="{outline}" stroke-width="2.2"/><circle cx="194" cy="276" r="2.2" fill="{outline}"/><circle cx="206" cy="276" r="2.2" fill="{outline}"/>`),

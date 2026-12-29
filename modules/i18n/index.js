@@ -1,5 +1,5 @@
-/* RuRi Dress Up — Bilingual i18n Module (TH / EN) (build# ver 1.01) */
-export const MODULE_VERSION = '1.01';
+/* RuRi Dress Up — Bilingual i18n Module (TH / EN) (build# ver 1.02) */
+export const MODULE_VERSION = '1.02';
 
 export const DICT = {
   th: {
@@ -71,7 +71,9 @@ export const DICT = {
     vipCancel: 'ยกเลิก',
     vipCountdown: 'กำลังจำลองโฆษณา...',
     vipFailed: 'ไม่สามารถแสดงโฆษณาได้ในขณะนี้ ลองใหม่อีกครั้งนะ',
-    vipUnlocked: 'ปลดล็อกไอเทมพิเศษเรียบร้อย 🎉'
+    vipUnlocked: 'ปลดล็อกไอเทมพิเศษเรียบร้อย 🎉',
+    sfxOn: 'เสียง',
+    sfxOff: 'ปิดเสียง'
   },
   en: {
     undo: 'Undo',
@@ -142,6 +144,8 @@ export const DICT = {
     vipCancel: 'Cancel',
     vipCountdown: 'Previewing ad...',
     vipFailed: 'Ad unavailable right now. Please try again.',
-    vipUnlocked: 'Special item unlocked 🎉'
+    vipUnlocked: 'Special item unlocked 🎉',
+    sfxOn: 'Sound',
+    sfxOff: 'Muted'
   }
 };

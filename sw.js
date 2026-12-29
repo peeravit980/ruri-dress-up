@@ -1,15 +1,15 @@
-/* RuRi Dress Up Service Worker (build# ver 1.06) */
-const CACHE_NAME = 'ruri-dress-up-v1.06';
+/* RuRi Dress Up Service Worker (build# ver 1.07) */
+const CACHE_NAME = 'ruri-dress-up-v1.07';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest?v=1.01',
   './styles/main.css?v=1.02',
   './assets/icon.svg?v=1.00',
-  './core/app.js?v=1.06',
-  './core/version-manifest.js?v=1.06',
-  './core/module-loader.js?v=1.06',
-  './core/app-state.js?v=1.01',
+  './core/app.js?v=1.07',
+  './core/version-manifest.js?v=1.07',
+  './core/module-loader.js?v=1.07',
+  './core/app-state.js?v=1.02',
   './core/chibi-rig.js?v=1.03',
   './core/export-png.js?v=1.01'
 ];
